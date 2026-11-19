@@ -1,0 +1,6 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+# A well-formed but NON-canonical XML literal (e.g. "<x/>", whose exclusive
+# canonical form is "<x></x>") is in the lexical space of rdf:XMLLiteral per
+# RDF 1.1 (canonical form is only the canonical *mapping*, not a lexical-space
+# requirement).  FHIR narratives (pretty-printed xhtml <div>s) rely on this.
+<http://a.example/S1> { <http://a.example/p1> rdf:XMLLiteral }

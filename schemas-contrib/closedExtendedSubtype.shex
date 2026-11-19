@@ -1,0 +1,9 @@
+# A CLOSED shape must still reject an extra arc when it is EXTENDS-extended by a
+# subtype and that subtype is referenced from elsewhere. <S3> only references
+# <S2>; it is not a subtype of <S1>. (jena's TypeHierarchyGraph followed every
+# shape-expression reference, not just EXTENDS, so <S3> -- and the catch-all
+# start shape, in the FHIR schema -- became a bogus subtype of <S1>, and <S1>
+# stopped being closed. shex.js, PyShEx and rudof reject this.)
+<http://a.example/S1> CLOSED { <http://a.example/p1> . }
+<http://a.example/S2> EXTENDS @<http://a.example/S1> CLOSED { }
+<http://a.example/S3> @<http://a.example/S2> OR { }

@@ -1,0 +1,53 @@
+# -*- mode: yaml -*-
+# ShEx representation (round-trip) tests for the contrib schemas: each schema is
+# provided as ShExC (.shex), ShExJ (.json) and ShExR (.ttl); a conformant
+# implementation reads all three and finds them equivalent. Not attributable to
+# the ShEx specification (these schemas accompany the validation-contrib suite).
+
+"@context":
+  - https://www.w3.org/ns/shex-manifest.jsonld
+  - https://www.w3.org/ns/shex-test.jsonld
+comment: "ShEx representation tests for the contrib schemas"
+entries:
+
+  - name: closedExtendedSubtype
+    approval: Approved
+    shexcURL: closedExtendedSubtype.shex
+    shexjURL: closedExtendedSubtype.json
+    shexrURL: closedExtendedSubtype.ttl
+
+  - name: extendsAbstractNestedChoice
+    approval: Approved
+    shexcURL: extendsAbstractNestedChoice.shex
+    shexjURL: extendsAbstractNestedChoice.json
+    shexrURL: extendsAbstractNestedChoice.ttl
+
+  - name: extendsAbstractNoDescendant
+    approval: Approved
+    shexcURL: extendsAbstractNoDescendant.shex
+    shexjURL: extendsAbstractNoDescendant.json
+    shexrURL: extendsAbstractNoDescendant.ttl
+
+  - name: extendsShapeOrDescendant
+    approval: Approved
+    shexcURL: extendsShapeOrDescendant.shex
+    shexjURL: extendsShapeOrDescendant.json
+    shexrURL: extendsShapeOrDescendant.ttl
+
+  - name: extendsShapeOrSupertype
+    approval: Approved
+    shexcURL: extendsShapeOrSupertype.shex
+    shexjURL: extendsShapeOrSupertype.json
+    shexrURL: extendsShapeOrSupertype.ttl
+
+  - name: numericFacetInt
+    approval: Approved
+    shexcURL: numericFacetInt.shex
+    shexjURL: numericFacetInt.json
+    shexrURL: numericFacetInt.ttl
+
+  - name: xmlLiteralNonCanonical
+    approval: Approved
+    shexcURL: xmlLiteralNonCanonical.shex
+    shexjURL: xmlLiteralNonCanonical.json
+    shexrURL: xmlLiteralNonCanonical.ttl

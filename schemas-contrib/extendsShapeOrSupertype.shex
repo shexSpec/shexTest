@@ -1,0 +1,9 @@
+PREFIX ex: <http://a.example/>
+# A ShapeOr supertype is a choice point: a node establishes the extension through
+# exactly ONE disjunct, and a CLOSED subtype's closedness check must see only that
+# disjunct's predicates.  ex:x has p1, p2 and p3: under {p1} the p2 arc is extra,
+# under {p2} the p1 arc is extra, so a CLOSED ex:Sub must REJECT it.  Pre-fix jena
+# could not handle a ShapeOr supertype at all (ShexSchemaStructureException from
+# Util.mainShapeAndConstraints); the fix enumerates the disjuncts.
+ex:Sup { ex:p1 . } OR { ex:p2 . }
+ex:Sub EXTENDS @ex:Sup CLOSED { ex:p3 . }

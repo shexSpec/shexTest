@@ -1,0 +1,42 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://a.example/S1",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://a.example/p1"
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/S2",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "extends": [
+          "http://a.example/S1"
+        ],
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/S3",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeOr",
+        "shapeExprs": [
+          "http://a.example/S2",
+          {
+            "type": "Shape"
+          }
+        ]
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}

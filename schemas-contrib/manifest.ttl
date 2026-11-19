@@ -1,0 +1,80 @@
+# -*- mode: n3 -*-
+# ShEx representation (round-trip) tests for the contrib schemas: each schema is
+# provided as ShExC (.shex), ShExJ (.json) and ShExR (.ttl); a conformant
+# implementation reads all three and finds them equivalent. Not attributable to
+# the ShEx specification (these schemas accompany the validation-contrib suite).
+
+@base <https://raw.githubusercontent.com/shexSpec/shexTest/master/schemas-contrib/manifest> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix sht: <http://www.w3.org/ns/shacl/test-suite#> .
+@prefix sx: <https://shexspec.github.io/shexTest/ns#> .
+
+<> a mf:Manifest ;
+    rdfs:comment "ShEx representation tests for the contrib schemas" ;
+    mf:entries (
+        <#closedExtendedSubtype>
+        <#extendsAbstractNestedChoice>
+        <#extendsAbstractNoDescendant>
+        <#extendsShapeOrDescendant>
+        <#extendsShapeOrSupertype>
+        <#numericFacetInt>
+        <#xmlLiteralNonCanonical>
+    ) .
+
+<#closedExtendedSubtype> a sht:RepresentationTest ;
+    mf:name "closedExtendedSubtype" ;
+    mf:status mf:Approved ;
+    sx:shex <closedExtendedSubtype.shex> ;
+    sx:json <closedExtendedSubtype.json> ;
+    sx:ttl <closedExtendedSubtype.ttl>
+    .
+
+<#extendsAbstractNestedChoice> a sht:RepresentationTest ;
+    mf:name "extendsAbstractNestedChoice" ;
+    mf:status mf:Approved ;
+    sx:shex <extendsAbstractNestedChoice.shex> ;
+    sx:json <extendsAbstractNestedChoice.json> ;
+    sx:ttl <extendsAbstractNestedChoice.ttl>
+    .
+
+<#extendsAbstractNoDescendant> a sht:RepresentationTest ;
+    mf:name "extendsAbstractNoDescendant" ;
+    mf:status mf:Approved ;
+    sx:shex <extendsAbstractNoDescendant.shex> ;
+    sx:json <extendsAbstractNoDescendant.json> ;
+    sx:ttl <extendsAbstractNoDescendant.ttl>
+    .
+
+<#extendsShapeOrDescendant> a sht:RepresentationTest ;
+    mf:name "extendsShapeOrDescendant" ;
+    mf:status mf:Approved ;
+    sx:shex <extendsShapeOrDescendant.shex> ;
+    sx:json <extendsShapeOrDescendant.json> ;
+    sx:ttl <extendsShapeOrDescendant.ttl>
+    .
+
+<#extendsShapeOrSupertype> a sht:RepresentationTest ;
+    mf:name "extendsShapeOrSupertype" ;
+    mf:status mf:Approved ;
+    sx:shex <extendsShapeOrSupertype.shex> ;
+    sx:json <extendsShapeOrSupertype.json> ;
+    sx:ttl <extendsShapeOrSupertype.ttl>
+    .
+
+<#numericFacetInt> a sht:RepresentationTest ;
+    mf:name "numericFacetInt" ;
+    mf:status mf:Approved ;
+    sx:shex <numericFacetInt.shex> ;
+    sx:json <numericFacetInt.json> ;
+    sx:ttl <numericFacetInt.ttl>
+    .
+
+<#xmlLiteralNonCanonical> a sht:RepresentationTest ;
+    mf:name "xmlLiteralNonCanonical" ;
+    mf:status mf:Approved ;
+    sx:shex <xmlLiteralNonCanonical.shex> ;
+    sx:json <xmlLiteralNonCanonical.json> ;
+    sx:ttl <xmlLiteralNonCanonical.ttl>
+    .

@@ -1,0 +1,61 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://a.example/A",
+      "type": "ShapeDecl",
+      "abstract": true,
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://a.example/p1"
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/X",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://a.example/p2"
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/D",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeOr",
+        "shapeExprs": [
+          "http://a.example/X",
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://a.example/p1"
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://a.example/p3"
+                }
+              ]
+            },
+            "extends": [
+              "http://a.example/A"
+            ],
+            "closed": true
+          }
+        ]
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}

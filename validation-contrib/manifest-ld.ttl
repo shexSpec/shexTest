@@ -85,4 +85,74 @@
   shex:shape <http://a.example/S1>;
   shexMan:data <Ix_Ip1_Lxy.ttl>;
   shex:node <http://a.example/x>
+] [
+  shexMan:name "closedExtendedSubtype_fail";
+  shex:status "nonconformant";
+  shexTest:trait "Closed", "Extends", "ShapeReference";
+  rdfs:comment "a CLOSED shape stays closed when it is extended by a subtype that another shape references: <S1> CLOSED { <p1> . }, <S2> EXTENDS @<S1> CLOSED {}, <S3> @<S2> OR {}, on { <x> <p1> <o1>; <p2> <o2> }, must reject the extra <p2>. <S3> is not a subtype of <S1>.";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/closedExtendedSubtype>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ix_Ip1_Io1;Ip2_Io2.ttl>;
+  shex:node <http://a.example/x>
+] [
+  shexMan:name "xmlLiteralNonCanonical_pass";
+  shex:status "conformant";
+  shexTest:trait "Datatype", "ValidLexicalForm";
+  rdfs:comment "a well-formed but non-canonical XML literal is a valid rdf:XMLLiteral per RDF 1.1 (exclusive XML canonicalization is the datatype's canonical mapping, not a lexical-space requirement): { <p1> rdf:XMLLiteral } on { <x> <p1> \"<x/>\"^^rdf:XMLLiteral } conforms (its canonical form would be \"<x></x>\"). FHIR narratives (pretty-printed xhtml <div>s) rely on this.";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/xmlLiteralNonCanonical>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ix_Ip1_LXMLnc.ttl>;
+  shex:node <http://a.example/x>
+] [
+  shexMan:name "extendsAbstractNestedChoice_pass";
+  shex:status "conformant";
+  shexTest:trait "Extends", "Abstract", "Closed", "ShapeReference";
+  rdfs:comment "validating a node AS an abstract shape is satisfied by a non-abstract descendant it matches (EXTENDS); a value choice inside the descendant (ex:age @<Age> OR @<Range> OR @<Str>) must still offer the branch the data matches. <x> a ex:FMH; ex:age [a ex:Age; ex:value 5] validated as abstract @<Res> conforms via ex:FMH. Regression from FHIR: a contained resource validated as the abstract <Resource>, its descendant having a value choice (e.g. FamilyMemberHistory.age).";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/extendsAbstractNestedChoice>;
+  shex:shape <http://a.example/Res>;
+  shexMan:data <Ix_aFMH_ageAge.ttl>;
+  shex:node <http://a.example/x>
+] [
+  shexMan:name "numericFacetInt_pass";
+  shex:status "conformant";
+  shexTest:trait "Numeric", "Datatype";
+  rdfs:comment "a numeric facet applies to any xsd:integer-derived datatype, not only xsd:integer: <S1>{ ex:p1 xsd:int MININCLUSIVE 0 MAXINCLUSIVE 100 } on { ex:x ex:p1 \"2\"^^xsd:int } conforms (2 is in [0,100]). Regression from rudof, which classified a typed literal whose datatype was not literally xsd:integer/decimal/double as non-numeric and failed every numeric facet; shex.js, PyShEx and jena accept it.";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/numericFacetInt>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ix_Ip1_Lint2.ttl>;
+  shex:node <http://a.example/x>
+] [
+  shexMan:name "extendsAbstractNoDescendant_fail";
+  shex:status "nonconformant";
+  shexTest:trait "Extends", "Abstract";
+  rdfs:comment "an ABSTRACT shape with no non-abstract descendant cannot be satisfied: ABSTRACT <S1> CLOSED { <p1> . } validated against { <x> <p1> <o1> } must FAIL (shex.js: 'has no non-abstract children'). Pre-fix jena threw IndexOutOfBounds on the empty descendant set; shex.js, PyShEx and rudof reject.";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/extendsAbstractNoDescendant>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ix_Ip1_Io1.ttl>;
+  shex:node <http://a.example/x>
+] [
+  shexMan:name "extendsShapeOrDescendant_fail";
+  shex:status "nonconformant";
+  shexTest:trait "Extends", "Abstract", "ShapeReference";
+  rdfs:comment "validating a node AS an abstract label via a proper descendant that is a ShapeOr keeps only the disjuncts that actually EXTEND the label: <D> @<X> OR (EXTENDS @<A>{<p1> .;<p3> .}); <x> with only <p2> matches @<X> but is not an <A>, so <x>@<A> must FAIL. Pre-fix jena took the whole ShapeOr and wrongly returned conformant.";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/extendsShapeOrDescendant>;
+  shex:shape <http://a.example/A>;
+  shexMan:data <Ix_Ip2_Io2.ttl>;
+  shex:node <http://a.example/x>
+] [
+  shexMan:name "extendsShapeOrSupertype_fail";
+  shex:status "nonconformant";
+  shexTest:trait "Extends", "Closed", "ShapeReference";
+  rdfs:comment "a ShapeOr supertype is a choice point and a CLOSED subtype's closed check must see only one disjunct's predicates: <Sup> {<p1> .} OR {<p2> .}, <Sub> EXTENDS @<Sup> CLOSED {<p3> .}; <x> with p1,p2,p3 has an extra arc under either choice, so <x>@<Sub> must FAIL. Pre-fix jena threw ShexSchemaStructureException on a ShapeOr supertype.";
+  shexTest:approval "Approved";
+  shexMan:schema <../schemas-contrib/extendsShapeOrSupertype>;
+  shex:shape <http://a.example/Sub>;
+  shexMan:data <Ix_Ip1_Io1;Ip2_Io2;Ip3_Io3.ttl>;
+  shex:node <http://a.example/x>
 ]).

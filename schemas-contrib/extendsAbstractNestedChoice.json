@@ -1,0 +1,136 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://a.example/Res",
+      "type": "ShapeDecl",
+      "abstract": true,
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              "http://a.example/ResType"
+            ]
+          },
+          "min": 0,
+          "max": 1
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/FMH",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://a.example/FMH"
+                ]
+              },
+              "min": 0,
+              "max": 1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://a.example/age",
+              "valueExpr": {
+                "type": "ShapeOr",
+                "shapeExprs": [
+                  "http://a.example/Age",
+                  "http://a.example/Range",
+                  "http://a.example/Str"
+                ]
+              }
+            }
+          ]
+        },
+        "extends": [
+          "http://a.example/Res"
+        ],
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/Age",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://a.example/Age"
+                ]
+              },
+              "min": 0,
+              "max": 1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://a.example/value"
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/Range",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://a.example/Range"
+                ]
+              },
+              "min": 0,
+              "max": 1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://a.example/low"
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://a.example/Str",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://a.example/v"
+        }
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}

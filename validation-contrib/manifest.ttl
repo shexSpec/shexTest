@@ -6,15 +6,14 @@
 # reference-result .val).
 
 @base <https://raw.githubusercontent.com/shexSpec/shexTest/master/validation-contrib/manifest> .
-@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix mf:     <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
-@prefix sht:    <http://www.w3.org/ns/shacl/test-suite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix sht: <http://www.w3.org/ns/shacl/test-suite#> .
 
 <> a mf:Manifest ;
     rdfs:comment "ShEx validation tests useful to many implementations but not attributable to the specification" ;
-    mf:entries
-    (
+    mf:entries (
 ## error-repair recipes (repair suggestions are tooling, not conformance)
         <#repairCard_fail>
         <#repairChoice_fail>
@@ -25,8 +24,19 @@
         <#feasDatatype_fail>
         <#feasNodeKind_fail>
         <#feasPattern_fail>
-    )
-    .
+## closed-shape enforcement under EXTENDS (cross-implementation regression from FHIR)
+        <#closedExtendedSubtype_fail>
+
+## rdf:XMLLiteral lexical space is RDF 1.1: canonical form is the canonical mapping, not a lexical-space requirement (regression from FHIR narratives)
+        <#xmlLiteralNonCanonical_pass>
+
+## abstract-descendant resolution must keep every branch of a nested value choice (regression from FHIR contained resources)
+        <#extendsAbstractNestedChoice_pass>
+        <#numericFacetInt_pass>
+        <#extendsAbstractNoDescendant_fail>
+        <#extendsShapeOrDescendant_fail>
+        <#extendsShapeOrSupertype_fail>
+    ) .
 
 # ==== error-repair recipes (from ShEx.js Repairs-test.js) ====
 
@@ -132,6 +142,103 @@
       sht:schema <../schemas-contrib/feasPattern.shex> ;
       sht:shape <http://a.example/S1> ;
       sht:data <Ix_Ip1_Lxy.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+# ==== closed-shape enforcement under EXTENDS ====
+
+<#closedExtendedSubtype_fail> a sht:ValidationFailure ;
+    mf:name "closedExtendedSubtype_fail" ;
+    sht:trait sht:Closed , sht:Extends , sht:ShapeReference ;
+    rdfs:comment "a CLOSED shape stays closed when it is extended by a subtype that another shape references: <S1> CLOSED { <p1> . }, <S2> EXTENDS @<S1> CLOSED {}, <S3> @<S2> OR {}, on { <x> <p1> <o1>; <p2> <o2> }, must reject the extra <p2>. <S3> is not a subtype of <S1>." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/closedExtendedSubtype.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Ix_Ip1_Io1;Ip2_Io2.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+# ==== rdf:XMLLiteral lexical space (RDF 1.1) ====
+
+<#xmlLiteralNonCanonical_pass> a sht:ValidationTest ;
+    mf:name "xmlLiteralNonCanonical_pass" ;
+    sht:trait sht:Datatype , sht:ValidLexicalForm ;
+    rdfs:comment "a well-formed but non-canonical XML literal is a valid rdf:XMLLiteral per RDF 1.1 (exclusive XML canonicalization is the datatype's canonical mapping, not a lexical-space requirement): { <p1> rdf:XMLLiteral } on { <x> <p1> \"<x/>\"^^rdf:XMLLiteral } conforms (its canonical form would be \"<x></x>\"). FHIR narratives (pretty-printed xhtml <div>s) rely on this." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/xmlLiteralNonCanonical.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Ix_Ip1_LXMLnc.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+# ==== EXTENDS: nested value choice under abstract resolution ====
+
+<#extendsAbstractNestedChoice_pass> a sht:ValidationTest ;
+    mf:name "extendsAbstractNestedChoice_pass" ;
+    sht:trait sht:Extends , sht:Abstract , sht:Closed , sht:ShapeReference ;
+    rdfs:comment "validating a node AS an abstract shape is satisfied by a non-abstract descendant it matches (EXTENDS); a value choice inside the descendant (ex:age @<Age> OR @<Range> OR @<Str>) must still offer the branch the data matches. <x> a ex:FMH; ex:age [a ex:Age; ex:value 5] validated as abstract @<Res> conforms via ex:FMH. Regression from FHIR: a contained resource validated as the abstract <Resource>, its descendant having a value choice (e.g. FamilyMemberHistory.age)." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/extendsAbstractNestedChoice.shex> ;
+      sht:shape <http://a.example/Res> ;
+      sht:data <Ix_aFMH_ageAge.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+<#numericFacetInt_pass> a sht:ValidationTest ;
+    mf:name "numericFacetInt_pass" ;
+    sht:trait sht:Numeric , sht:Datatype ;
+    rdfs:comment "a numeric facet applies to any xsd:integer-derived datatype, not only xsd:integer: <S1>{ ex:p1 xsd:int MININCLUSIVE 0 MAXINCLUSIVE 100 } on { ex:x ex:p1 \"2\"^^xsd:int } conforms (2 is in [0,100]). Regression from rudof, which classified a typed literal whose datatype was not literally xsd:integer/decimal/double as non-numeric and failed every numeric facet; shex.js, PyShEx and jena accept it." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/numericFacetInt.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Ix_Ip1_Lint2.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+<#extendsAbstractNoDescendant_fail> a sht:ValidationFailure ;
+    mf:name "extendsAbstractNoDescendant_fail" ;
+    sht:trait sht:Extends , sht:Abstract ;
+    rdfs:comment "an ABSTRACT shape with no non-abstract descendant cannot be satisfied: ABSTRACT <S1> CLOSED { <p1> . } validated against { <x> <p1> <o1> } must FAIL (shex.js: 'has no non-abstract children'). Pre-fix jena threw IndexOutOfBounds on the empty descendant set; shex.js, PyShEx and rudof reject." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/extendsAbstractNoDescendant.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Ix_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+<#extendsShapeOrDescendant_fail> a sht:ValidationFailure ;
+    mf:name "extendsShapeOrDescendant_fail" ;
+    sht:trait sht:Extends , sht:Abstract , sht:ShapeReference ;
+    rdfs:comment "validating a node AS an abstract label via a proper descendant that is a ShapeOr keeps only the disjuncts that actually EXTEND the label: <D> @<X> OR (EXTENDS @<A>{<p1> .;<p3> .}); <x> with only <p2> matches @<X> but is not an <A>, so <x>@<A> must FAIL. Pre-fix jena took the whole ShapeOr and wrongly returned conformant." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/extendsShapeOrDescendant.shex> ;
+      sht:shape <http://a.example/A> ;
+      sht:data <Ix_Ip2_Io2.ttl> ;
+      sht:focus <http://a.example/x>
+    ]
+    .
+
+<#extendsShapeOrSupertype_fail> a sht:ValidationFailure ;
+    mf:name "extendsShapeOrSupertype_fail" ;
+    sht:trait sht:Extends , sht:Closed , sht:ShapeReference ;
+    rdfs:comment "a ShapeOr supertype is a choice point and a CLOSED subtype's closed check must see only one disjunct's predicates: <Sup> {<p1> .} OR {<p2> .}, <Sub> EXTENDS @<Sup> CLOSED {<p3> .}; <x> with p1,p2,p3 has an extra arc under either choice, so <x>@<Sub> must FAIL. Pre-fix jena threw ShexSchemaStructureException on a ShapeOr supertype." ;
+    mf:status mf:Approved ;
+    mf:action [
+      sht:schema <../schemas-contrib/extendsShapeOrSupertype.shex> ;
+      sht:shape <http://a.example/Sub> ;
+      sht:data <Ix_Ip1_Io1;Ip2_Io2;Ip3_Io3.ttl> ;
       sht:focus <http://a.example/x>
     ]
     .

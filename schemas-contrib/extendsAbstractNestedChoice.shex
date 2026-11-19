@@ -1,0 +1,13 @@
+PREFIX ex: <http://a.example/>
+# Validating a node AS an abstract shape is satisfied by any non-abstract
+# descendant it matches (ShEx 2.2 EXTENDS).  A value choice inside the
+# descendant -- ex:age @<Age> OR @<Range> OR @<Str> -- must still offer every
+# branch during that descendant resolution: the branch the data actually
+# matches (@<Age>) must not be dropped.  Regression from FHIR, where a
+# `contained` resource is validated as the abstract <Resource> and its
+# descendant (e.g. FamilyMemberHistory) has a value choice (age[x]).
+ABSTRACT ex:Res CLOSED { a [ex:ResType] ? }
+ex:FMH EXTENDS @ex:Res CLOSED { a [ex:FMH] ? ; ex:age @ex:Age OR @ex:Range OR @ex:Str }
+ex:Age   CLOSED { a [ex:Age] ? ; ex:value . }
+ex:Range CLOSED { a [ex:Range] ? ; ex:low . }
+ex:Str          { ex:v . }

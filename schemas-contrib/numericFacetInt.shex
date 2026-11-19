@@ -1,0 +1,11 @@
+PREFIX ex: <http://a.example/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# A numeric facet (MININCLUSIVE/MAXINCLUSIVE/...) must apply to a value typed with ANY
+# xsd:integer-derived datatype, not only xsd:integer itself. xsd:int (a 32-bit integer -- the
+# datatype FHIR RDF uses for `integer`) is numeric, so "2"^^xsd:int is in [0,100].
+# Regression from rudof, which classified a typed literal whose datatype was not literally
+# xsd:integer/xsd:decimal/xsd:double as non-numeric and thus failed EVERY numeric facet on it.
+# shex.js, PyShEx and jena all accept it.
+ex:S1 {
+  ex:p1 xsd:int MININCLUSIVE 0 MAXINCLUSIVE 100
+}

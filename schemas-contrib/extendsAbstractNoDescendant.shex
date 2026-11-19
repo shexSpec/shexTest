@@ -1,0 +1,6 @@
+PREFIX ex: <http://a.example/>
+# An ABSTRACT shape is satisfiable only through a non-abstract shape that EXTENDS
+# it.  Nothing extends ex:S1, so NO node can conform to it; validating a node AS
+# ex:S1 must FAIL (shex.js: "has no non-abstract children").  Pre-fix jena had no
+# empty-set guard and threw IndexOutOfBounds on nonAbstractDescendants.get(0).
+ABSTRACT ex:S1 CLOSED { ex:p1 . }

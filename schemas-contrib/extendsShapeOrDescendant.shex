@@ -1,0 +1,9 @@
+PREFIX ex: <http://a.example/>
+# ex:D is a non-abstract descendant of ex:A only through the second disjunct of
+# its ShapeOr; satisfying the first disjunct (@ex:X) must NOT establish a node as
+# an ex:A.  Validating ex:x (which has only ex:p2, matching @ex:X) AS ex:A must
+# FAIL.  (jena took the whole ShapeOr, so @ex:X satisfied it -> wrongly conformant;
+# the fix keeps only the disjuncts that actually EXTEND ex:A.)
+ABSTRACT ex:A CLOSED { ex:p1 . }
+ex:X CLOSED { ex:p2 . }
+ex:D @ex:X OR (EXTENDS @ex:A CLOSED { ex:p1 . ; ex:p3 . })

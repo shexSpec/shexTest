@@ -1,0 +1,55 @@
+PREFIX sx: <http://www.w3.org/ns/shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+[] a sx:Schema ;
+    sx:shapes ( <http://a.example/Res> <http://a.example/FMH> <http://a.example/Age> <http://a.example/Range> <http://a.example/Str> ) .
+
+<http://a.example/Res> a sx:ShapeDecl ; sx:abstract true ; sx:shapeExpr [ a sx:Shape ;
+    sx:expression [ a sx:TripleConstraint ;
+      sx:predicate <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+      sx:valueExpr [ a sx:NodeConstraint ;
+        sx:values ( <http://a.example/ResType> ) ] ;
+      sx:min 0 ;
+      sx:max 1 ] ;
+    sx:closed true ] .
+
+<http://a.example/FMH> a sx:ShapeDecl ; sx:shapeExpr [ a sx:Shape ;
+    sx:expression [ a sx:EachOf ;
+      sx:expressions ( [ a sx:TripleConstraint ;
+        sx:predicate <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+        sx:valueExpr [ a sx:NodeConstraint ;
+          sx:values ( <http://a.example/FMH> ) ] ;
+        sx:min 0 ;
+        sx:max 1 ] [ a sx:TripleConstraint ;
+        sx:predicate <http://a.example/age> ;
+        sx:valueExpr [ a sx:ShapeOr ;
+          sx:shapeExprs ( <http://a.example/Age> <http://a.example/Range> <http://a.example/Str> ) ] ] ) ] ;
+    sx:extends ( <http://a.example/Res> ) ;
+    sx:closed true ] .
+
+<http://a.example/Age> a sx:ShapeDecl ; sx:shapeExpr [ a sx:Shape ;
+    sx:expression [ a sx:EachOf ;
+      sx:expressions ( [ a sx:TripleConstraint ;
+        sx:predicate <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+        sx:valueExpr [ a sx:NodeConstraint ;
+          sx:values ( <http://a.example/Age> ) ] ;
+        sx:min 0 ;
+        sx:max 1 ] [ a sx:TripleConstraint ;
+        sx:predicate <http://a.example/value> ] ) ] ;
+    sx:closed true ] .
+
+<http://a.example/Range> a sx:ShapeDecl ; sx:shapeExpr [ a sx:Shape ;
+    sx:expression [ a sx:EachOf ;
+      sx:expressions ( [ a sx:TripleConstraint ;
+        sx:predicate <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+        sx:valueExpr [ a sx:NodeConstraint ;
+          sx:values ( <http://a.example/Range> ) ] ;
+        sx:min 0 ;
+        sx:max 1 ] [ a sx:TripleConstraint ;
+        sx:predicate <http://a.example/low> ] ) ] ;
+    sx:closed true ] .
+
+<http://a.example/Str> a sx:ShapeDecl ; sx:shapeExpr [ a sx:Shape ;
+    sx:expression [ a sx:TripleConstraint ;
+      sx:predicate <http://a.example/v> ] ] .
+

@@ -111,6 +111,109 @@
       "shape": "http://a.example/S1",
       "dataURL": "Ix_Ip1_Lxy.ttl",
       "node": "http://a.example/x"
+    },
+    {
+      "name": "closedExtendedSubtype_fail",
+      "status": "nonconformant",
+      "trait": [
+        "Closed",
+        "Extends",
+        "ShapeReference"
+      ],
+      "comment": "a CLOSED shape stays closed when it is extended by a subtype that another shape references: <S1> CLOSED { <p1> . }, <S2> EXTENDS @<S1> CLOSED {}, <S3> @<S2> OR {}, on { <x> <p1> <o1>; <p2> <o2> }, must reject the extra <p2>. <S3> is not a subtype of <S1>.",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/closedExtendedSubtype",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ix_Ip1_Io1;Ip2_Io2.ttl",
+      "node": "http://a.example/x"
+    },
+    {
+      "name": "xmlLiteralNonCanonical_pass",
+      "status": "conformant",
+      "trait": [
+        "Datatype",
+        "ValidLexicalForm"
+      ],
+      "comment": "a well-formed but non-canonical XML literal is a valid rdf:XMLLiteral per RDF 1.1 (exclusive XML canonicalization is the datatype's canonical mapping, not a lexical-space requirement): { <p1> rdf:XMLLiteral } on { <x> <p1> \"<x/>\"^^rdf:XMLLiteral } conforms (its canonical form would be \"<x></x>\"). FHIR narratives (pretty-printed xhtml <div>s) rely on this.",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/xmlLiteralNonCanonical",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ix_Ip1_LXMLnc.ttl",
+      "node": "http://a.example/x"
+    },
+    {
+      "name": "extendsAbstractNestedChoice_pass",
+      "status": "conformant",
+      "trait": [
+        "Extends",
+        "Abstract",
+        "Closed",
+        "ShapeReference"
+      ],
+      "comment": "validating a node AS an abstract shape is satisfied by a non-abstract descendant it matches (EXTENDS); a value choice inside the descendant (ex:age @<Age> OR @<Range> OR @<Str>) must still offer the branch the data matches. <x> a ex:FMH; ex:age [a ex:Age; ex:value 5] validated as abstract @<Res> conforms via ex:FMH. Regression from FHIR: a contained resource validated as the abstract <Resource>, its descendant having a value choice (e.g. FamilyMemberHistory.age).",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/extendsAbstractNestedChoice",
+      "shape": "http://a.example/Res",
+      "dataURL": "Ix_aFMH_ageAge.ttl",
+      "node": "http://a.example/x"
+    },
+    {
+      "name": "numericFacetInt_pass",
+      "status": "conformant",
+      "trait": [
+        "Numeric",
+        "Datatype"
+      ],
+      "comment": "a numeric facet applies to any xsd:integer-derived datatype, not only xsd:integer: <S1>{ ex:p1 xsd:int MININCLUSIVE 0 MAXINCLUSIVE 100 } on { ex:x ex:p1 \"2\"^^xsd:int } conforms (2 is in [0,100]). Regression from rudof, which classified a typed literal whose datatype was not literally xsd:integer/decimal/double as non-numeric and failed every numeric facet; shex.js, PyShEx and jena accept it.",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/numericFacetInt",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ix_Ip1_Lint2.ttl",
+      "node": "http://a.example/x"
+    },
+    {
+      "name": "extendsAbstractNoDescendant_fail",
+      "status": "nonconformant",
+      "trait": [
+        "Extends",
+        "Abstract"
+      ],
+      "comment": "an ABSTRACT shape with no non-abstract descendant cannot be satisfied: ABSTRACT <S1> CLOSED { <p1> . } validated against { <x> <p1> <o1> } must FAIL (shex.js: 'has no non-abstract children'). Pre-fix jena threw IndexOutOfBounds on the empty descendant set; shex.js, PyShEx and rudof reject.",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/extendsAbstractNoDescendant",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ix_Ip1_Io1.ttl",
+      "node": "http://a.example/x"
+    },
+    {
+      "name": "extendsShapeOrDescendant_fail",
+      "status": "nonconformant",
+      "trait": [
+        "Extends",
+        "Abstract",
+        "ShapeReference"
+      ],
+      "comment": "validating a node AS an abstract label via a proper descendant that is a ShapeOr keeps only the disjuncts that actually EXTEND the label: <D> @<X> OR (EXTENDS @<A>{<p1> .;<p3> .}); <x> with only <p2> matches @<X> but is not an <A>, so <x>@<A> must FAIL. Pre-fix jena took the whole ShapeOr and wrongly returned conformant.",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/extendsShapeOrDescendant",
+      "shape": "http://a.example/A",
+      "dataURL": "Ix_Ip2_Io2.ttl",
+      "node": "http://a.example/x"
+    },
+    {
+      "name": "extendsShapeOrSupertype_fail",
+      "status": "nonconformant",
+      "trait": [
+        "Extends",
+        "Closed",
+        "ShapeReference"
+      ],
+      "comment": "a ShapeOr supertype is a choice point and a CLOSED subtype's closed check must see only one disjunct's predicates: <Sup> {<p1> .} OR {<p2> .}, <Sub> EXTENDS @<Sup> CLOSED {<p3> .}; <x> with p1,p2,p3 has an extra arc under either choice, so <x>@<Sub> must FAIL. Pre-fix jena threw ShexSchemaStructureException on a ShapeOr supertype.",
+      "approval": "Approved",
+      "schemaURL": "../schemas-contrib/extendsShapeOrSupertype",
+      "shape": "http://a.example/Sub",
+      "dataURL": "Ix_Ip1_Io1;Ip2_Io2;Ip3_Io3.ttl",
+      "node": "http://a.example/x"
     }
   ]
 }
