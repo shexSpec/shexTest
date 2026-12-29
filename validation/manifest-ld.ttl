@@ -19446,4 +19446,87 @@
   shex:shape <http://a.example/S1>;
   shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip9_Ic.Ia_Ip2_Ic.ttl>;
   shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotAnnottripleTerm_pass-noEffect";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Annotation", "TripleTermValue";
+  rdfs:comment "<S1> { <p1> . // <annot> <<( <a> <p2> <b> )>> } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotAnnottripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotAnnotLANG_DIR_pass-noEffect";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Annotation", "BaseDirection";
+  rdfs:comment "<S1> { <p1> . // <annot> \"a\"@ar--rtl } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotAnnotLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "focustripleTerm_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeMap";
+  rdfs:comment "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <<( <a> <p2> <b> )>>";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTerm>;
+  shexMan:queryMap <focustripleTerm_match_map.json>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>
+] [
+  shexMan:name "focustripleTerm_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeMap";
+  rdfs:comment "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTerm>;
+  shexMan:queryMap <focustripleTerm_missing_map.json>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>
+] [
+  shexMan:name "focustripleTerm_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeMap";
+  rdfs:comment "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <a>";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTerm>;
+  shexMan:queryMap <focustripleTerm_iri_map.json>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>
+] [
+  shexMan:name "focustripleTermInverse_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeMap", "Inverse";
+  rdfs:comment "<S1> TRIPLE AND { ^rdf:reifies . + } on { <r1> rdf:reifies <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTermInverse>;
+  shexMan:queryMap <focustripleTermInverse_match_map.json>;
+  shexMan:data <Ir1_reifies_TIa-Ip2-Ib.ttl>
+] [
+  shexMan:name "focustripleTermInverse_fail-notReified";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeMap", "Inverse";
+  rdfs:comment "<S1> TRIPLE AND { ^rdf:reifies . + } on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTermInverse>;
+  shexMan:queryMap <focustripleTermInverse_notReified_map.json>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>
+] [
+  shexMan:name "focusvslanguageDirection_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "FocusConstraint", "ShapeMap";
+  rdfs:comment "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--rtl } with the focus \"x\"@ar--rtl";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focusvslanguageDirection>;
+  shexMan:queryMap <focusvslanguageDirection_match_map.json>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>
+] [
+  shexMan:name "focusvslanguageDirection_fail-otherDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "FocusConstraint", "ShapeMap";
+  rdfs:comment "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--ltr } with the focus \"x\"@ar--ltr";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focusvslanguageDirection>;
+  shexMan:queryMap <focusvslanguageDirection_otherDirection_map.json>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>
 ]).

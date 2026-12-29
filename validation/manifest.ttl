@@ -2127,6 +2127,16 @@
         <#1inversedotReifierRefExtended_pass-extended>
         <#1inversedotReifierRefExtended_fail-otherSubject>
         <#1inversedotReifierRefExtended_fail-otherReifier>
+### annotations and shape maps
+        <#1dotAnnottripleTerm_pass-noEffect>
+        <#1dotAnnotLANG_DIR_pass-noEffect>
+        <#focustripleTerm_pass-match>
+        <#focustripleTerm_fail-missing>
+        <#focustripleTerm_fail-iri>
+        <#focustripleTermInverse_pass-match>
+        <#focustripleTermInverse_fail-notReified>
+        <#focusvslanguageDirection_pass-match>
+        <#focusvslanguageDirection_fail-otherDirection>
     ) .
 
 # definitions
@@ -27898,6 +27908,119 @@
     .
 
 ### } RDF 1.2 and inverse triple constraints
+### annotations and shape maps {
+
+<#1dotAnnottripleTerm_pass-noEffect> a sht:ValidationTest ;
+    mf:name "1dotAnnottripleTerm_pass-noEffect" ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:TripleTermValue ;
+    rdfs:comment "<S1> { <p1> . // <annot> <<( <a> <p2> <b> )>> } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotAnnottripleTerm.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotAnnotLANG_DIR_pass-noEffect> a sht:ValidationTest ;
+    mf:name "1dotAnnotLANG_DIR_pass-noEffect" ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:BaseDirection ;
+    rdfs:comment "<S1> { <p1> . // <annot> \"a\"@ar--rtl } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotAnnotLANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#focustripleTerm_pass-match> a sht:ValidationTest ;
+    mf:name "focustripleTerm_pass-match" ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap ;
+    rdfs:comment "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <<( <a> <p2> <b> )>>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focustripleTerm.shex> ;
+      sht:map <focustripleTerm_match_map.json> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>
+    ]
+    .
+
+<#focustripleTerm_fail-missing> a sht:ValidationFailure ;
+    mf:name "focustripleTerm_fail-missing" ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap ;
+    rdfs:comment "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focustripleTerm.shex> ;
+      sht:map <focustripleTerm_missing_map.json> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.ttl>
+    ]
+    .
+
+<#focustripleTerm_fail-iri> a sht:ValidationFailure ;
+    mf:name "focustripleTerm_fail-iri" ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap ;
+    rdfs:comment "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <a>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focustripleTerm.shex> ;
+      sht:map <focustripleTerm_iri_map.json> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>
+    ]
+    .
+
+<#focustripleTermInverse_pass-match> a sht:ValidationTest ;
+    mf:name "focustripleTermInverse_pass-match" ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap , sht:Inverse ;
+    rdfs:comment "<S1> TRIPLE AND { ^rdf:reifies . + } on { <r1> rdf:reifies <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focustripleTermInverse.shex> ;
+      sht:map <focustripleTermInverse_match_map.json> ;
+      sht:data <Ir1_reifies_TIa-Ip2-Ib.ttl>
+    ]
+    .
+
+<#focustripleTermInverse_fail-notReified> a sht:ValidationFailure ;
+    mf:name "focustripleTermInverse_fail-notReified" ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap , sht:Inverse ;
+    rdfs:comment "<S1> TRIPLE AND { ^rdf:reifies . + } on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focustripleTermInverse.shex> ;
+      sht:map <focustripleTermInverse_notReified_map.json> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.ttl>
+    ]
+    .
+
+<#focusvslanguageDirection_pass-match> a sht:ValidationTest ;
+    mf:name "focusvslanguageDirection_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:FocusConstraint , sht:ShapeMap ;
+    rdfs:comment "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--rtl } with the focus \"x\"@ar--rtl" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focusvslanguageDirection.shex> ;
+      sht:map <focusvslanguageDirection_match_map.json> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl>
+    ]
+    .
+
+<#focusvslanguageDirection_fail-otherDirection> a sht:ValidationFailure ;
+    mf:name "focusvslanguageDirection_fail-otherDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:FocusConstraint , sht:ShapeMap ;
+    rdfs:comment "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--ltr } with the focus \"x\"@ar--ltr" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/focusvslanguageDirection.shex> ;
+      sht:map <focusvslanguageDirection_otherDirection_map.json> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl>
+    ]
+    .
+
+### } annotations and shape maps
 ## } RDF 1.2
 # deferred {
 ## error reporting {

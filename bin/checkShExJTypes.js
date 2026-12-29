@@ -271,6 +271,16 @@ const AHEAD = {
   '2dotinverseReifier': '2.1.7',
   '2inversedotNONASSERTEDExtends': '2.1.7',
   '2wildcardNONASSERTEDExtends': '2.1.7',
+
+  // RDF 1.2: annotations and shape maps
+  '1dotAnnotLANG_DIR': '2.1.7',
+  '1dotAnnottripleTerm': '2.1.7',
+  '1dotAnnottripleTermNested': '2.1.7',
+  '1dotAnnottripleTermPNAME': '2.1.7',
+  'focustripleTerm': '2.1.7',
+  'focustripleTermAnnotCode': '2.1.7',
+  'focustripleTermInverse': '2.1.7',
+  'focusvslanguageDirection': '2.1.7',
 };
 
 // Documents the types must reject, each wrong in exactly one way. The first

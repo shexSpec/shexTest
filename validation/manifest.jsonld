@@ -34820,6 +34820,179 @@
           ],
           "comment": "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p9> <c> . <a> <p2> <c> }",
           "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotAnnottripleTerm_pass-noEffect",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotAnnottripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotAnnottripleTerm_pass-noEffect",
+          "trait": [
+            "Annotation",
+            "RDF12",
+            "TripleTermValue"
+          ],
+          "comment": "<S1> { <p1> . // <annot> <<( <a> <p2> <b> )>> } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotAnnotLANG_DIR_pass-noEffect",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotAnnotLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotAnnotLANG_DIR_pass-noEffect",
+          "trait": [
+            "Annotation",
+            "BaseDirection",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> . // <annot> \"a\"@ar--rtl } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTerm_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/focustripleTerm.shex",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl",
+            "map": "focustripleTerm_match_map.json"
+          },
+          "extensionResults": [],
+          "name": "focustripleTerm_pass-match",
+          "trait": [
+            "FocusConstraint",
+            "RDF12",
+            "ShapeMap",
+            "TripleTerm"
+          ],
+          "comment": "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <<( <a> <p2> <b> )>>",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTerm_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/focustripleTerm.shex",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "map": "focustripleTerm_missing_map.json"
+          },
+          "extensionResults": [],
+          "name": "focustripleTerm_fail-missing",
+          "trait": [
+            "FocusConstraint",
+            "RDF12",
+            "ShapeMap",
+            "TripleTerm"
+          ],
+          "comment": "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTerm_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/focustripleTerm.shex",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl",
+            "map": "focustripleTerm_iri_map.json"
+          },
+          "extensionResults": [],
+          "name": "focustripleTerm_fail-iri",
+          "trait": [
+            "FocusConstraint",
+            "RDF12",
+            "ShapeMap",
+            "TripleTerm"
+          ],
+          "comment": "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <a>",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTermInverse_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/focustripleTermInverse.shex",
+            "data": "Ir1_reifies_TIa-Ip2-Ib.ttl",
+            "map": "focustripleTermInverse_match_map.json"
+          },
+          "extensionResults": [],
+          "name": "focustripleTermInverse_pass-match",
+          "trait": [
+            "FocusConstraint",
+            "Inverse",
+            "RDF12",
+            "ShapeMap",
+            "TripleTerm"
+          ],
+          "comment": "<S1> TRIPLE AND { ^rdf:reifies . + } on { <r1> rdf:reifies <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTermInverse_fail-notReified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/focustripleTermInverse.shex",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "map": "focustripleTermInverse_notReified_map.json"
+          },
+          "extensionResults": [],
+          "name": "focustripleTermInverse_fail-notReified",
+          "trait": [
+            "FocusConstraint",
+            "Inverse",
+            "RDF12",
+            "ShapeMap",
+            "TripleTerm"
+          ],
+          "comment": "<S1> TRIPLE AND { ^rdf:reifies . + } on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focusvslanguageDirection_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/focusvslanguageDirection.shex",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "map": "focusvslanguageDirection_match_map.json"
+          },
+          "extensionResults": [],
+          "name": "focusvslanguageDirection_pass-match",
+          "trait": [
+            "BaseDirection",
+            "FocusConstraint",
+            "RDF12",
+            "ShapeMap"
+          ],
+          "comment": "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--rtl } with the focus \"x\"@ar--rtl",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focusvslanguageDirection_fail-otherDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/focusvslanguageDirection.shex",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "map": "focusvslanguageDirection_otherDirection_map.json"
+          },
+          "extensionResults": [],
+          "name": "focusvslanguageDirection_fail-otherDirection",
+          "trait": [
+            "BaseDirection",
+            "FocusConstraint",
+            "RDF12",
+            "ShapeMap"
+          ],
+          "comment": "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--ltr } with the focus \"x\"@ar--ltr",
+          "status": "mf:Proposed"
         }
       ]
     }

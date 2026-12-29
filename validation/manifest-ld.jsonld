@@ -27298,6 +27298,143 @@
       "shape": "http://a.example/S1",
       "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip9_Ic.Ia_Ip2_Ic.ttl",
       "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotAnnottripleTerm_pass-noEffect",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Annotation",
+        "TripleTermValue"
+      ],
+      "comment": "<S1> { <p1> . // <annot> <<( <a> <p2> <b> )>> } on { <s1> <p1> <o1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotAnnottripleTerm",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotAnnotLANG_DIR_pass-noEffect",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Annotation",
+        "BaseDirection"
+      ],
+      "comment": "<S1> { <p1> . // <annot> \"a\"@ar--rtl } on { <s1> <p1> <o1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotAnnotLANG_DIR",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "focustripleTerm_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "TripleTerm",
+        "FocusConstraint",
+        "ShapeMap"
+      ],
+      "comment": "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <<( <a> <p2> <b> )>>",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focustripleTerm",
+      "queryMapURL": "focustripleTerm_match_map.json",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl"
+    },
+    {
+      "name": "focustripleTerm_fail-missing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "TripleTerm",
+        "FocusConstraint",
+        "ShapeMap"
+      ],
+      "comment": "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focustripleTerm",
+      "queryMapURL": "focustripleTerm_missing_map.json",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.ttl"
+    },
+    {
+      "name": "focustripleTerm_fail-iri",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "TripleTerm",
+        "FocusConstraint",
+        "ShapeMap"
+      ],
+      "comment": "<S1> <<( IRI <p2> { <p3> . } )>> on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> } with the focus <a>",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focustripleTerm",
+      "queryMapURL": "focustripleTerm_iri_map.json",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl"
+    },
+    {
+      "name": "focustripleTermInverse_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "TripleTerm",
+        "FocusConstraint",
+        "ShapeMap",
+        "Inverse"
+      ],
+      "comment": "<S1> TRIPLE AND { ^rdf:reifies . + } on { <r1> rdf:reifies <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focustripleTermInverse",
+      "queryMapURL": "focustripleTermInverse_match_map.json",
+      "dataURL": "Ir1_reifies_TIa-Ip2-Ib.ttl"
+    },
+    {
+      "name": "focustripleTermInverse_fail-notReified",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "TripleTerm",
+        "FocusConstraint",
+        "ShapeMap",
+        "Inverse"
+      ],
+      "comment": "<S1> TRIPLE AND { ^rdf:reifies . + } on { <s1> <p1> <<( <a> <p2> <b> )>> } with the focus <<( <a> <p2> <b> )>>",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focustripleTermInverse",
+      "queryMapURL": "focustripleTermInverse_notReified_map.json",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.ttl"
+    },
+    {
+      "name": "focusvslanguageDirection_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "BaseDirection",
+        "FocusConstraint",
+        "ShapeMap"
+      ],
+      "comment": "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--rtl } with the focus \"x\"@ar--rtl",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focusvslanguageDirection",
+      "queryMapURL": "focusvslanguageDirection_match_map.json",
+      "dataURL": "Is1_Ip1_Lx-ar--rtl.ttl"
+    },
+    {
+      "name": "focusvslanguageDirection_fail-otherDirection",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "BaseDirection",
+        "FocusConstraint",
+        "ShapeMap"
+      ],
+      "comment": "<S1> [@ar--rtl] on { <s1> <p1> \"x\"@ar--ltr } with the focus \"x\"@ar--ltr",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/focusvslanguageDirection",
+      "queryMapURL": "focusvslanguageDirection_otherDirection_map.json",
+      "dataURL": "Is1_Ip1_Lx-ar--ltr.ttl"
     }
   ]
 }

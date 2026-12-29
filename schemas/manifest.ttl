@@ -750,6 +750,16 @@
         <#2inversedotNONASSERTEDExtends>
         <#1inversedotReifierRefExtended>
 
+        # RDF 1.2: annotations and shape maps
+        <#1dotAnnottripleTermPNAME>
+        <#1dotAnnottripleTerm>
+        <#1dotAnnottripleTermNested>
+        <#1dotAnnotLANG_DIR>
+        <#focustripleTermAnnotCode>
+        <#focustripleTerm>
+        <#focustripleTermInverse>
+        <#focusvslanguageDirection>
+
         # meta
         <#ShExR>
     ) .
@@ -6826,6 +6836,82 @@
     .
 
 # } RDF 1.2: RDF 1.2 and inverse triple constraints
+
+# RDF 1.2: annotations and shape maps {
+
+<#1dotAnnottripleTermPNAME> a sht:RepresentationTest ;
+    mf:name "1dotAnnottripleTermPNAME" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:TripleTermValue ;
+    sx:shex <1dotAnnottripleTermPNAME.shex> ;
+    sx:json <1dotAnnottripleTermPNAME.json> ;
+    sx:ttl <1dotAnnottripleTermPNAME.ttl> ;
+    .
+
+<#1dotAnnottripleTerm> a sht:RepresentationTest ;
+    mf:name "1dotAnnottripleTerm" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:TripleTermValue ;
+    sx:shex <1dotAnnottripleTerm.shex> ;
+    sx:json <1dotAnnottripleTerm.json> ;
+    sx:ttl <1dotAnnottripleTerm.ttl> ;
+    .
+
+<#1dotAnnottripleTermNested> a sht:RepresentationTest ;
+    mf:name "1dotAnnottripleTermNested" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:TripleTermValue , sht:NestedTripleTerm ;
+    sx:shex <1dotAnnottripleTermNested.shex> ;
+    sx:json <1dotAnnottripleTermNested.json> ;
+    sx:ttl <1dotAnnottripleTermNested.ttl> ;
+    .
+
+<#1dotAnnotLANG_DIR> a sht:RepresentationTest ;
+    mf:name "1dotAnnotLANG_DIR" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:BaseDirection ;
+    sx:shex <1dotAnnotLANG_DIR.shex> ;
+    sx:json <1dotAnnotLANG_DIR.json> ;
+    sx:ttl <1dotAnnotLANG_DIR.ttl> ;
+    .
+
+<#focustripleTermAnnotCode> a sht:RepresentationTest ;
+    mf:name "focustripleTermAnnotCode" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:Annotation , sht:SemanticAction , sht:TripleTerm ;
+    sx:shex <focustripleTermAnnotCode.shex> ;
+    sx:json <focustripleTermAnnotCode.json> ;
+    sx:ttl <focustripleTermAnnotCode.ttl> ;
+    .
+
+<#focustripleTerm> a sht:RepresentationTest ;
+    mf:name "focustripleTerm" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap ;
+    sx:shex <focustripleTerm.shex> ;
+    sx:json <focustripleTerm.json> ;
+    sx:ttl <focustripleTerm.ttl> ;
+    .
+
+<#focustripleTermInverse> a sht:RepresentationTest ;
+    mf:name "focustripleTermInverse" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeMap , sht:Inverse ;
+    sx:shex <focustripleTermInverse.shex> ;
+    sx:json <focustripleTermInverse.json> ;
+    sx:ttl <focustripleTermInverse.ttl> ;
+    .
+
+<#focusvslanguageDirection> a sht:RepresentationTest ;
+    mf:name "focusvslanguageDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:FocusConstraint , sht:ShapeMap ;
+    sx:shex <focusvslanguageDirection.shex> ;
+    sx:json <focusvslanguageDirection.json> ;
+    sx:ttl <focusvslanguageDirection.ttl> ;
+    .
+
+# } RDF 1.2: annotations and shape maps
 
 # meta {
 
