@@ -13336,4 +13336,1424 @@
   shex:shape <http://a.example/D>;
   shexMan:data <extends-abstract-or.ttl>;
   shex:node <http://a.example/via-X>
+] [
+  shexMan:name "1tripleTerm_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> TRIPLE } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> TRIPLE } on { <s1> <p1> _:b1 }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Bb1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm_fail-literal";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> TRIPLE } on { <s1> <p1> \"a\" }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_La.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm_fail-empty";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> TRIPLE } on { }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <empty.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm_pass-nested";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermdot_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermdot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermdot_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . . . )>> } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermdot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermKeyworddot_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE(. . .) } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermKeyworddot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermKeyworddot_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE(. . .) } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermKeyworddot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicate_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicate>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicate_fail-otherPredicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicate>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicate_pass-asserted";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicate>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicate_fail-onlyAsserted";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <a> . <a> <p2> <b> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicate>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Ia.Ia_Ip2_Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateKeyword_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE(. <p2> .) } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateKeyword>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateKeyword_fail-otherPredicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE(. <p2> .) } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateKeyword>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateA_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . a . )>> } on { <s1> <p1> <<( <a> rdf:type <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateA>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-type-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateA_fail-otherPredicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . a . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateA>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicatePNAME_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<(. <p2> .)>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicatePNAME>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicatevs_pass-first";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicatevs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicatevs_pass-second";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicatevs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicatevs_fail-neither";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p4> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicatevs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip4-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateiriStem_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> <<( . [<p>~] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateiriStem>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateiriStem_fail-noMatch";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> <<( . [<p>~] . )>> } on { <s1> <p1> <<( <a> <q2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateiriStem>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Iq2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateiriStemMinusiri_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> <<( . [<p>~ - <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateiriStemMinusiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicateiriStemMinusiri_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> <<( . [<p>~ - <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicateiriStemMinusiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicatedotMinusiri_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> <<( . [. - <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicatedotMinusiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermPredicatedotMinusiri_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> <<( . [. - <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermPredicatedotMinusiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectIRI_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( IRI . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectIRI_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( IRI . . )>> } on { <s1> <p1> <<( _:b1 <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TBb1-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectBNODE_pass-bnode";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( BNODE . . )>> } on { <s1> <p1> <<( _:b1 <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectBNODE>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TBb1-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectBNODE_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( BNODE . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectBNODE>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectvs_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( [<a>] . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectvs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectvs_fail-other";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( [<a>] . . )>> } on { <s1> <p1> <<( <c> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectvs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIc-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectIRI_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectIRI_fail-literal";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectIRI_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Bb1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectIRI_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> <<( <a> <p2> <b> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectBNODE_pass-bnode";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . BNODE )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectBNODE>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Bb1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectBNODE_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . BNODE )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectBNODE>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectLITERAL_pass-literal";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectLITERAL>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectLITERAL_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectLITERAL>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatype_pass-integer";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatype>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L5integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatype_fail-string";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> \"5\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatype>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L5.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatype_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatype>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatypeMininclusiveINTEGER_pass-equal";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype", "ComparatorFacet";
+  rdfs:comment "<S1> { <p1> <<( . . xsd:integer MININCLUSIVE 5 )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatypeMininclusiveINTEGER>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L5integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatypeMininclusiveINTEGER_fail-less";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype", "ComparatorFacet";
+  rdfs:comment "<S1> { <p1> <<( . . xsd:integer MININCLUSIVE 5 )>> } on { <s1> <p1> <<( <a> <p2> 4 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatypeMininclusiveINTEGER>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L4integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectvs_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectvs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectvs_pass-literal";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectvs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectvs_fail-other";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectvs>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatypeNotValue_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( . . <b> )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatypeNotValue>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectdatatypeNotValue_pass-datatyped";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( . . <b> )>> } on { <s1> <p1> <<( <a> <p2> \"x\"^^<b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectdatatypeNotValue>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lxb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm3NC_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm3NC>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L5integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm3NC_fail-subject";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( _:b1 <p2> 5 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm3NC>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TBb1-Ip2-L5integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm3NC_fail-predicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p3> 5 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm3NC>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-L5integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTerm3NC_fail-object";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind", "Datatype";
+  rdfs:comment "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTerm3NC>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRef_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRef_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRef_fail-object";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectRef_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( . . @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectRef_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( . . @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectObjectRef_pass-both";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> <p2> @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <b> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectObjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.Ib_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectObjectRef_fail-one";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> <p2> @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectObjectRef>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefIRI_pass-termIsNotNode";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> IRI on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefIRI_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference", "NodeKind";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> IRI on { <s1> <p1> <<( _:b1 <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TBb1-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectShape_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . . { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectShape>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectShape_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . . { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectShape>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectOR_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "OrValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectOR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectOR_pass-literal";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "OrValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectOR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectOR_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "OrValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectOR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Bb1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectAND_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectAND>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectAND_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> . _:b1 <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectAND>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Bb1.Bb1_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectAND_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectAND>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectNOT_pass-literal";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . NOT IRI )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectNOT>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectNOT_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . . NOT IRI )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectNOT>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermNested_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermNested>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermNested_fail-inner";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p4> <d> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermNested>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIc-Ip4-Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermNested_fail-flat";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermNested>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermNested3_pass-three";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . . <<( . . TRIPLE )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <<( <c> <p2> <d> )>> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermNested3>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIb-Ip2-TIc-Ip2-Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermNested3_fail-two";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> <<( . . <<( . . TRIPLE )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <c> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermNested3>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIb-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermRecursive_pass-zero";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm", "RecursiveData";
+  rdfs:comment "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> \"e\" }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermRecursive>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Le.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermRecursive_pass-two";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm", "RecursiveData";
+  rdfs:comment "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> \"e\" )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermRecursive>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIb-Ip2-Le.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermRecursive_fail-endIRI";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NestedTripleTerm", "RecursiveData";
+  rdfs:comment "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <c> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermRecursive>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIb-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCircular_pass-self";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference", "RecursiveData";
+  rdfs:comment "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <s1> <p2> <b> )>> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCircular>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIs1-Ip2-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCircular_pass-chain";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference", "RecursiveData";
+  rdfs:comment "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p3> <c> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCircular>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib;Ip3_Ic.Ia_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCircular_fail-broken";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "ValueReference", "RecursiveData";
+  rdfs:comment "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCircular>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermBnodeCoref_pass-same";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "BNodeCoreference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> BNODE { <p3> . } on { <s1> <p1> <<( _:b1 <p2> <b> )>> . _:b1 <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermBnodeCoref>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TBb1-Ip2-Ib.Bb1_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermBnodeCoref_fail-other";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "BNodeCoreference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> BNODE { <p3> . } on { <s1> <p1> <<( _:b1 <p2> <b> )>> . _:b2 <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermBnodeCoref>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TBb1-Ip2-Ib.Bb2_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermANDNOT_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "AndValueExpression", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermANDNOT>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermANDNOT_fail-literal";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "AndValueExpression", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermANDNOT>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermANDNOT_fail-notTripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "AndValueExpression", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermANDNOT>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermOR_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "OrValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermOR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermOR_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "OrValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermOR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermOR_fail-otherPredicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "OrValueExpression";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermOR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1NOTtripleTerm_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> NOT TRIPLE } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1NOTtripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1NOTtripleTerm_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> NOT TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1NOTtripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverse_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Inverse", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p2> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverse>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ic_Ip2_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverse_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Inverse", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverse>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCard2_pass-two";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE {2} } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCard2_fail-one";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE {2} } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCardStar_pass-zero";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE * } on { }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCardStar>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <empty.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCardStar_pass-two";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE * } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCardStar>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermCardStar_fail-mixed";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE * } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermCardStar>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtra1_pass-extraTripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Extra";
+  rdfs:comment "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtra1_pass-extraIRI";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Extra";
+  rdfs:comment "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtra1_fail-twoMatch";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Extra";
+  rdfs:comment "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtra1_fail-none";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Extra";
+  rdfs:comment "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermClosed_pass-only";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Closed";
+  rdfs:comment "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermClosed>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermClosed_pass-componentIsNotArc";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "Closed";
+  rdfs:comment "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <s1> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermClosed>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIs1-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermClosed_fail-other";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "Closed";
+  rdfs:comment "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p9> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermClosed>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib;Ip9_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2tripleTermPredicates_pass-both";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "EachOf", "RepeatedPredicate";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> ; <p1> <<( . <p3> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2tripleTermPredicates>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2tripleTermPredicates_fail-same";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "EachOf", "RepeatedPredicate";
+  rdfs:comment "<S1> { <p1> <<( . <p2> . )>> ; <p1> <<( . <p3> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2tripleTermPredicates>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "focustripleTerm-via-ref_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeReference";
+  rdfs:comment "<S1> { <p1> @<S2> } <S2> <<( IRI <p2> IRI )>> on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTerm-via-ref>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "focustripleTerm-via-ref_fail-noMatch";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "FocusConstraint", "ShapeReference";
+  rdfs:comment "<S1> { <p1> @<S2> } <S2> <<( IRI <p2> IRI )>> on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/focustripleTerm-via-ref>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dot_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "TriplePattern";
+  rdfs:comment "<S1> { <p1> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1iri_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1iri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1bnode_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> BNODE } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1bnode>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1literal_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> LITERAL } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1literal>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1nonliteral_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "NodeKind";
+  rdfs:comment "<S1> { <p1> NONLITERAL } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1nonliteral>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1literalLength_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "LengthFacet";
+  rdfs:comment "<S1> { <p1> LITERAL LENGTH 5 } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1literalLength>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1Length_fail-tripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTerm", "LengthFacet";
+  rdfs:comment "<S1> { <p1> LENGTH 5 } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1Length>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1NOTIRI_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTerm", "NotValueExpression";
+  rdfs:comment "<S1> { <p1> NOT IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1NOTIRI>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTerm_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTerm_fail-subject";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <c> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIc-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTerm_fail-predicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p3> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip3-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTerm_fail-object";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTerm_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <a> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Ia.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermA_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> a <b> )>>] } on { <s1> <p1> <<( <a> rdf:type <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermA>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-type-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermINTEGER_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> 1 )>>] } on { <s1> <p1> <<( <a> <p2> 1 )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermINTEGER>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L1integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermINTEGER_fail-lexical";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> 1 )>>] } on { <s1> <p1> <<( <a> <p2> \"01\"^^xsd:integer )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermINTEGER>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-L01integer.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermLANGTAG_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@en )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermLANGTAG>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb-en.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermLANGTAG_fail-otherLanguage";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@fr )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermLANGTAG>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb-fr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermLANGTAG_fail-noLanguage";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermLANGTAG>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermLANG_DIR_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet", "BaseDirection";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> \"b\"@ar--rtl )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@ar--rtl )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermLANG_DIR_fail-noDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet", "BaseDirection";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> \"b\"@ar--rtl )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@ar )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lb-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermNested_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <<( <c> <p3> <d> )>> )>>] } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermNested>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermNested_fail-inner";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet", "NestedTripleTerm";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <<( <c> <p3> <d> )>> )>>] } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <e> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermNested>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-TIc-Ip3-Ie.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val2tripleTermiri_pass-tripleTerm";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val2tripleTermiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val2tripleTermiri_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val2tripleTermiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val2tripleTermiri_fail-neither";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <o2> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val2tripleTermiri>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io2.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermCardPlus_pass-both";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>> <<( <a> <p2> <c> )>>] + } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermCardPlus>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1tripleTermCardPlus_fail-other";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "TripleTermValue", "ValueSet", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> [<<( <a> <p2> <b> )>> <<( <a> <p2> <c> )>>] + } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <d> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1tripleTermCardPlus>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Id.ttl>;
+  shex:node <http://a.example/s1>
 ]).

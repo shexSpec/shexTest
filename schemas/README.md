@@ -54,6 +54,31 @@ When representing a supplied value, shorthand numbers are capitolized ("DECIMAL"
 * Annot -
 * Semi - extra semicolon separators -- `\<S\> { :p1 .; :p2 .;| :p3 .; }` c.f. [2dotSemiSome1dotSemi](2dotSemiSome1dotSemi.shex)
 
+#### RDF 1.2
+
+These tests are for a proposed extension of ShEx to RDF 1.2.
+All of them have the trait `RDF12`, so an implementation without the extension can skip them.
+More traits name the feature: `TripleTerm`, `TripleTermValue`, `ReifiedTriple`, `Reifier`, `ReifierConstraint`, `NonAsserted`, `BaseDirection`.
+The tests with `BaseDirection`, and without a trait for triple terms or reifiers, are enough for RDF 1.2 Basic.
+
+* tripleTerm - a triple term constraint -- `\<S\> { :p1 <<( . :p2 . )>> }` c.f. [1tripleTermPredicate](1tripleTermPredicate.shex). The part that follows says what is constrained: Subject, Predicate or Object.
+* val1tripleTerm - a triple term in a value set -- `\<S\> { :p1 [<<( :a :p2 :b )>>] }` c.f. [1val1tripleTerm](1val1tripleTerm.shex)
+* reifiedTriple - a reifier of a triple -- `\<S\> { :p1 << . :p2 . >> }` c.f. [1reifiedTriple](1reifiedTriple.shex)
+* Reifier - a constraint on the reifiers of the matched triple -- `\<S\> { :p1 . {| :p2 . |} }` c.f. [1dotReifierTE](1dotReifierTE.shex). A cardinality before "Reifier" is for the triples. A cardinality after it is for the reifiers: c.f. [1cardStarReifier](1cardStarReifier.shex), [1dotReifierCardStar](1dotReifierCardStar.shex)
+* NONASSERTED - triples that have a reifier but are not in the graph -- `\<S\> { NONASSERTED :p1 . }` c.f. [1dotNONASSERTED](1dotNONASSERTED.shex)
+* ASSERTEDOpt - triples that are in the graph or have a reifier -- `\<S\> { ASSERTED? :p1 . }` c.f. [1dotASSERTEDOpt](1dotASSERTEDOpt.shex)
+* ExtraNONASSERTED - other non-asserted triples are permitted -- `\<S\> EXTRA NONASSERTED :p1 { NONASSERTED :p1 IRI }` c.f. [1dotNONASSERTEDExtraNONASSERTED1](1dotNONASSERTEDExtraNONASSERTED1.shex). `Extra` without `NONASSERTED` is only for the asserted triples.
+* wildcardNONASSERTED - the other non-asserted triples, with any predicate -- `\<S\> { NONASSERTED . . }` c.f. [1wildcardNONASSERTED](1wildcardNONASSERTED.shex)
+* Direction - a language tag with a base direction -- `\<S\> { :p1 [@ar--rtl] }` c.f. [1val1languageDirection](1val1languageDirection.shex)
+* AnnottripleTerm - a triple term as the object of an annotation -- `\<S\> { :p1 . // :annot <<( :a :p2 :b )>> }` c.f. [1dotAnnottripleTerm](1dotAnnottripleTerm.shex)
+
+The tests `focustripleTerm_…` have a triple term as the focus node.
+Their shape map has the node as a string, with the syntax of Turtle.
+
+The names of the data files are made from their triples, as in the other tests.
+`T` starts a triple term with its three parts, and `reifies` is `rdf:reifies`:
+[Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic](../validation/Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl) has the triple `:s1 :p1 :o1`, its reifier `:r1`, and `:r1 :p2 :c`.
+
 ## Exploration of OneOf and EachOf
 
 The following tests cover 2-levels of combinatorics of OneOf and EachOf constructs.

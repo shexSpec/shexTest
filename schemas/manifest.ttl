@@ -509,6 +509,66 @@
         <#ExtendANDExtend3GAND3G>
         <#vitals-RESTRICTS>
 
+        # RDF 1.2: triple terms
+        <#1tripleTerm>
+        <#1tripleTermdot>
+        <#1tripleTermKeyworddot>
+        <#1tripleTermKeywordLowercase>
+        <#1tripleTermPredicate>
+        <#1tripleTermPredicateKeyword>
+        <#1tripleTermPredicateA>
+        <#1tripleTermPredicatePNAME>
+        <#1tripleTermPredicatevs>
+        <#1tripleTermPredicateiriStem>
+        <#1tripleTermPredicateiriStemMinusiri>
+        <#1tripleTermPredicatedotMinusiri>
+        <#1tripleTermSubjectIRI>
+        <#1tripleTermSubjectBNODE>
+        <#1tripleTermSubjectvs>
+        <#1tripleTermObjectIRI>
+        <#1tripleTermObjectBNODE>
+        <#1tripleTermObjectLITERAL>
+        <#1tripleTermObjectdatatype>
+        <#1tripleTermObjectdatatypeMininclusiveINTEGER>
+        <#1tripleTermObjectvs>
+        <#1tripleTermObjectdatatypeNotValue>
+        <#1tripleTerm3NC>
+        <#1tripleTermSubjectRef>
+        <#1tripleTermObjectRef>
+        <#1tripleTermSubjectObjectRef>
+        <#1tripleTermSubjectRefIRI>
+        <#1tripleTermObjectShape>
+        <#1tripleTermObjectOR>
+        <#1tripleTermObjectAND>
+        <#1tripleTermObjectNOT>
+        <#1tripleTermNested>
+        <#1tripleTermNested3>
+        <#1tripleTermRecursive>
+        <#1tripleTermCircular>
+        <#1tripleTermBnodeCoref>
+        <#1tripleTermANDNOT>
+        <#1tripleTermOR>
+        <#1NOTtripleTerm>
+        <#1tripleTermInverse>
+        <#1tripleTermCard2>
+        <#1tripleTermCardStar>
+        <#1tripleTermExtra1>
+        <#1tripleTermClosed>
+        <#2tripleTermPredicates>
+        <#1tripleTermAnnotCode>
+        <#focustripleTerm-via-ref>
+        <#starttripleTermRef>
+
+        # RDF 1.2: triple terms in value sets
+        <#1val1tripleTerm>
+        <#1val1tripleTermA>
+        <#1val1tripleTermINTEGER>
+        <#1val1tripleTermLANGTAG>
+        <#1val1tripleTermLANG_DIR>
+        <#1val1tripleTermNested>
+        <#1val2tripleTermiri>
+        <#1val1tripleTermCardPlus>
+
         # meta
         <#ShExR>
     ) .
@@ -4528,6 +4588,518 @@
     .
 
 # } abstract extends
+
+# RDF 1.2: triple terms {
+
+<#1tripleTerm> a sht:RepresentationTest ;
+    mf:name "1tripleTerm" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:TriplePattern ;
+    sx:shex <1tripleTerm.shex> ;
+    sx:json <1tripleTerm.json> ;
+    sx:ttl <1tripleTerm.ttl> ;
+    .
+
+<#1tripleTermdot> a sht:RepresentationTest ;
+    mf:name "1tripleTermdot" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermdot.shex> ;
+    sx:json <1tripleTermdot.json> ;
+    sx:ttl <1tripleTermdot.ttl> ;
+    .
+
+<#1tripleTermKeyworddot> a sht:RepresentationTest ;
+    mf:name "1tripleTermKeyworddot" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermKeyworddot.shex> ;
+    sx:json <1tripleTermKeyworddot.json> ;
+    sx:ttl <1tripleTermKeyworddot.ttl> ;
+    .
+
+<#1tripleTermKeywordLowercase> a sht:RepresentationTest ;
+    mf:name "1tripleTermKeywordLowercase" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermKeywordLowercase.shex> ;
+    sx:json <1tripleTermKeywordLowercase.json> ;
+    sx:ttl <1tripleTermKeywordLowercase.ttl> ;
+    .
+
+<#1tripleTermPredicate> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicate" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermPredicate.shex> ;
+    sx:json <1tripleTermPredicate.json> ;
+    sx:ttl <1tripleTermPredicate.ttl> ;
+    .
+
+<#1tripleTermPredicateKeyword> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicateKeyword" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermPredicateKeyword.shex> ;
+    sx:json <1tripleTermPredicateKeyword.json> ;
+    sx:ttl <1tripleTermPredicateKeyword.ttl> ;
+    .
+
+<#1tripleTermPredicateA> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicateA" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermPredicateA.shex> ;
+    sx:json <1tripleTermPredicateA.json> ;
+    sx:ttl <1tripleTermPredicateA.ttl> ;
+    .
+
+<#1tripleTermPredicatePNAME> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicatePNAME" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermPredicatePNAME.shex> ;
+    sx:json <1tripleTermPredicatePNAME.json> ;
+    sx:ttl <1tripleTermPredicatePNAME.ttl> ;
+    .
+
+<#1tripleTermPredicatevs> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicatevs" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueSet ;
+    sx:shex <1tripleTermPredicatevs.shex> ;
+    sx:json <1tripleTermPredicatevs.json> ;
+    sx:ttl <1tripleTermPredicatevs.ttl> ;
+    .
+
+<#1tripleTermPredicateiriStem> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicateiriStem" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueSet , sht:Stem ;
+    sx:shex <1tripleTermPredicateiriStem.shex> ;
+    sx:json <1tripleTermPredicateiriStem.json> ;
+    sx:ttl <1tripleTermPredicateiriStem.ttl> ;
+    .
+
+<#1tripleTermPredicateiriStemMinusiri> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicateiriStemMinusiri" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueSet , sht:Stem ;
+    sx:shex <1tripleTermPredicateiriStemMinusiri.shex> ;
+    sx:json <1tripleTermPredicateiriStemMinusiri.json> ;
+    sx:ttl <1tripleTermPredicateiriStemMinusiri.ttl> ;
+    .
+
+<#1tripleTermPredicatedotMinusiri> a sht:RepresentationTest ;
+    mf:name "1tripleTermPredicatedotMinusiri" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueSet , sht:Stem ;
+    sx:shex <1tripleTermPredicatedotMinusiri.shex> ;
+    sx:json <1tripleTermPredicatedotMinusiri.json> ;
+    sx:ttl <1tripleTermPredicatedotMinusiri.ttl> ;
+    .
+
+<#1tripleTermSubjectIRI> a sht:RepresentationTest ;
+    mf:name "1tripleTermSubjectIRI" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NodeKind ;
+    sx:shex <1tripleTermSubjectIRI.shex> ;
+    sx:json <1tripleTermSubjectIRI.json> ;
+    sx:ttl <1tripleTermSubjectIRI.ttl> ;
+    .
+
+<#1tripleTermSubjectBNODE> a sht:RepresentationTest ;
+    mf:name "1tripleTermSubjectBNODE" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NodeKind ;
+    sx:shex <1tripleTermSubjectBNODE.shex> ;
+    sx:json <1tripleTermSubjectBNODE.json> ;
+    sx:ttl <1tripleTermSubjectBNODE.ttl> ;
+    .
+
+<#1tripleTermSubjectvs> a sht:RepresentationTest ;
+    mf:name "1tripleTermSubjectvs" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueSet ;
+    sx:shex <1tripleTermSubjectvs.shex> ;
+    sx:json <1tripleTermSubjectvs.json> ;
+    sx:ttl <1tripleTermSubjectvs.ttl> ;
+    .
+
+<#1tripleTermObjectIRI> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectIRI" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NodeKind ;
+    sx:shex <1tripleTermObjectIRI.shex> ;
+    sx:json <1tripleTermObjectIRI.json> ;
+    sx:ttl <1tripleTermObjectIRI.ttl> ;
+    .
+
+<#1tripleTermObjectBNODE> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectBNODE" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NodeKind ;
+    sx:shex <1tripleTermObjectBNODE.shex> ;
+    sx:json <1tripleTermObjectBNODE.json> ;
+    sx:ttl <1tripleTermObjectBNODE.ttl> ;
+    .
+
+<#1tripleTermObjectLITERAL> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectLITERAL" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NodeKind ;
+    sx:shex <1tripleTermObjectLITERAL.shex> ;
+    sx:json <1tripleTermObjectLITERAL.json> ;
+    sx:ttl <1tripleTermObjectLITERAL.ttl> ;
+    .
+
+<#1tripleTermObjectdatatype> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectdatatype" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Datatype ;
+    sx:shex <1tripleTermObjectdatatype.shex> ;
+    sx:json <1tripleTermObjectdatatype.json> ;
+    sx:ttl <1tripleTermObjectdatatype.ttl> ;
+    .
+
+<#1tripleTermObjectdatatypeMininclusiveINTEGER> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectdatatypeMininclusiveINTEGER" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Datatype , sht:ComparatorFacet ;
+    sx:shex <1tripleTermObjectdatatypeMininclusiveINTEGER.shex> ;
+    sx:json <1tripleTermObjectdatatypeMininclusiveINTEGER.json> ;
+    sx:ttl <1tripleTermObjectdatatypeMininclusiveINTEGER.ttl> ;
+    .
+
+<#1tripleTermObjectvs> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectvs" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueSet ;
+    sx:shex <1tripleTermObjectvs.shex> ;
+    sx:json <1tripleTermObjectvs.json> ;
+    sx:ttl <1tripleTermObjectvs.ttl> ;
+    .
+
+<#1tripleTermObjectdatatypeNotValue> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectdatatypeNotValue" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Datatype ;
+    sx:shex <1tripleTermObjectdatatypeNotValue.shex> ;
+    sx:json <1tripleTermObjectdatatypeNotValue.json> ;
+    sx:ttl <1tripleTermObjectdatatypeNotValue.ttl> ;
+    .
+
+<#1tripleTerm3NC> a sht:RepresentationTest ;
+    mf:name "1tripleTerm3NC" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NodeKind , sht:Datatype ;
+    sx:shex <1tripleTerm3NC.shex> ;
+    sx:json <1tripleTerm3NC.json> ;
+    sx:ttl <1tripleTerm3NC.ttl> ;
+    .
+
+<#1tripleTermSubjectRef> a sht:RepresentationTest ;
+    mf:name "1tripleTermSubjectRef" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueReference ;
+    sx:shex <1tripleTermSubjectRef.shex> ;
+    sx:json <1tripleTermSubjectRef.json> ;
+    sx:ttl <1tripleTermSubjectRef.ttl> ;
+    .
+
+<#1tripleTermObjectRef> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectRef" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueReference ;
+    sx:shex <1tripleTermObjectRef.shex> ;
+    sx:json <1tripleTermObjectRef.json> ;
+    sx:ttl <1tripleTermObjectRef.ttl> ;
+    .
+
+<#1tripleTermSubjectObjectRef> a sht:RepresentationTest ;
+    mf:name "1tripleTermSubjectObjectRef" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueReference ;
+    sx:shex <1tripleTermSubjectObjectRef.shex> ;
+    sx:json <1tripleTermSubjectObjectRef.json> ;
+    sx:ttl <1tripleTermSubjectObjectRef.ttl> ;
+    .
+
+<#1tripleTermSubjectRefIRI> a sht:RepresentationTest ;
+    mf:name "1tripleTermSubjectRefIRI" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueReference , sht:NodeKind ;
+    sx:shex <1tripleTermSubjectRefIRI.shex> ;
+    sx:json <1tripleTermSubjectRefIRI.json> ;
+    sx:ttl <1tripleTermSubjectRefIRI.ttl> ;
+    .
+
+<#1tripleTermObjectShape> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectShape" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm ;
+    sx:shex <1tripleTermObjectShape.shex> ;
+    sx:json <1tripleTermObjectShape.json> ;
+    sx:ttl <1tripleTermObjectShape.ttl> ;
+    .
+
+<#1tripleTermObjectOR> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectOR" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:OrValueExpression ;
+    sx:shex <1tripleTermObjectOR.shex> ;
+    sx:json <1tripleTermObjectOR.json> ;
+    sx:ttl <1tripleTermObjectOR.ttl> ;
+    .
+
+<#1tripleTermObjectAND> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectAND" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:AndValueExpression ;
+    sx:shex <1tripleTermObjectAND.shex> ;
+    sx:json <1tripleTermObjectAND.json> ;
+    sx:ttl <1tripleTermObjectAND.ttl> ;
+    .
+
+<#1tripleTermObjectNOT> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectNOT" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NotValueExpression ;
+    sx:shex <1tripleTermObjectNOT.shex> ;
+    sx:json <1tripleTermObjectNOT.json> ;
+    sx:ttl <1tripleTermObjectNOT.ttl> ;
+    .
+
+<#1tripleTermNested> a sht:RepresentationTest ;
+    mf:name "1tripleTermNested" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NestedTripleTerm ;
+    sx:shex <1tripleTermNested.shex> ;
+    sx:json <1tripleTermNested.json> ;
+    sx:ttl <1tripleTermNested.ttl> ;
+    .
+
+<#1tripleTermNested3> a sht:RepresentationTest ;
+    mf:name "1tripleTermNested3" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NestedTripleTerm ;
+    sx:shex <1tripleTermNested3.shex> ;
+    sx:json <1tripleTermNested3.json> ;
+    sx:ttl <1tripleTermNested3.ttl> ;
+    .
+
+<#1tripleTermRecursive> a sht:RepresentationTest ;
+    mf:name "1tripleTermRecursive" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NestedTripleTerm , sht:RecursiveData ;
+    sx:shex <1tripleTermRecursive.shex> ;
+    sx:json <1tripleTermRecursive.json> ;
+    sx:ttl <1tripleTermRecursive.ttl> ;
+    .
+
+<#1tripleTermCircular> a sht:RepresentationTest ;
+    mf:name "1tripleTermCircular" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:ValueReference , sht:RecursiveData ;
+    sx:shex <1tripleTermCircular.shex> ;
+    sx:json <1tripleTermCircular.json> ;
+    sx:ttl <1tripleTermCircular.ttl> ;
+    .
+
+<#1tripleTermBnodeCoref> a sht:RepresentationTest ;
+    mf:name "1tripleTermBnodeCoref" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:BNodeCoreference ;
+    sx:shex <1tripleTermBnodeCoref.shex> ;
+    sx:json <1tripleTermBnodeCoref.json> ;
+    sx:ttl <1tripleTermBnodeCoref.ttl> ;
+    .
+
+<#1tripleTermANDNOT> a sht:RepresentationTest ;
+    mf:name "1tripleTermANDNOT" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:AndValueExpression , sht:NotValueExpression ;
+    sx:shex <1tripleTermANDNOT.shex> ;
+    sx:json <1tripleTermANDNOT.json> ;
+    sx:ttl <1tripleTermANDNOT.ttl> ;
+    .
+
+<#1tripleTermOR> a sht:RepresentationTest ;
+    mf:name "1tripleTermOR" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:OrValueExpression ;
+    sx:shex <1tripleTermOR.shex> ;
+    sx:json <1tripleTermOR.json> ;
+    sx:ttl <1tripleTermOR.ttl> ;
+    .
+
+<#1NOTtripleTerm> a sht:RepresentationTest ;
+    mf:name "1NOTtripleTerm" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NotValueExpression ;
+    sx:shex <1NOTtripleTerm.shex> ;
+    sx:json <1NOTtripleTerm.json> ;
+    sx:ttl <1NOTtripleTerm.ttl> ;
+    .
+
+<#1tripleTermInverse> a sht:RepresentationTest ;
+    mf:name "1tripleTermInverse" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Inverse , sht:AndValueExpression ;
+    sx:shex <1tripleTermInverse.shex> ;
+    sx:json <1tripleTermInverse.json> ;
+    sx:ttl <1tripleTermInverse.ttl> ;
+    .
+
+<#1tripleTermCard2> a sht:RepresentationTest ;
+    mf:name "1tripleTermCard2" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NonDotCardinality ;
+    sx:shex <1tripleTermCard2.shex> ;
+    sx:json <1tripleTermCard2.json> ;
+    sx:ttl <1tripleTermCard2.ttl> ;
+    .
+
+<#1tripleTermCardStar> a sht:RepresentationTest ;
+    mf:name "1tripleTermCardStar" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:NonDotCardinality ;
+    sx:shex <1tripleTermCardStar.shex> ;
+    sx:json <1tripleTermCardStar.json> ;
+    sx:ttl <1tripleTermCardStar.ttl> ;
+    .
+
+<#1tripleTermExtra1> a sht:RepresentationTest ;
+    mf:name "1tripleTermExtra1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Extra ;
+    sx:shex <1tripleTermExtra1.shex> ;
+    sx:json <1tripleTermExtra1.json> ;
+    sx:ttl <1tripleTermExtra1.ttl> ;
+    .
+
+<#1tripleTermClosed> a sht:RepresentationTest ;
+    mf:name "1tripleTermClosed" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Closed ;
+    sx:shex <1tripleTermClosed.shex> ;
+    sx:json <1tripleTermClosed.json> ;
+    sx:ttl <1tripleTermClosed.ttl> ;
+    .
+
+<#2tripleTermPredicates> a sht:RepresentationTest ;
+    mf:name "2tripleTermPredicates" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:EachOf , sht:RepeatedPredicate ;
+    sx:shex <2tripleTermPredicates.shex> ;
+    sx:json <2tripleTermPredicates.json> ;
+    sx:ttl <2tripleTermPredicates.ttl> ;
+    .
+
+<#1tripleTermAnnotCode> a sht:RepresentationTest ;
+    mf:name "1tripleTermAnnotCode" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Annotation , sht:SemanticAction ;
+    sx:shex <1tripleTermAnnotCode.shex> ;
+    sx:json <1tripleTermAnnotCode.json> ;
+    sx:ttl <1tripleTermAnnotCode.ttl> ;
+    .
+
+<#focustripleTerm-via-ref> a sht:RepresentationTest ;
+    mf:name "focustripleTerm-via-ref" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:FocusConstraint , sht:ShapeReference ;
+    sx:shex <focustripleTerm-via-ref.shex> ;
+    sx:json <focustripleTerm-via-ref.json> ;
+    sx:ttl <focustripleTerm-via-ref.ttl> ;
+    .
+
+<#starttripleTermRef> a sht:RepresentationTest ;
+    mf:name "starttripleTermRef" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTerm , sht:Start ;
+    sx:shex <starttripleTermRef.shex> ;
+    sx:json <starttripleTermRef.json> ;
+    sx:ttl <starttripleTermRef.ttl> ;
+    .
+
+# } RDF 1.2: triple terms
+
+# RDF 1.2: triple terms in value sets {
+
+<#1val1tripleTerm> a sht:RepresentationTest ;
+    mf:name "1val1tripleTerm" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet ;
+    sx:shex <1val1tripleTerm.shex> ;
+    sx:json <1val1tripleTerm.json> ;
+    sx:ttl <1val1tripleTerm.ttl> ;
+    .
+
+<#1val1tripleTermA> a sht:RepresentationTest ;
+    mf:name "1val1tripleTermA" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet ;
+    sx:shex <1val1tripleTermA.shex> ;
+    sx:json <1val1tripleTermA.json> ;
+    sx:ttl <1val1tripleTermA.ttl> ;
+    .
+
+<#1val1tripleTermINTEGER> a sht:RepresentationTest ;
+    mf:name "1val1tripleTermINTEGER" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet ;
+    sx:shex <1val1tripleTermINTEGER.shex> ;
+    sx:json <1val1tripleTermINTEGER.json> ;
+    sx:ttl <1val1tripleTermINTEGER.ttl> ;
+    .
+
+<#1val1tripleTermLANGTAG> a sht:RepresentationTest ;
+    mf:name "1val1tripleTermLANGTAG" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet ;
+    sx:shex <1val1tripleTermLANGTAG.shex> ;
+    sx:json <1val1tripleTermLANGTAG.json> ;
+    sx:ttl <1val1tripleTermLANGTAG.ttl> ;
+    .
+
+<#1val1tripleTermLANG_DIR> a sht:RepresentationTest ;
+    mf:name "1val1tripleTermLANG_DIR" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet , sht:BaseDirection ;
+    sx:shex <1val1tripleTermLANG_DIR.shex> ;
+    sx:json <1val1tripleTermLANG_DIR.json> ;
+    sx:ttl <1val1tripleTermLANG_DIR.ttl> ;
+    .
+
+<#1val1tripleTermNested> a sht:RepresentationTest ;
+    mf:name "1val1tripleTermNested" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet , sht:NestedTripleTerm ;
+    sx:shex <1val1tripleTermNested.shex> ;
+    sx:json <1val1tripleTermNested.json> ;
+    sx:ttl <1val1tripleTermNested.ttl> ;
+    .
+
+<#1val2tripleTermiri> a sht:RepresentationTest ;
+    mf:name "1val2tripleTermiri" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet ;
+    sx:shex <1val2tripleTermiri.shex> ;
+    sx:json <1val2tripleTermiri.json> ;
+    sx:ttl <1val2tripleTermiri.ttl> ;
+    .
+
+<#1val1tripleTermCardPlus> a sht:RepresentationTest ;
+    mf:name "1val1tripleTermCardPlus" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:TripleTermValue , sht:ValueSet , sht:NonDotCardinality ;
+    sx:shex <1val1tripleTermCardPlus.shex> ;
+    sx:json <1val1tripleTermCardPlus.json> ;
+    sx:ttl <1val1tripleTermCardPlus.ttl> ;
+    .
+
+# } RDF 1.2: triple terms in value sets
 
 # meta {
 

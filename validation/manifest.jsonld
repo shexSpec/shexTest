@@ -23035,6 +23035,2724 @@
           ],
           "comment": "ABSTRACT <A> { <p1> . } <X> { <p3> . } <D> @<X> OR EXTENDS @<A> { <p2> . } on { <via-X> <p3> <o3> } as <D>",
           "status": "mf:Approved"
+        },
+        {
+          "@id": "#1tripleTerm_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm_pass-tripleTerm",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm_fail-iri",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm_fail-bnode",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Bb1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm_fail-bnode",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE } on { <s1> <p1> _:b1 }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm_fail-literal",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm_fail-literal",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE } on { <s1> <p1> \"a\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm_fail-empty",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm_fail-empty",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm_pass-nested",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm_pass-nested",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermdot_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermdot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermdot_pass-tripleTerm",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermdot_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermdot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermdot_fail-iri",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . . )>> } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermKeyworddot_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermKeyworddot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermKeyworddot_pass-tripleTerm",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE(. . .) } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermKeyworddot_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermKeyworddot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermKeyworddot_fail-iri",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE(. . .) } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicate_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicate.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicate_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicate_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicate.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicate_fail-otherPredicate",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicate_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicate.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicate_pass-asserted",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicate_fail-onlyAsserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicate.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ia.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicate_fail-onlyAsserted",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <a> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateKeyword_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateKeyword.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateKeyword_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE(. <p2> .) } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateKeyword_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateKeyword.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateKeyword_fail-otherPredicate",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE(. <p2> .) } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateA_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateA.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-type-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateA_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . a . )>> } on { <s1> <p1> <<( <a> rdf:type <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateA_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateA.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateA_fail-otherPredicate",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . a . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicatePNAME_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicatePNAME.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicatePNAME_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<(. <p2> .)>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicatevs_pass-first",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicatevs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicatevs_pass-first",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicatevs_pass-second",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicatevs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicatevs_pass-second",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicatevs_fail-neither",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicatevs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip4-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicatevs_fail-neither",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p4> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateiriStem_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateiriStem.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateiriStem_pass-match",
+          "trait": [
+            "RDF12",
+            "Stem",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p>~] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateiriStem_fail-noMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateiriStem.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Iq2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateiriStem_fail-noMatch",
+          "trait": [
+            "RDF12",
+            "Stem",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p>~] . )>> } on { <s1> <p1> <<( <a> <q2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateiriStemMinusiri_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateiriStemMinusiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateiriStemMinusiri_pass-match",
+          "trait": [
+            "RDF12",
+            "Stem",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p>~ - <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicateiriStemMinusiri_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicateiriStemMinusiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicateiriStemMinusiri_fail-excluded",
+          "trait": [
+            "RDF12",
+            "Stem",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [<p>~ - <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicatedotMinusiri_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicatedotMinusiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicatedotMinusiri_pass-match",
+          "trait": [
+            "RDF12",
+            "Stem",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [. - <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermPredicatedotMinusiri_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermPredicatedotMinusiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermPredicatedotMinusiri_fail-excluded",
+          "trait": [
+            "RDF12",
+            "Stem",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . [. - <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectIRI_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectIRI_pass-iri",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( IRI . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectIRI_fail-bnode",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TBb1-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectIRI_fail-bnode",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( IRI . . )>> } on { <s1> <p1> <<( _:b1 <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectBNODE_pass-bnode",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectBNODE.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TBb1-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectBNODE_pass-bnode",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( BNODE . . )>> } on { <s1> <p1> <<( _:b1 <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectBNODE_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectBNODE.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectBNODE_fail-iri",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( BNODE . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectvs_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectvs_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( [<a>] . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectvs_fail-other",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIc-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectvs_fail-other",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( [<a>] . . )>> } on { <s1> <p1> <<( <c> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectIRI_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectIRI_pass-iri",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectIRI_fail-literal",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectIRI_fail-literal",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectIRI_fail-bnode",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Bb1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectIRI_fail-bnode",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectIRI_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectIRI_fail-tripleTerm",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> <<( <a> <p2> <b> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectBNODE_pass-bnode",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectBNODE.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Bb1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectBNODE_pass-bnode",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . BNODE )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectBNODE_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectBNODE.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectBNODE_fail-iri",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . BNODE )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectLITERAL_pass-literal",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectLITERAL.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectLITERAL_pass-literal",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectLITERAL_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectLITERAL.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectLITERAL_fail-iri",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatype_pass-integer",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatype.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L5integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatype_pass-integer",
+          "trait": [
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatype_fail-string",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatype.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L5.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatype_fail-string",
+          "trait": [
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> \"5\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatype_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatype.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatype_fail-iri",
+          "trait": [
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatypeMininclusiveINTEGER_pass-equal",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatypeMininclusiveINTEGER.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L5integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatypeMininclusiveINTEGER_pass-equal",
+          "trait": [
+            "ComparatorFacet",
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . xsd:integer MININCLUSIVE 5 )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatypeMininclusiveINTEGER_fail-less",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatypeMininclusiveINTEGER.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L4integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatypeMininclusiveINTEGER_fail-less",
+          "trait": [
+            "ComparatorFacet",
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . xsd:integer MININCLUSIVE 5 )>> } on { <s1> <p1> <<( <a> <p2> 4 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectvs_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectvs_pass-iri",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectvs_pass-literal",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectvs_pass-literal",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectvs_fail-other",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectvs_fail-other",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatypeNotValue_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatypeNotValue.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatypeNotValue_fail-iri",
+          "trait": [
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . <b> )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectdatatypeNotValue_pass-datatyped",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectdatatypeNotValue.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lxb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectdatatypeNotValue_pass-datatyped",
+          "trait": [
+            "Datatype",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . <b> )>> } on { <s1> <p1> <<( <a> <p2> \"x\"^^<b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm3NC_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTerm3NC.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L5integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm3NC_pass-match",
+          "trait": [
+            "Datatype",
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm3NC_fail-subject",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm3NC.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TBb1-Ip2-L5integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm3NC_fail-subject",
+          "trait": [
+            "Datatype",
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( _:b1 <p2> 5 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm3NC_fail-predicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm3NC.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-L5integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm3NC_fail-predicate",
+          "trait": [
+            "Datatype",
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p3> 5 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTerm3NC_fail-object",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTerm3NC.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTerm3NC_fail-object",
+          "trait": [
+            "Datatype",
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectRef_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectRef_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectRef_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectRef_fail-missing",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectRef_fail-object",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectRef_fail-object",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectRef_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectRef_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( . . @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectRef_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectRef_fail-missing",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( . . @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectObjectRef_pass-both",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectObjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.Ib_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectObjectRef_pass-both",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> <p2> @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <b> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectObjectRef_fail-one",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectObjectRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectObjectRef_fail-one",
+          "trait": [
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> <p2> @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectRefIRI_pass-termIsNotNode",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectRefIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectRefIRI_pass-termIsNotNode",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> IRI on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermSubjectRefIRI_fail-bnode",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermSubjectRefIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TBb1-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermSubjectRefIRI_fail-bnode",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> IRI on { <s1> <p1> <<( _:b1 <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectShape_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectShape.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectShape_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectShape_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectShape.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectShape_fail-missing",
+          "trait": [
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectOR_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectOR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectOR_pass-iri",
+          "trait": [
+            "OrValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectOR_pass-literal",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectOR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectOR_pass-literal",
+          "trait": [
+            "OrValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectOR_fail-bnode",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectOR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Bb1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectOR_fail-bnode",
+          "trait": [
+            "OrValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectAND_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectAND.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectAND_pass-match",
+          "trait": [
+            "AndValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectAND_fail-bnode",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectAND.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Bb1.Bb1_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectAND_fail-bnode",
+          "trait": [
+            "AndValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> . _:b1 <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectAND_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectAND.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectAND_fail-missing",
+          "trait": [
+            "AndValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectNOT_pass-literal",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectNOT.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectNOT_pass-literal",
+          "trait": [
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . NOT IRI )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectNOT_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectNOT.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectNOT_fail-iri",
+          "trait": [
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . NOT IRI )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNested_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermNested.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNested_pass-match",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNested_fail-inner",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermNested.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip4-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNested_fail-inner",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p4> <d> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNested_fail-flat",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermNested.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNested_fail-flat",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNested3_pass-three",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermNested3.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIb-Ip2-TIc-Ip2-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNested3_pass-three",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . <<( . . TRIPLE )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <<( <c> <p2> <d> )>> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNested3_fail-two",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermNested3.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIb-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNested3_fail-two",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . <<( . . TRIPLE )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <c> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermRecursive_pass-zero",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermRecursive.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Le.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermRecursive_pass-zero",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "RecursiveData",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> \"e\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermRecursive_pass-two",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermRecursive.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIb-Ip2-Le.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermRecursive_pass-two",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "RecursiveData",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> \"e\" )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermRecursive_fail-endIRI",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermRecursive.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIb-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermRecursive_fail-endIRI",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "RecursiveData",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <c> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCircular_pass-self",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermCircular.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIs1-Ip2-Ib;Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCircular_pass-self",
+          "trait": [
+            "RDF12",
+            "RecursiveData",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <s1> <p2> <b> )>> . <s1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCircular_pass-chain",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermCircular.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib;Ip3_Ic.Ia_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCircular_pass-chain",
+          "trait": [
+            "RDF12",
+            "RecursiveData",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p3> <c> . <a> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCircular_fail-broken",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermCircular.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib;Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCircular_fail-broken",
+          "trait": [
+            "RDF12",
+            "RecursiveData",
+            "TripleTerm",
+            "ValueReference"
+          ],
+          "comment": "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermBnodeCoref_pass-same",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermBnodeCoref.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TBb1-Ip2-Ib.Bb1_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermBnodeCoref_pass-same",
+          "trait": [
+            "BNodeCoreference",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> BNODE { <p3> . } on { <s1> <p1> <<( _:b1 <p2> <b> )>> . _:b1 <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermBnodeCoref_fail-other",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermBnodeCoref.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TBb1-Ip2-Ib.Bb2_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermBnodeCoref_fail-other",
+          "trait": [
+            "BNodeCoreference",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> BNODE { <p3> . } on { <s1> <p1> <<( _:b1 <p2> <b> )>> . _:b2 <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermANDNOT_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermANDNOT.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermANDNOT_pass-iri",
+          "trait": [
+            "AndValueExpression",
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermANDNOT_fail-literal",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermANDNOT.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermANDNOT_fail-literal",
+          "trait": [
+            "AndValueExpression",
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermANDNOT_fail-notTripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermANDNOT.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermANDNOT_fail-notTripleTerm",
+          "trait": [
+            "AndValueExpression",
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermOR_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermOR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermOR_pass-tripleTerm",
+          "trait": [
+            "OrValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermOR_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermOR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermOR_pass-iri",
+          "trait": [
+            "OrValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermOR_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermOR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermOR_fail-otherPredicate",
+          "trait": [
+            "OrValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1NOTtripleTerm_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1NOTtripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1NOTtripleTerm_pass-iri",
+          "trait": [
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NOT TRIPLE } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1NOTtripleTerm_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1NOTtripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1NOTtripleTerm_fail-tripleTerm",
+          "trait": [
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NOT TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermInverse_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermInverse.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ic_Ip2_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermInverse_pass-match",
+          "trait": [
+            "AndValueExpression",
+            "Inverse",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE AND { ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p2> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermInverse_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermInverse.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermInverse_fail-missing",
+          "trait": [
+            "AndValueExpression",
+            "Inverse",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE AND { ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCard2_pass-two",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermCard2.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCard2_pass-two",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE {2} } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCard2_fail-one",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermCard2.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCard2_fail-one",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE {2} } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCardStar_pass-zero",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCardStar_pass-zero",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE * } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCardStar_pass-two",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCardStar_pass-two",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE * } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermCardStar_fail-mixed",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermCardStar_fail-mixed",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> TRIPLE * } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermExtra1_pass-extraTripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermExtra1_pass-extraTripleTerm",
+          "trait": [
+            "Extra",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermExtra1_pass-extraIRI",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermExtra1_pass-extraIRI",
+          "trait": [
+            "Extra",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermExtra1_fail-twoMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermExtra1_fail-twoMatch",
+          "trait": [
+            "Extra",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermExtra1_fail-none",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermExtra1_fail-none",
+          "trait": [
+            "Extra",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermClosed_pass-only",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermClosed.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermClosed_pass-only",
+          "trait": [
+            "Closed",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermClosed_pass-componentIsNotArc",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermClosed.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIs1-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermClosed_pass-componentIsNotArc",
+          "trait": [
+            "Closed",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <s1> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermClosed_fail-other",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermClosed.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib;Ip9_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermClosed_fail-other",
+          "trait": [
+            "Closed",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p9> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2tripleTermPredicates_pass-both",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2tripleTermPredicates.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2tripleTermPredicates_pass-both",
+          "trait": [
+            "EachOf",
+            "RDF12",
+            "RepeatedPredicate",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> ; <p1> <<( . <p3> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2tripleTermPredicates_fail-same",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/2tripleTermPredicates.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2tripleTermPredicates_fail-same",
+          "trait": [
+            "EachOf",
+            "RDF12",
+            "RepeatedPredicate",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . <p2> . )>> ; <p1> <<( . <p3> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTerm-via-ref_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/focustripleTerm-via-ref.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "focustripleTerm-via-ref_pass-match",
+          "trait": [
+            "FocusConstraint",
+            "RDF12",
+            "ShapeReference",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> @<S2> } <S2> <<( IRI <p2> IRI )>> on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#focustripleTerm-via-ref_fail-noMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/focustripleTerm-via-ref.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "focustripleTerm-via-ref_fail-noMatch",
+          "trait": [
+            "FocusConstraint",
+            "RDF12",
+            "ShapeReference",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> @<S2> } <S2> <<( IRI <p2> IRI )>> on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot_pass-tripleTerm",
+          "trait": [
+            "RDF12",
+            "TriplePattern",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1iri_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1iri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1iri_fail-tripleTerm",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1bnode_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1bnode.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1bnode_fail-tripleTerm",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> BNODE } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1literal_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1literal.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1literal_fail-tripleTerm",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> LITERAL } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1nonliteral_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1nonliteral.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1nonliteral_fail-tripleTerm",
+          "trait": [
+            "NodeKind",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NONLITERAL } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1literalLength_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1literalLength.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1literalLength_fail-tripleTerm",
+          "trait": [
+            "LengthFacet",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> LITERAL LENGTH 5 } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1Length_fail-tripleTerm",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1Length.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1Length_fail-tripleTerm",
+          "trait": [
+            "LengthFacet",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> LENGTH 5 } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1NOTIRI_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1NOTIRI.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1NOTIRI_pass-tripleTerm",
+          "trait": [
+            "NotValueExpression",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NOT IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTerm_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTerm_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTerm_fail-subject",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIc-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTerm_fail-subject",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <c> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTerm_fail-predicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTerm_fail-predicate",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p3> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTerm_fail-object",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTerm_fail-object",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTerm_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTerm.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ia.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTerm_fail-iri",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <a> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermA_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTermA.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-type-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermA_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> a <b> )>>] } on { <s1> <p1> <<( <a> rdf:type <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermINTEGER_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTermINTEGER.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L1integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermINTEGER_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> 1 )>>] } on { <s1> <p1> <<( <a> <p2> 1 )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermINTEGER_fail-lexical",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTermINTEGER.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-L01integer.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermINTEGER_fail-lexical",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> 1 )>>] } on { <s1> <p1> <<( <a> <p2> \"01\"^^xsd:integer )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermLANGTAG_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTermLANGTAG.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb-en.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermLANGTAG_pass-match",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@en )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermLANGTAG_fail-otherLanguage",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTermLANGTAG.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb-fr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermLANGTAG_fail-otherLanguage",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@fr )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermLANGTAG_fail-noLanguage",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTermLANGTAG.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermLANGTAG_fail-noLanguage",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermLANG_DIR_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTermLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermLANG_DIR_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> \"b\"@ar--rtl )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@ar--rtl )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermLANG_DIR_fail-noDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTermLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lb-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermLANG_DIR_fail-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> \"b\"@ar--rtl )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@ar )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermNested_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTermNested.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermNested_pass-match",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <<( <c> <p3> <d> )>> )>>] } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermNested_fail-inner",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTermNested.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip3-Ie.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermNested_fail-inner",
+          "trait": [
+            "NestedTripleTerm",
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <<( <c> <p3> <d> )>> )>>] } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <e> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val2tripleTermiri_pass-tripleTerm",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val2tripleTermiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val2tripleTermiri_pass-tripleTerm",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val2tripleTermiri_pass-iri",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val2tripleTermiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val2tripleTermiri_pass-iri",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val2tripleTermiri_fail-neither",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val2tripleTermiri.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val2tripleTermiri_fail-neither",
+          "trait": [
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <o2> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermCardPlus_pass-both",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1tripleTermCardPlus.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermCardPlus_pass-both",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>> <<( <a> <p2> <c> )>>] + } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1tripleTermCardPlus_fail-other",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1tripleTermCardPlus.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1tripleTermCardPlus_fail-other",
+          "trait": [
+            "NonDotCardinality",
+            "RDF12",
+            "TripleTermValue",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [<<( <a> <p2> <b> )>> <<( <a> <p2> <c> )>>] + } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <d> )>> }",
+          "status": "mf:Proposed"
         }
       ]
     }

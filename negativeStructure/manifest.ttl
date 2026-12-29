@@ -27,6 +27,13 @@
     <#Cycle1Extends>
     <#Cycle2Extends>
     <#Cycle2ExtendsOr>
+
+    # RDF 1.2: triple terms
+    <#1tripleTermSubjectLITERAL>
+    <#1tripleTermSubjectdatatype>
+    <#1tripleTermSubjecttripleTerm>
+    <#1tripleTermMissingRef>
+    <#Cycle1NegationTripleTerm>
 ) .
 
 <#1MissingRef> a sht:NegativeStructure ;
@@ -231,4 +238,41 @@
   mf:startColumn 12 ;
   mf:endRow 15 ;
   mf:endColumn 17 ;
+  .
+
+# RDF 1.2: triple terms
+
+<#1tripleTermSubjectLITERAL> a sht:NegativeStructure ;
+  mf:name "1tripleTermSubjectLITERAL" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <1tripleTermSubjectLITERAL.shex> ;
+  .
+
+<#1tripleTermSubjectdatatype> a sht:NegativeStructure ;
+  mf:name "1tripleTermSubjectdatatype" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <1tripleTermSubjectdatatype.shex> ;
+  .
+
+<#1tripleTermSubjecttripleTerm> a sht:NegativeStructure ;
+  mf:name "1tripleTermSubjecttripleTerm" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <1tripleTermSubjecttripleTerm.shex> ;
+  .
+
+<#1tripleTermMissingRef> a sht:NegativeStructure ;
+  mf:name "1tripleTermMissingRef" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <1tripleTermMissingRef.shex> ;
+  .
+
+<#Cycle1NegationTripleTerm> a sht:NegativeStructure ;
+  mf:name "Cycle1NegationTripleTerm" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle1NegationTripleTerm.shex> ;
   .

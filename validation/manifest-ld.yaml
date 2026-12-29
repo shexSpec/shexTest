@@ -12492,9 +12492,6 @@ entries:
   ## } manual schemas
 
   ## error reporting
-  ## Abstract {
-
-  ## } Abstract
   # deferred {
   ## error reporting {
   - name: "1dot_fail-empty-err"
@@ -13891,6 +13888,1440 @@ entries:
 
   ### } ExtendsClosed
   ## } Extends
+
+  ## RDF 1.2
+  ### triple terms
+  ## Abstract {
+
+  ## } Abstract
+  ## RDF 1.2 {
+  ### triple terms {
+  - name: "1tripleTerm_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> TRIPLE } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm_fail-bnode"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> TRIPLE } on { <s1> <p1> _:b1 }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Bb1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm_fail-literal"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> TRIPLE } on { <s1> <p1> \"a\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_La.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm_fail-empty"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> TRIPLE } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm_pass-nested"
+    status: conformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermdot_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermdot
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermdot_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . . . )>> } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermdot
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermKeyworddot_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> TRIPLE(. . .) } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermKeyworddot
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermKeyworddot_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> TRIPLE(. . .) } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermKeyworddot
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicate_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicate
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicate_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicate
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicate_pass-asserted"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicate
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicate_fail-onlyAsserted"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <a> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicate
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ia.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateKeyword_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> TRIPLE(. <p2> .) } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateKeyword
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateKeyword_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> TRIPLE(. <p2> .) } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateKeyword
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateA_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . a . )>> } on { <s1> <p1> <<( <a> rdf:type <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateA
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-type-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateA_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . a . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateA
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicatePNAME_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<(. <p2> .)>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicatePNAME
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicatevs_pass-first"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicatevs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicatevs_pass-second"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicatevs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicatevs_fail-neither"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . [<p2> <p3>] . )>> } on { <s1> <p1> <<( <a> <p4> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicatevs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip4-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateiriStem_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet, Stem]
+    comment: "<S1> { <p1> <<( . [<p>~] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateiriStem
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateiriStem_fail-noMatch"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueSet, Stem]
+    comment: "<S1> { <p1> <<( . [<p>~] . )>> } on { <s1> <p1> <<( <a> <q2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateiriStem
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Iq2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateiriStemMinusiri_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet, Stem]
+    comment: "<S1> { <p1> <<( . [<p>~ - <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateiriStemMinusiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicateiriStemMinusiri_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueSet, Stem]
+    comment: "<S1> { <p1> <<( . [<p>~ - <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicateiriStemMinusiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicatedotMinusiri_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet, Stem]
+    comment: "<S1> { <p1> <<( . [. - <p3>] . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicatedotMinusiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermPredicatedotMinusiri_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueSet, Stem]
+    comment: "<S1> { <p1> <<( . [. - <p3>] . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermPredicatedotMinusiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectIRI_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( IRI . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectIRI_fail-bnode"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( IRI . . )>> } on { <s1> <p1> <<( _:b1 <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TBb1-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectBNODE_pass-bnode"
+    status: conformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( BNODE . . )>> } on { <s1> <p1> <<( _:b1 <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectBNODE
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TBb1-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectBNODE_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( BNODE . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectBNODE
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectvs_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( [<a>] . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectvs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectvs_fail-other"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( [<a>] . . )>> } on { <s1> <p1> <<( <c> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectvs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIc-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectIRI_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectIRI_fail-literal"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectIRI_fail-bnode"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Bb1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectIRI_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . IRI )>> } on { <s1> <p1> <<( <a> <p2> <<( <a> <p2> <b> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectBNODE_pass-bnode"
+    status: conformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . BNODE )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectBNODE
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Bb1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectBNODE_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . BNODE )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectBNODE
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectLITERAL_pass-literal"
+    status: conformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectLITERAL
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectLITERAL_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectLITERAL
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatype_pass-integer"
+    status: conformant
+    trait: [RDF12, TripleTerm, Datatype]
+    comment: "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatype
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L5integer.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatype_fail-string"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Datatype]
+    comment: "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> \"5\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatype
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L5.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatype_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Datatype]
+    comment: "<S1> { <p1> <<( . . xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatype
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatypeMininclusiveINTEGER_pass-equal"
+    status: conformant
+    trait: [RDF12, TripleTerm, Datatype, ComparatorFacet]
+    comment: "<S1> { <p1> <<( . . xsd:integer MININCLUSIVE 5 )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatypeMininclusiveINTEGER
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L5integer.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatypeMininclusiveINTEGER_fail-less"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Datatype, ComparatorFacet]
+    comment: "<S1> { <p1> <<( . . xsd:integer MININCLUSIVE 5 )>> } on { <s1> <p1> <<( <a> <p2> 4 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatypeMininclusiveINTEGER
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L4integer.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectvs_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectvs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectvs_pass-literal"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectvs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectvs_fail-other"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . . [<b> \"b\"] )>> } on { <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectvs
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatypeNotValue_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Datatype]
+    comment: "<S1> { <p1> <<( . . <b> )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatypeNotValue
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectdatatypeNotValue_pass-datatyped"
+    status: conformant
+    trait: [RDF12, TripleTerm, Datatype]
+    comment: "<S1> { <p1> <<( . . <b> )>> } on { <s1> <p1> <<( <a> <p2> \"x\"^^<b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectdatatypeNotValue
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lxb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm3NC_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, NodeKind, Datatype]
+    comment: "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> 5 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm3NC
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L5integer.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm3NC_fail-subject"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind, Datatype]
+    comment: "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( _:b1 <p2> 5 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm3NC
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TBb1-Ip2-L5integer.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm3NC_fail-predicate"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind, Datatype]
+    comment: "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p3> 5 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm3NC
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-L5integer.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTerm3NC_fail-object"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind, Datatype]
+    comment: "<S1> { <p1> <<( IRI <p2> xsd:integer )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTerm3NC
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectRef_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectRef_fail-missing"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectRef_fail-object"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectRef_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( . . @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectRef_fail-missing"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( . . @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectObjectRef_pass-both"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( @<S2> <p2> @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <b> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectObjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.Ib_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectObjectRef_fail-one"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueReference]
+    comment: "<S1> { <p1> <<( @<S2> <p2> @<S2> )>> } <S2> { <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectObjectRef
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectRefIRI_pass-termIsNotNode"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueReference, NodeKind]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> IRI on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectRefIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermSubjectRefIRI_fail-bnode"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueReference, NodeKind]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> IRI on { <s1> <p1> <<( _:b1 <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermSubjectRefIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TBb1-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectShape_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . . { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectShape
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectShape_fail-missing"
+    status: nonconformant
+    trait: [RDF12, TripleTerm]
+    comment: "<S1> { <p1> <<( . . { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectShape
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectOR_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, OrValueExpression]
+    comment: "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectOR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectOR_pass-literal"
+    status: conformant
+    trait: [RDF12, TripleTerm, OrValueExpression]
+    comment: "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectOR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectOR_fail-bnode"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, OrValueExpression]
+    comment: "<S1> { <p1> <<( . . (IRI OR LITERAL) )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectOR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Bb1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectAND_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, AndValueExpression]
+    comment: "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <b> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectAND
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ib_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectAND_fail-bnode"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, AndValueExpression]
+    comment: "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> _:b1 )>> . _:b1 <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectAND
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Bb1.Bb1_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectAND_fail-missing"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, AndValueExpression]
+    comment: "<S1> { <p1> <<( . . IRI AND { <p3> . } )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectAND
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectNOT_pass-literal"
+    status: conformant
+    trait: [RDF12, TripleTerm, NotValueExpression]
+    comment: "<S1> { <p1> <<( . . NOT IRI )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectNOT
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectNOT_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NotValueExpression]
+    comment: "<S1> { <p1> <<( . . NOT IRI )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectNOT
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNested_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNested
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNested_fail-inner"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p4> <d> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNested
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip4-Id.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNested_fail-flat"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . <p2> <<( . <p3> . )>> )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNested
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNested3_pass-three"
+    status: conformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . . <<( . . TRIPLE )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <<( <c> <p2> <d> )>> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNested3
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIb-Ip2-TIc-Ip2-Id.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNested3_fail-two"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . . <<( . . TRIPLE )>> )>> } on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <c> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNested3
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIb-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermRecursive_pass-zero"
+    status: conformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm, RecursiveData]
+    comment: "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> \"e\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermRecursive
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Le.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermRecursive_pass-two"
+    status: conformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm, RecursiveData]
+    comment: "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> \"e\" )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermRecursive
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIb-Ip2-Le.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermRecursive_fail-endIRI"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NestedTripleTerm, RecursiveData]
+    comment: "<S1> { <p1> @<S2> } <S2> <<( . . @<S2> )>> OR LITERAL on { <s1> <p1> <<( <a> <p2> <<( <b> <p2> <c> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermRecursive
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIb-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCircular_pass-self"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueReference, RecursiveData]
+    comment: "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <s1> <p2> <b> )>> . <s1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCircular
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIs1-Ip2-Ib;Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCircular_pass-chain"
+    status: conformant
+    trait: [RDF12, TripleTerm, ValueReference, RecursiveData]
+    comment: "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p3> <c> . <a> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCircular
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib;Ip3_Ic.Ia_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCircular_fail-broken"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, ValueReference, RecursiveData]
+    comment: "<S1> { <p1> <<( @<S1> <p2> . )>> ? ; <p3> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCircular
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib;Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermBnodeCoref_pass-same"
+    status: conformant
+    trait: [RDF12, TripleTerm, BNodeCoreference]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> BNODE { <p3> . } on { <s1> <p1> <<( _:b1 <p2> <b> )>> . _:b1 <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermBnodeCoref
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TBb1-Ip2-Ib.Bb1_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermBnodeCoref_fail-other"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, BNodeCoreference]
+    comment: "<S1> { <p1> <<( @<S2> . . )>> } <S2> BNODE { <p3> . } on { <s1> <p1> <<( _:b1 <p2> <b> )>> . _:b2 <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermBnodeCoref
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TBb1-Ip2-Ib.Bb2_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermANDNOT_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, AndValueExpression, NotValueExpression]
+    comment: "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermANDNOT
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermANDNOT_fail-literal"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, AndValueExpression, NotValueExpression]
+    comment: "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermANDNOT
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermANDNOT_fail-notTripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, AndValueExpression, NotValueExpression]
+    comment: "<S1> { <p1> <<( . <p2> . )>> AND NOT <<( . . LITERAL )>> } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermANDNOT
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermOR_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm, OrValueExpression]
+    comment: "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermOR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermOR_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, OrValueExpression]
+    comment: "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermOR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermOR_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, OrValueExpression]
+    comment: "<S1> { <p1> <<( . <p2> . )>> OR IRI } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermOR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1NOTtripleTerm_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTerm, NotValueExpression]
+    comment: "<S1> { <p1> NOT TRIPLE } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1NOTtripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1NOTtripleTerm_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NotValueExpression]
+    comment: "<S1> { <p1> NOT TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1NOTtripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermInverse_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTerm, Inverse, AndValueExpression]
+    comment: "<S1> { <p1> TRIPLE AND { ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p2> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermInverse
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ic_Ip2_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermInverse_fail-missing"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Inverse, AndValueExpression]
+    comment: "<S1> { <p1> TRIPLE AND { ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermInverse
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCard2_pass-two"
+    status: conformant
+    trait: [RDF12, TripleTerm, NonDotCardinality]
+    comment: "<S1> { <p1> TRIPLE {2} } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCard2
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCard2_fail-one"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NonDotCardinality]
+    comment: "<S1> { <p1> TRIPLE {2} } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCard2
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCardStar_pass-zero"
+    status: conformant
+    trait: [RDF12, TripleTerm, NonDotCardinality]
+    comment: "<S1> { <p1> TRIPLE * } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCardStar
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCardStar_pass-two"
+    status: conformant
+    trait: [RDF12, TripleTerm, NonDotCardinality]
+    comment: "<S1> { <p1> TRIPLE * } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCardStar
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermCardStar_fail-mixed"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NonDotCardinality]
+    comment: "<S1> { <p1> TRIPLE * } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermCardStar
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermExtra1_pass-extraTripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm, Extra]
+    comment: "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermExtra1_pass-extraIRI"
+    status: conformant
+    trait: [RDF12, TripleTerm, Extra]
+    comment: "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermExtra1_fail-twoMatch"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Extra]
+    comment: "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermExtra1_fail-none"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Extra]
+    comment: "<S1> EXTRA <p1> { <p1> <<( . <p2> . )>> } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermClosed_pass-only"
+    status: conformant
+    trait: [RDF12, TripleTerm, Closed]
+    comment: "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermClosed
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermClosed_pass-componentIsNotArc"
+    status: conformant
+    trait: [RDF12, TripleTerm, Closed]
+    comment: "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <s1> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermClosed
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIs1-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermClosed_fail-other"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, Closed]
+    comment: "<S1> CLOSED { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p9> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermClosed
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib;Ip9_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "2tripleTermPredicates_pass-both"
+    status: conformant
+    trait: [RDF12, TripleTerm, EachOf, RepeatedPredicate]
+    comment: "<S1> { <p1> <<( . <p2> . )>> ; <p1> <<( . <p3> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2tripleTermPredicates
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "2tripleTermPredicates_fail-same"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, EachOf, RepeatedPredicate]
+    comment: "<S1> { <p1> <<( . <p2> . )>> ; <p1> <<( . <p3> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2tripleTermPredicates
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: focustripleTerm-via-ref_pass-match
+    status: conformant
+    trait: [RDF12, TripleTerm, FocusConstraint, ShapeReference]
+    comment: "<S1> { <p1> @<S2> } <S2> <<( IRI <p2> IRI )>> on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/focustripleTerm-via-ref
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: focustripleTerm-via-ref_fail-noMatch
+    status: nonconformant
+    trait: [RDF12, TripleTerm, FocusConstraint, ShapeReference]
+    comment: "<S1> { <p1> @<S2> } <S2> <<( IRI <p2> IRI )>> on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/focustripleTerm-via-ref
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1dot_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm, TriplePattern]
+    comment: "<S1> { <p1> . } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1iri_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1iri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1bnode_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> BNODE } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1bnode
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1literal_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> LITERAL } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1literal
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1nonliteral_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, NodeKind]
+    comment: "<S1> { <p1> NONLITERAL } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1nonliteral
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1literalLength_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, LengthFacet]
+    comment: "<S1> { <p1> LITERAL LENGTH 5 } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1literalLength
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1Length_fail-tripleTerm"
+    status: nonconformant
+    trait: [RDF12, TripleTerm, LengthFacet]
+    comment: "<S1> { <p1> LENGTH 5 } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1Length
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1NOTIRI_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTerm, NotValueExpression]
+    comment: "<S1> { <p1> NOT IRI } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1NOTIRI
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  ### } triple terms
+
+  ### triple terms in value sets
+  ### triple terms in value sets {
+  - name: "1val1tripleTerm_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTerm_fail-subject"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <c> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIc-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTerm_fail-predicate"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p3> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTerm_fail-object"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTerm_fail-iri"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>>] } on { <s1> <p1> <a> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTerm
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ia.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermA_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> a <b> )>>] } on { <s1> <p1> <<( <a> rdf:type <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermA
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-type-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermINTEGER_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> 1 )>>] } on { <s1> <p1> <<( <a> <p2> 1 )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermINTEGER
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L1integer.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermINTEGER_fail-lexical"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> 1 )>>] } on { <s1> <p1> <<( <a> <p2> \"01\"^^xsd:integer )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermINTEGER
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-L01integer.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermLANGTAG_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@en )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermLANGTAG
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb-en.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermLANGTAG_fail-otherLanguage"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@fr )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermLANGTAG
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb-fr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermLANGTAG_fail-noLanguage"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> \"b\"@en )>>] } on { <s1> <p1> <<( <a> <p2> \"b\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermLANGTAG
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermLANG_DIR_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet, BaseDirection]
+    comment: "<S1> { <p1> [<<( <a> <p2> \"b\"@ar--rtl )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@ar--rtl )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermLANG_DIR_fail-noDirection"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet, BaseDirection]
+    comment: "<S1> { <p1> [<<( <a> <p2> \"b\"@ar--rtl )>>] } on { <s1> <p1> <<( <a> <p2> \"b\"@ar )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lb-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermNested_pass-match"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet, NestedTripleTerm]
+    comment: "<S1> { <p1> [<<( <a> <p2> <<( <c> <p3> <d> )>> )>>] } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermNested
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermNested_fail-inner"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet, NestedTripleTerm]
+    comment: "<S1> { <p1> [<<( <a> <p2> <<( <c> <p3> <d> )>> )>>] } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <e> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermNested
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip3-Ie.ttl
+    node: http://a.example/s1
+
+  - name: "1val2tripleTermiri_pass-tripleTerm"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val2tripleTermiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1val2tripleTermiri_pass-iri"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val2tripleTermiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1val2tripleTermiri_fail-neither"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>> <o1>] } on { <s1> <p1> <o2> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val2tripleTermiri
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermCardPlus_pass-both"
+    status: conformant
+    trait: [RDF12, TripleTermValue, ValueSet, NonDotCardinality]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>> <<( <a> <p2> <c> )>>] + } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermCardPlus
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1val1tripleTermCardPlus_fail-other"
+    status: nonconformant
+    trait: [RDF12, TripleTermValue, ValueSet, NonDotCardinality]
+    comment: "<S1> { <p1> [<<( <a> <p2> <b> )>> <<( <a> <p2> <c> )>>] + } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p1> <<( <a> <p2> <d> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1tripleTermCardPlus
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib,TIa-Ip2-Id.ttl
+    node: http://a.example/s1
+
+  ### } triple terms in value sets
+  ## } RDF 1.2
 # futureWork {
 ## inherit {
 
