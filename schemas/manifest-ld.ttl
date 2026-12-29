@@ -4276,6 +4276,279 @@
   shexTest:shexj <1literalPatternDirection.json>;
   shexTest:shexr <1literalPatternDirection.ttl>
 ] [
+  shexMan:name "1tripleTermExtends1";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "TripleTerm";
+  shexTest:shexc <1tripleTermExtends1.shex>;
+  shexTest:shexj <1tripleTermExtends1.json>;
+  shexTest:shexr <1tripleTermExtends1.ttl>
+] [
+  shexMan:name "1tripleTermSubjectRefExtended";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "TripleTerm", "ValueReference";
+  shexTest:shexc <1tripleTermSubjectRefExtended.shex>;
+  shexTest:shexj <1tripleTermSubjectRefExtended.json>;
+  shexTest:shexr <1tripleTermSubjectRefExtended.ttl>
+] [
+  shexMan:name "1tripleTermSubjectRefAbstract";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "Abstract", "TripleTerm", "ValueReference";
+  shexTest:shexc <1tripleTermSubjectRefAbstract.shex>;
+  shexTest:shexj <1tripleTermSubjectRefAbstract.json>;
+  shexTest:shexr <1tripleTermSubjectRefAbstract.ttl>
+] [
+  shexMan:name "1dotReifierRefAbstract2";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "Abstract", "ReifierConstraint", "ValueReference";
+  shexTest:shexc <1dotReifierRefAbstract2.shex>;
+  shexTest:shexj <1dotReifierRefAbstract2.json>;
+  shexTest:shexr <1dotReifierRefAbstract2.ttl>
+] [
+  shexMan:name "1dotReifierInlineExtends";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint";
+  shexTest:shexc <1dotReifierInlineExtends.shex>;
+  shexTest:shexj <1dotReifierInlineExtends.json>;
+  shexTest:shexr <1dotReifierInlineExtends.ttl>
+] [
+  shexMan:name "1dotReifierExtendsANDReifier";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  shexTest:shexc <1dotReifierExtendsANDReifier.shex>;
+  shexTest:shexj <1dotReifierExtendsANDReifier.json>;
+  shexTest:shexr <1dotReifierExtendsANDReifier.ttl>
+] [
+  shexMan:name "1dotReifierExtends2ANDReifier";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  shexTest:shexc <1dotReifierExtends2ANDReifier.shex>;
+  shexTest:shexj <1dotReifierExtends2ANDReifier.json>;
+  shexTest:shexr <1dotReifierExtends2ANDReifier.ttl>
+] [
+  shexMan:name "1dotReifierExtendsDiamond";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "ExtendsDiamond", "ReifierConstraint";
+  shexTest:shexc <1dotReifierExtendsDiamond.shex>;
+  shexTest:shexj <1dotReifierExtendsDiamond.json>;
+  shexTest:shexr <1dotReifierExtendsDiamond.ttl>
+] [
+  shexMan:name "1reifiedTripleExtended";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "ReifiedTriple";
+  shexTest:shexc <1reifiedTripleExtended.shex>;
+  shexTest:shexj <1reifiedTripleExtended.json>;
+  shexTest:shexr <1reifiedTripleExtended.ttl>
+] [
+  shexMan:name "2dotNONASSERTEDExtends";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted";
+  shexTest:shexc <2dotNONASSERTEDExtends.shex>;
+  shexTest:shexj <2dotNONASSERTEDExtends.json>;
+  shexTest:shexr <2dotNONASSERTEDExtends.ttl>
+] [
+  shexMan:name "1dotASSERTEDOptExtends1";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "ReifierConstraint";
+  shexTest:shexc <1dotASSERTEDOptExtends1.shex>;
+  shexTest:shexj <1dotASSERTEDOptExtends1.json>;
+  shexTest:shexr <1dotASSERTEDOptExtends1.ttl>
+] [
+  shexMan:name "1wildcardNONASSERTEDExtendsdot";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard";
+  shexTest:shexc <1wildcardNONASSERTEDExtendsdot.shex>;
+  shexTest:shexj <1wildcardNONASSERTEDExtendsdot.json>;
+  shexTest:shexr <1wildcardNONASSERTEDExtendsdot.ttl>
+] [
+  shexMan:name "1dotNONASSERTEDExtendswildcard";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard";
+  shexTest:shexc <1dotNONASSERTEDExtendswildcard.shex>;
+  shexTest:shexj <1dotNONASSERTEDExtendswildcard.json>;
+  shexTest:shexr <1dotNONASSERTEDExtendswildcard.ttl>
+] [
+  shexMan:name "2wildcardNONASSERTEDExtends";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "Exhaustive";
+  shexTest:shexc <2wildcardNONASSERTEDExtends.shex>;
+  shexTest:shexj <2wildcardNONASSERTEDExtends.json>;
+  shexTest:shexr <2wildcardNONASSERTEDExtends.ttl>
+] [
+  shexMan:name "1dotNONASSERTEDExtendsClosedNONASSERTED";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  shexTest:shexc <1dotNONASSERTEDExtendsClosedNONASSERTED.shex>;
+  shexTest:shexj <1dotNONASSERTEDExtendsClosedNONASSERTED.json>;
+  shexTest:shexr <1dotNONASSERTEDExtendsClosedNONASSERTED.ttl>
+] [
+  shexMan:name "1dotClosedALLExtended";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  shexTest:shexc <1dotClosedALLExtended.shex>;
+  shexTest:shexj <1dotClosedALLExtended.json>;
+  shexTest:shexr <1dotClosedALLExtended.ttl>
+] [
+  shexMan:name "1wildcardNONASSERTEDExtendsANDwildcard";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "AndValueExpression";
+  shexTest:shexc <1wildcardNONASSERTEDExtendsANDwildcard.shex>;
+  shexTest:shexj <1wildcardNONASSERTEDExtendsANDwildcard.json>;
+  shexTest:shexr <1wildcardNONASSERTEDExtendsANDwildcard.ttl>
+] [
+  shexMan:name "1val1languageDirectionExtends";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Extends", "BaseDirection", "ValueSet";
+  shexTest:shexc <1val1languageDirectionExtends.shex>;
+  shexTest:shexj <1val1languageDirectionExtends.json>;
+  shexTest:shexr <1val1languageDirectionExtends.ttl>
+] [
+  shexMan:name "1inversedotCardStarReifier";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "DotCardinality";
+  shexTest:shexc <1inversedotCardStarReifier.shex>;
+  shexTest:shexj <1inversedotCardStarReifier.json>;
+  shexTest:shexr <1inversedotCardStarReifier.ttl>
+] [
+  shexMan:name "1inversedotReifierCard2";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "NonDotCardinality";
+  shexTest:shexc <1inversedotReifierCard2.shex>;
+  shexTest:shexj <1inversedotReifierCard2.json>;
+  shexTest:shexr <1inversedotReifierCard2.ttl>
+] [
+  shexMan:name "1inversedotReifierTEinverse";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint";
+  shexTest:shexc <1inversedotReifierTEinverse.shex>;
+  shexTest:shexj <1inversedotReifierTEinverse.json>;
+  shexTest:shexr <1inversedotReifierTEinverse.ttl>
+] [
+  shexMan:name "1inversedotNONASSERTEDReifier";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  shexTest:shexc <1inversedotNONASSERTEDReifier.shex>;
+  shexTest:shexj <1inversedotNONASSERTEDReifier.json>;
+  shexTest:shexr <1inversedotNONASSERTEDReifier.ttl>
+] [
+  shexMan:name "1inversedotNONASSERTEDCard0";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "DotCardinality";
+  shexTest:shexc <1inversedotNONASSERTEDCard0.shex>;
+  shexTest:shexj <1inversedotNONASSERTEDCard0.json>;
+  shexTest:shexr <1inversedotNONASSERTEDCard0.ttl>
+] [
+  shexMan:name "1inversedotASSERTEDOptCardStarReifier";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  shexTest:shexc <1inversedotASSERTEDOptCardStarReifier.shex>;
+  shexTest:shexj <1inversedotASSERTEDOptCardStarReifier.json>;
+  shexTest:shexr <1inversedotASSERTEDOptCardStarReifier.ttl>
+] [
+  shexMan:name "2dotinverseNONASSERTED";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "EachOf";
+  shexTest:shexc <2dotinverseNONASSERTED.shex>;
+  shexTest:shexj <2dotinverseNONASSERTED.json>;
+  shexTest:shexr <2dotinverseNONASSERTED.ttl>
+] [
+  shexMan:name "1inversedotClosedALL";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Closed";
+  shexTest:shexc <1inversedotClosedALL.shex>;
+  shexTest:shexj <1inversedotClosedALL.json>;
+  shexTest:shexr <1inversedotClosedALL.ttl>
+] [
+  shexMan:name "1inversedotReifierExtra1";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "Extra", "ReifierConstraint";
+  shexTest:shexc <1inversedotReifierExtra1.shex>;
+  shexTest:shexj <1inversedotReifierExtra1.json>;
+  shexTest:shexr <1inversedotReifierExtra1.ttl>
+] [
+  shexMan:name "1inversedotNONASSERTEDExtraNONASSERTED1";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Extra", "ReifierConstraint";
+  shexTest:shexc <1inversedotNONASSERTEDExtraNONASSERTED1.shex>;
+  shexTest:shexj <1inversedotNONASSERTEDExtraNONASSERTED1.json>;
+  shexTest:shexr <1inversedotNONASSERTEDExtraNONASSERTED1.ttl>
+] [
+  shexMan:name "1inversedotNONASSERTEDExtra1";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Extra", "ReifierConstraint";
+  shexTest:shexc <1inversedotNONASSERTEDExtra1.shex>;
+  shexTest:shexj <1inversedotNONASSERTEDExtra1.json>;
+  shexTest:shexr <1inversedotNONASSERTEDExtra1.ttl>
+] [
+  shexMan:name "2dotinverseReifier";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "EachOf";
+  shexTest:shexc <2dotinverseReifier.shex>;
+  shexTest:shexj <2dotinverseReifier.json>;
+  shexTest:shexr <2dotinverseReifier.ttl>
+] [
+  shexMan:name "1inversetripleTerm";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "TripleTerm";
+  shexTest:shexc <1inversetripleTerm.shex>;
+  shexTest:shexj <1inversetripleTerm.json>;
+  shexTest:shexr <1inversetripleTerm.ttl>
+] [
+  shexMan:name "1tripleTermSubjectShapeinverse";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "TripleTerm";
+  shexTest:shexc <1tripleTermSubjectShapeinverse.shex>;
+  shexTest:shexj <1tripleTermSubjectShapeinverse.json>;
+  shexTest:shexr <1tripleTermSubjectShapeinverse.ttl>
+] [
+  shexMan:name "1tripleTermInverseCard2";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "Reifier", "TripleTerm", "NonDotCardinality";
+  shexTest:shexc <1tripleTermInverseCard2.shex>;
+  shexTest:shexj <1tripleTermInverseCard2.json>;
+  shexTest:shexr <1tripleTermInverseCard2.ttl>
+] [
+  shexMan:name "1tripleTermInverseNONASSERTED";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "TripleTerm";
+  shexTest:shexc <1tripleTermInverseNONASSERTED.shex>;
+  shexTest:shexj <1tripleTermInverseNONASSERTED.json>;
+  shexTest:shexr <1tripleTermInverseNONASSERTED.ttl>
+] [
+  shexMan:name "1tripleTermASSERTEDInverseReifies";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Reifier", "TripleTerm";
+  shexTest:shexc <1tripleTermASSERTEDInverseReifies.shex>;
+  shexTest:shexj <1tripleTermASSERTEDInverseReifies.json>;
+  shexTest:shexr <1tripleTermASSERTEDInverseReifies.ttl>
+] [
+  shexMan:name "1reifiedTripleObjectSelf";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "ReifiedTriple";
+  shexTest:shexc <1reifiedTripleObjectSelf.shex>;
+  shexTest:shexj <1reifiedTripleObjectSelf.json>;
+  shexTest:shexr <1reifiedTripleObjectSelf.ttl>
+] [
+  shexMan:name "1inversedotReifierExtends1";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint";
+  shexTest:shexc <1inversedotReifierExtends1.shex>;
+  shexTest:shexj <1inversedotReifierExtends1.json>;
+  shexTest:shexr <1inversedotReifierExtends1.ttl>
+] [
+  shexMan:name "2inversedotNONASSERTEDExtends";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "Extends", "NonAsserted";
+  shexTest:shexc <2inversedotNONASSERTEDExtends.shex>;
+  shexTest:shexj <2inversedotNONASSERTEDExtends.json>;
+  shexTest:shexr <2inversedotNONASSERTEDExtends.ttl>
+] [
+  shexMan:name "1inversedotReifierRefExtended";
+  shexTest:approval "Proposed";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint", "ValueReference";
+  shexTest:shexc <1inversedotReifierRefExtended.shex>;
+  shexTest:shexj <1inversedotReifierRefExtended.json>;
+  shexTest:shexr <1inversedotReifierRefExtended.ttl>
+] [
   shexMan:name "ShExR";
   shexTest:approval "Proposed";
   shexTest:shexc <../doc/ShExR.shex>;

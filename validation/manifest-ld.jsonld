@@ -25569,6 +25569,1735 @@
       "shape": "http://a.example/S1",
       "dataURL": "Is1_Ip1_Lx-ar--rtl.ttl",
       "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermExtends1_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "TripleTerm"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib;Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermExtends1_fail-iri",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "TripleTerm"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> TRIPLE } on { <s1> <p1> <o1> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1;Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermExtends1_fail-missing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "TripleTerm"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectRefExtended_pass-base",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "TripleTerm",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> CLOSED { <p3> . } <S3> EXTENDS @<S2> CLOSED { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectRefExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectRefExtended_pass-extended",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "TripleTerm",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> CLOSED { <p3> . } <S3> EXTENDS @<S2> CLOSED { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <a> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectRefExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic;Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectRefExtended_fail-neither",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "TripleTerm",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> <<( @<S2> . . )>> } <S2> CLOSED { <p3> . } <S3> EXTENDS @<S2> CLOSED { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectRefExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectRefAbstract_pass-extended",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "Abstract",
+        "TripleTerm",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> <<( @<S2> . . )>> } ABSTRACT <S2> { <p3> . } <S3> EXTENDS @<S2> { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <a> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectRefAbstract",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic;Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectRefAbstract_fail-abstract",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "Abstract",
+        "TripleTerm",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> <<( @<S2> . . )>> } ABSTRACT <S2> { <p3> . } <S3> EXTENDS @<S2> { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectRefAbstract",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierRefAbstract2_pass-oneOfEach",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "Abstract",
+        "ReifierConstraint",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> . {| @<S2> |} + } ABSTRACT <S2> { rdf:reifies . } <S3> EXTENDS @<S2> CLOSED { <p2> . } <S4> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierRefAbstract2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierRefAbstract2_fail-abstract",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "Abstract",
+        "ReifierConstraint",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> . {| @<S2> |} + } ABSTRACT <S2> { rdf:reifies . } <S3> EXTENDS @<S2> CLOSED { <p2> . } <S4> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierRefAbstract2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierRefAbstract2_fail-both",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "Abstract",
+        "ReifierConstraint",
+        "ValueReference"
+      ],
+      "comment": "<S1> { <p1> . {| @<S2> |} + } ABSTRACT <S2> { rdf:reifies . } <S3> EXTENDS @<S2> CLOSED { <p2> . } <S4> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierRefAbstract2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierInlineExtends_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { <p1> . {| EXTENDS @<S2> { <p3> . } |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierInlineExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierInlineExtends_fail-base",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { <p1> . {| EXTENDS @<S2> { <p3> . } |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierInlineExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierInlineExtends_fail-split",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { <p1> . {| EXTENDS @<S2> { <p3> . } |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierInlineExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtendsANDReifier_pass-sameReifier",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } AND { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtendsANDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtendsANDReifier_fail-baseOnly",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } AND { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtendsANDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtendsANDReifier_fail-twoReifiers",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } AND { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtendsANDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtends2ANDReifier_pass-sameReifier",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p5> . } <S2> EXTENDS @<S3> { <p4> . } AND { <p1> . {| <p3> . |} } <S3> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <s1> <p4> <c> . <s1> <p5> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtends2ANDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.Is1_Ip4_Ic;Ip5_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtends2ANDReifier_fail-constraintOfBase",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifierConstraint",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p5> . } <S2> EXTENDS @<S3> { <p4> . } AND { <p1> . {| <p3> . |} } <S3> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> . <s1> <p5> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtends2ANDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic;Ip5_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtendsDiamond_pass-once",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ExtendsDiamond",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> EXTENDS @<S3> { } <S2> EXTENDS @<S4> { <p2> . } <S3> EXTENDS @<S4> { <p3> . } <S4> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p2> <c> . <s1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtendsDiamond",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip2_Ic;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtendsDiamond_fail-twice",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ExtendsDiamond",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> EXTENDS @<S3> { } <S2> EXTENDS @<S4> { <p2> . } <S3> EXTENDS @<S4> { <p3> . } <S4> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> . <s1> <p2> <c> . <s1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtendsDiamond",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.Is1_Ip2_Ic;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotReifierExtendsDiamond_fail-noReifier",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ExtendsDiamond",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> EXTENDS @<S3> { } <S2> EXTENDS @<S4> { <p2> . } <S3> EXTENDS @<S4> { <p3> . } <S4> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <s1> <p2> <c> . <s1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotReifierExtendsDiamond",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1;Ip2_Ic;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1reifiedTripleExtended_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifiedTriple"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1reifiedTripleExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1reifiedTripleExtended_pass-alsoOther",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifiedTriple"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> rdf:reifies <<( <a> <p9> <b> )>> . <s1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1reifiedTripleExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_reifies_TIa-Ip2-Ib,TIa-Ip9-Ib;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1reifiedTripleExtended_fail-otherPredicate",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifiedTriple"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p9> <b> )>> . <s1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1reifiedTripleExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_reifies_TIa-Ip9-Ib;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1reifiedTripleExtended_fail-missing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "ReifiedTriple"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1reifiedTripleExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_reifies_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotNONASSERTEDExtends_pass-oneOfEach",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotNONASSERTEDExtends_fail-twoAsserted",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <s1> <p1> <o1> . <s1> <p1> <o2> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1,Io2.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotNONASSERTEDExtends_fail-twoReified",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotNONASSERTEDExtends_pass-baseIsAnnotated",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotASSERTEDOptExtends1_pass-asserted",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { ASSERTED? <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotASSERTEDOptExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotASSERTEDOptExtends1_pass-reified",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { ASSERTED? <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotASSERTEDOptExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotASSERTEDOptExtends1_fail-otherProperty",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { ASSERTED? <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotASSERTEDOptExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1wildcardNONASSERTEDExtendsdot_pass-each",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED <p1> LITERAL } <S2> { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1wildcardNONASSERTEDExtendsdot",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1wildcardNONASSERTEDExtendsdot_fail-mentionedInExtension",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED <p1> LITERAL } <S2> { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1wildcardNONASSERTEDExtendsdot",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotNONASSERTEDExtendswildcard_pass-each",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED . IRI * } <S2> { NONASSERTED <p1> LITERAL } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotNONASSERTEDExtendswildcard",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotNONASSERTEDExtendswildcard_fail-mentionedInBase",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED . IRI * } <S2> { NONASSERTED <p1> LITERAL } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotNONASSERTEDExtendswildcard",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2wildcardNONASSERTEDExtends_pass-needsAssignment",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard",
+        "Exhaustive"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED . IRI } <S2> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p8> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2wildcardNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip8-La,TIs1-Ip9-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2wildcardNONASSERTEDExtends_fail-twoLiterals",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard",
+        "Exhaustive"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED . IRI } <S2> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p8> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2wildcardNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip8-La,TIs1-Ip9-La.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2wildcardNONASSERTEDExtends_fail-one",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard",
+        "Exhaustive"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { NONASSERTED . IRI } <S2> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2wildcardNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip9-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotNONASSERTEDExtendsClosedNONASSERTED_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> EXTENDS @<S2> CLOSED NONASSERTED { NONASSERTED <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p4> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotNONASSERTEDExtendsClosedNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip4-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotNONASSERTEDExtendsClosedNONASSERTED_fail-reifiedOther",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> EXTENDS @<S2> CLOSED NONASSERTED { NONASSERTED <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p4> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotNONASSERTEDExtendsClosedNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip4-Io1,TIs1-Ip9-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotNONASSERTEDExtendsClosedNONASSERTED_pass-assertedOther",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> EXTENDS @<S2> CLOSED NONASSERTED { NONASSERTED <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p4> <o1> )>> . <s1> <p9> <o1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotNONASSERTEDExtendsClosedNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip4-Io1.Is1_Ip9_Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotClosedALLExtended_pass-baseIsNotClosed",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <s1> <p4> <c> . <s1> <p9> <o1> . <r1> rdf:reifies <<( <s1> <p8> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotClosedALLExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1;Ip4_Ic;Ip9_Io1.Ir1_reifies_TIs1-Ip8-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1dotClosedALLExtended_fail-S2-closed",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> } as <S2>",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1dotClosedALLExtended",
+      "shape": "http://a.example/S2",
+      "dataURL": "Is1_Ip1_Io1;Ip9_Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1wildcardNONASSERTEDExtendsANDwildcard_pass-iri",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } AND { NONASSERTED . IRI * } <S2> { NONASSERTED . . * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1wildcardNONASSERTEDExtendsANDwildcard",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1wildcardNONASSERTEDExtendsANDwildcard_fail-literal",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "NonAsserted",
+        "Wildcard",
+        "AndValueExpression"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } AND { NONASSERTED . IRI * } <S2> { NONASSERTED . . * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1wildcardNONASSERTEDExtendsANDwildcard",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-La.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1val1languageDirectionExtends_pass-each",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "BaseDirection",
+        "ValueSet"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p1> [@--ltr] } <S2> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl . <s1> <p1> \"x\"@en--ltr }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1val1languageDirectionExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Lx-ar--rtl,Lx-en--ltr.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1val1languageDirectionExtends_fail-same",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Extends",
+        "BaseDirection",
+        "ValueSet"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p1> [@--ltr] } <S2> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl . <s1> <p1> \"y\"@ar--rtl }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1val1languageDirectionExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Lx-ar--rtl,Ly-ar--rtl.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotCardStarReifier_pass-two",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotCardStarReifier_fail-oneBad",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotCardStarReifier_pass-none",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . * {| <p2> . |} } on { }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "empty.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotCardStarReifier_pass-outgoing",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . * {| <p2> . |} } on { <s1> <p1> <o1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierCard2_pass-two",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . {| <p2> . |} {2} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <a> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIa-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierCard2_fail-one",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . {| <p2> . |} {2} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierCard2_fail-oneOnEach",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { ^<p1> . {| <p2> . |} {2} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierTEinverse_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { ^<p1> . {| ^<p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <c> <p2> <r1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierTEinverse",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1.Ic_Ip2_Ir1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierTEinverse_fail-outgoing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { ^<p1> . {| ^<p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierTEinverse",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDReifier_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDReifier_fail-otherProperty",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDReifier_fail-asserted",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDReifier_fail-outgoing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDCard0_pass-asserted",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {0} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDCard0",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDCard0_fail-reified",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {0} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDCard0",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDCard0_pass-outgoing",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "DotCardinality"
+      ],
+      "comment": "<S1> { NONASSERTED ^<p1> . {0} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDCard0",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotASSERTEDOptCardStarReifier_pass-mixed",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { ASSERTED? ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotASSERTEDOptCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotASSERTEDOptCardStarReifier_fail-assertedBad",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { ASSERTED? ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotASSERTEDOptCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotASSERTEDOptCardStarReifier_fail-reifiedBad",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> { ASSERTED? ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotASSERTEDOptCardStarReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseNONASSERTED_pass-each",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "EachOf"
+      ],
+      "comment": "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1,TIa-Ip1-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseNONASSERTED_fail-twoOutgoing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "EachOf"
+      ],
+      "comment": "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseNONASSERTED_fail-twoIncoming",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "EachOf"
+      ],
+      "comment": "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> rdf:reifies <<( <b> <p1> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1,TIb-Ip1-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseNONASSERTED_pass-loop",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "EachOf"
+      ],
+      "comment": "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIs1-Ip1-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotClosedALL_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotClosedALL",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotClosedALL_pass-otherIncoming",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> . <a> <p9> <s1> . <r1> rdf:reifies <<( <b> <p9> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotClosedALL",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1;Ip9_Is1.Ir1_reifies_TIb-Ip9-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotClosedALL_fail-outgoing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> . <s1> <p1> <o1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotClosedALL",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Is1_Ip1_Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotClosedALL_fail-outgoingReified",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Closed"
+      ],
+      "comment": "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotClosedALL",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIs1-Ip1-Io1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierExtra1_pass-extraIncoming",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extra",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTRA <p1> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierExtra1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierExtra1_fail-twoMatch",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extra",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTRA <p1> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierExtra1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierExtra1_fail-none",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extra",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTRA <p1> { ^<p1> . {| <p2> . |} } on { <b> <p1> <s1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierExtra1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ib_Ip1_Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDExtraNONASSERTED1_pass-extraIncoming",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Extra",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDExtraNONASSERTED1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDExtraNONASSERTED1_fail-none",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Extra",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDExtraNONASSERTED1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotNONASSERTEDExtra1_fail-extraIncoming",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Extra",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTRA <p1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotNONASSERTEDExtra1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseReifier_pass-loop",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "EachOf"
+      ],
+      "comment": "<S1> { <p1> . {| <p2> . |} ; ^<p1> . {| <p2> . |} } on { <s1> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p1> <s1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Is1.Ir1_reifies_TIs1-Ip1-Is1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseReifier_pass-twoTriples",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "EachOf"
+      ],
+      "comment": "<S1> { <p1> . {| <p2> . |} ; ^<p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <a> <p1> <s1> . <r2> rdf:reifies <<( <a> <p1> <s1> )>> . <r2> <p2> <d> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ia_Ip1_Is1.Ir2_reifies_TIa-Ip1-Is1;Ip2_Id.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2dotinverseReifier_fail-oneDirection",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifierConstraint",
+        "EachOf"
+      ],
+      "comment": "<S1> { <p1> . {| <p2> . |} ; ^<p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2dotinverseReifier",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversetripleTerm_pass-none",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { ^<p1> TRIPLE * } on { }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversetripleTerm",
+      "shape": "http://a.example/S1",
+      "dataURL": "empty.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversetripleTerm_fail-subjectIsNeverTripleTerm",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { ^<p1> TRIPLE * } on { <a> <p1> <s1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversetripleTerm",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectShapeinverse_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> <<( { ^<p3> . } . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p3> <a> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectShapeinverse",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ic_Ip3_Ia.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermSubjectShapeinverse_fail-outgoing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> <<( { ^<p3> . } . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermSubjectShapeinverse",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseCard2_pass-two",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Reifier",
+        "TripleTerm",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r2> rdf:reifies <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.Ir2_reifies_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseCard2_fail-one",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Reifier",
+        "TripleTerm",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseCard2_fail-bnode",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Reifier",
+        "TripleTerm",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . _:r2 rdf:reifies <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.Br2_reifies_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseCard2_fail-otherTripleTerm",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Reifier",
+        "TripleTerm",
+        "NonDotCardinality"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r2> rdf:reifies <<( <a> <p2> <c> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseCard2",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.Ir2_reifies_TIa-Ip2-Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseNONASSERTED_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { NONASSERTED ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <c> <p2> <<( <a> <p2> <b> )>> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIc-Ip2-TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseNONASSERTED_fail-asserted",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { NONASSERTED ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p2> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <c> <p2> <<( <a> <p2> <b> )>> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ic_Ip2_TIa-Ip2-Ib.Ir1_reifies_TIc-Ip2-TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermInverseNONASSERTED_fail-missing",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> TRIPLE AND { NONASSERTED ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermInverseNONASSERTED",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermASSERTEDInverseReifies_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Reifier",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> ASSERTED TRIPLE AND { ^rdf:reifies { <p3> . } } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermASSERTEDInverseReifies",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermASSERTEDInverseReifies_fail-notAsserted",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Reifier",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> ASSERTED TRIPLE AND { ^rdf:reifies { <p3> . } } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermASSERTEDInverseReifies",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1tripleTermASSERTEDInverseReifies_fail-noReifier",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "NonAsserted",
+        "Reifier",
+        "TripleTerm"
+      ],
+      "comment": "<S1> { <p1> ASSERTED TRIPLE AND { ^rdf:reifies { <p3> . } } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1tripleTermASSERTEDInverseReifies",
+      "shape": "http://a.example/S1",
+      "dataURL": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1reifiedTripleObjectSelf_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifiedTriple"
+      ],
+      "comment": "<S1> { ^<p1> << [<s1>] <p2> . >> } on { <r1> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1reifiedTripleObjectSelf",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_Ip1_Is1;reifies_TIs1-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1reifiedTripleObjectSelf_fail-otherSubject",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "ReifiedTriple"
+      ],
+      "comment": "<S1> { ^<p1> << [<s1>] <p2> . >> } on { <r1> <p1> <s1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1reifiedTripleObjectSelf",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ir1_Ip1_Is1;reifies_TIa-Ip2-Ib.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierExtends1_pass-match",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierExtends1_fail-otherProperty",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "ReifierConstraint"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p3> <c> . <s1> <p4> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierExtends1",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip3_Ic.Is1_Ip4_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2inversedotNONASSERTEDExtends_pass-each",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "NonAsserted"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { ^<p1> . } <S2> { NONASSERTED ^<p1> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <b> <p1> <s1> )>> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2inversedotNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIb-Ip1-Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "2inversedotNONASSERTEDExtends_fail-twoAsserted",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "NonAsserted"
+      ],
+      "comment": "<S1> EXTENDS @<S2> { ^<p1> . } <S2> { NONASSERTED ^<p1> . } on { <a> <p1> <s1> . <b> <p1> <s1> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/2inversedotNONASSERTEDExtends",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ib_Ip1_Is1.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierRefExtended_pass-extended",
+      "status": "conformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "ReifierConstraint",
+        "ValueReference"
+      ],
+      "comment": "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <a> <p2> <c> . <a> <p3> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierRefExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip3_Id.Ia_Ip2_Ic;Ip3_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierRefExtended_fail-otherSubject",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "ReifierConstraint",
+        "ValueReference"
+      ],
+      "comment": "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <a> <p2> <c> . <a> <p9> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierRefExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip3_Id.Ia_Ip2_Ic;Ip9_Ic.ttl",
+      "node": "http://a.example/s1"
+    },
+    {
+      "name": "1inversedotReifierRefExtended_fail-otherReifier",
+      "status": "nonconformant",
+      "trait": [
+        "RDF12",
+        "Inverse",
+        "Extends",
+        "ReifierConstraint",
+        "ValueReference"
+      ],
+      "comment": "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p9> <c> . <a> <p2> <c> }",
+      "approval": "Proposed",
+      "schemaURL": "../schemas/1inversedotReifierRefExtended",
+      "shape": "http://a.example/S1",
+      "dataURL": "Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip9_Ic.Ia_Ip2_Ic.ttl",
+      "node": "http://a.example/s1"
     }
   ]
 }

@@ -45,6 +45,13 @@
     <#Cycle1NegationNONASSERTED>
     <#Cycle2ExtraNONASSERTED>
     <#Cycle2ExtrawildcardNONASSERTED>
+
+    # RDF 1.2: EXTENDS and inverse
+    <#ExtendstripleTerm>
+    <#ExtendsANDNONASSERTED>
+    <#ExtendsANDwildcardNONASSERTED>
+    <#Cycle1ExtendsNegationReifier>
+    <#Cycle1ExtendsNegationTripleTerm>
 ) .
 
 <#1MissingRef> a sht:NegativeStructure ;
@@ -339,4 +346,41 @@
   mf:status mf:Proposed ;
   sht:trait sht:RDF12 ;
   sx:shex <Cycle2ExtrawildcardNONASSERTED.shex> ;
+  .
+
+# RDF 1.2: EXTENDS and inverse
+
+<#ExtendstripleTerm> a sht:NegativeStructure ;
+  mf:name "ExtendstripleTerm" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <ExtendstripleTerm.shex> ;
+  .
+
+<#ExtendsANDNONASSERTED> a sht:NegativeStructure ;
+  mf:name "ExtendsANDNONASSERTED" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <ExtendsANDNONASSERTED.shex> ;
+  .
+
+<#ExtendsANDwildcardNONASSERTED> a sht:NegativeStructure ;
+  mf:name "ExtendsANDwildcardNONASSERTED" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <ExtendsANDwildcardNONASSERTED.shex> ;
+  .
+
+<#Cycle1ExtendsNegationReifier> a sht:NegativeStructure ;
+  mf:name "Cycle1ExtendsNegationReifier" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle1ExtendsNegationReifier.shex> ;
+  .
+
+<#Cycle1ExtendsNegationTripleTerm> a sht:NegativeStructure ;
+  mf:name "Cycle1ExtendsNegationTripleTerm" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle1ExtendsNegationTripleTerm.shex> ;
   .

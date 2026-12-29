@@ -18366,4 +18366,1084 @@
   shex:shape <http://a.example/S1>;
   shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
   shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtends1_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "TripleTerm";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib;Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtends1_fail-iri";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "TripleTerm";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> TRIPLE } on { <s1> <p1> <o1> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1;Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermExtends1_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "TripleTerm";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefExtended_pass-base";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> CLOSED { <p3> . } <S3> EXTENDS @<S2> CLOSED { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefExtended_pass-extended";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> CLOSED { <p3> . } <S3> EXTENDS @<S2> CLOSED { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <a> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic;Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefExtended_fail-neither";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } <S2> CLOSED { <p3> . } <S3> EXTENDS @<S2> CLOSED { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefAbstract_pass-extended";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "Abstract", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } ABSTRACT <S2> { <p3> . } <S3> EXTENDS @<S2> { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> . <a> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefAbstract>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic;Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectRefAbstract_fail-abstract";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "Abstract", "TripleTerm", "ValueReference";
+  rdfs:comment "<S1> { <p1> <<( @<S2> . . )>> } ABSTRACT <S2> { <p3> . } <S3> EXTENDS @<S2> { <p4> . } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectRefAbstract>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierRefAbstract2_pass-oneOfEach";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "Abstract", "ReifierConstraint", "ValueReference";
+  rdfs:comment "<S1> { <p1> . {| @<S2> |} + } ABSTRACT <S2> { rdf:reifies . } <S3> EXTENDS @<S2> CLOSED { <p2> . } <S4> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierRefAbstract2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierRefAbstract2_fail-abstract";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "Abstract", "ReifierConstraint", "ValueReference";
+  rdfs:comment "<S1> { <p1> . {| @<S2> |} + } ABSTRACT <S2> { rdf:reifies . } <S3> EXTENDS @<S2> CLOSED { <p2> . } <S4> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierRefAbstract2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierRefAbstract2_fail-both";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "Abstract", "ReifierConstraint", "ValueReference";
+  rdfs:comment "<S1> { <p1> . {| @<S2> |} + } ABSTRACT <S2> { rdf:reifies . } <S3> EXTENDS @<S2> CLOSED { <p2> . } <S4> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierRefAbstract2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierInlineExtends_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint";
+  rdfs:comment "<S1> { <p1> . {| EXTENDS @<S2> { <p3> . } |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierInlineExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierInlineExtends_fail-base";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint";
+  rdfs:comment "<S1> { <p1> . {| EXTENDS @<S2> { <p3> . } |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierInlineExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierInlineExtends_fail-split";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint";
+  rdfs:comment "<S1> { <p1> . {| EXTENDS @<S2> { <p3> . } |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierInlineExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtendsANDReifier_pass-sameReifier";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } AND { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtendsANDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtendsANDReifier_fail-baseOnly";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } AND { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtendsANDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtendsANDReifier_fail-twoReifiers";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } AND { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtendsANDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtends2ANDReifier_pass-sameReifier";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p5> . } <S2> EXTENDS @<S3> { <p4> . } AND { <p1> . {| <p3> . |} } <S3> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <s1> <p4> <c> . <s1> <p5> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtends2ANDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.Is1_Ip4_Ic;Ip5_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtends2ANDReifier_fail-constraintOfBase";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifierConstraint", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p5> . } <S2> EXTENDS @<S3> { <p4> . } AND { <p1> . {| <p3> . |} } <S3> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> . <s1> <p5> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtends2ANDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic;Ip5_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtendsDiamond_pass-once";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "ExtendsDiamond", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> EXTENDS @<S3> { } <S2> EXTENDS @<S4> { <p2> . } <S3> EXTENDS @<S4> { <p3> . } <S4> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p2> <c> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtendsDiamond>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip2_Ic;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtendsDiamond_fail-twice";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ExtendsDiamond", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> EXTENDS @<S3> { } <S2> EXTENDS @<S4> { <p2> . } <S3> EXTENDS @<S4> { <p3> . } <S4> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> . <s1> <p2> <c> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtendsDiamond>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.Is1_Ip2_Ic;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotReifierExtendsDiamond_fail-noReifier";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ExtendsDiamond", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> EXTENDS @<S3> { } <S2> EXTENDS @<S4> { <p2> . } <S3> EXTENDS @<S4> { <p3> . } <S4> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <s1> <p2> <c> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotReifierExtendsDiamond>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1;Ip2_Ic;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1reifiedTripleExtended_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "ReifiedTriple";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1reifiedTripleExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1reifiedTripleExtended_pass-alsoOther";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "ReifiedTriple";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> rdf:reifies <<( <a> <p9> <b> )>> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1reifiedTripleExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_reifies_TIa-Ip2-Ib,TIa-Ip9-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1reifiedTripleExtended_fail-otherPredicate";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifiedTriple";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p9> <b> )>> . <s1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1reifiedTripleExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_reifies_TIa-Ip9-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1reifiedTripleExtended_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "ReifiedTriple";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p3> . } <S2> << . <p2> . >> on { <s1> rdf:reifies <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1reifiedTripleExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_reifies_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotNONASSERTEDExtends_pass-oneOfEach";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotNONASSERTEDExtends_fail-twoAsserted";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <s1> <p1> <o1> . <s1> <p1> <o2> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1,Io2.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotNONASSERTEDExtends_fail-twoReified";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotNONASSERTEDExtends_pass-baseIsAnnotated";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED <p1> . } <S2> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotASSERTEDOptExtends1_pass-asserted";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { ASSERTED? <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotASSERTEDOptExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotASSERTEDOptExtends1_pass-reified";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { ASSERTED? <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotASSERTEDOptExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotASSERTEDOptExtends1_fail-otherProperty";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { ASSERTED? <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotASSERTEDOptExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1wildcardNONASSERTEDExtendsdot_pass-each";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED <p1> LITERAL } <S2> { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1wildcardNONASSERTEDExtendsdot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1wildcardNONASSERTEDExtendsdot_fail-mentionedInExtension";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED <p1> LITERAL } <S2> { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1wildcardNONASSERTEDExtendsdot>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotNONASSERTEDExtendswildcard_pass-each";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED . IRI * } <S2> { NONASSERTED <p1> LITERAL } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotNONASSERTEDExtendswildcard>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotNONASSERTEDExtendswildcard_fail-mentionedInBase";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED . IRI * } <S2> { NONASSERTED <p1> LITERAL } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotNONASSERTEDExtendswildcard>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2wildcardNONASSERTEDExtends_pass-needsAssignment";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "Exhaustive";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED . IRI } <S2> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p8> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2wildcardNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip8-La,TIs1-Ip9-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2wildcardNONASSERTEDExtends_fail-twoLiterals";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "Exhaustive";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED . IRI } <S2> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p8> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2wildcardNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip8-La,TIs1-Ip9-La.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2wildcardNONASSERTEDExtends_fail-one";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "Exhaustive";
+  rdfs:comment "<S1> EXTENDS @<S2> { NONASSERTED . IRI } <S2> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2wildcardNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip9-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotNONASSERTEDExtendsClosedNONASSERTED_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  rdfs:comment "<S1> EXTENDS @<S2> CLOSED NONASSERTED { NONASSERTED <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p4> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotNONASSERTEDExtendsClosedNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip4-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotNONASSERTEDExtendsClosedNONASSERTED_fail-reifiedOther";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  rdfs:comment "<S1> EXTENDS @<S2> CLOSED NONASSERTED { NONASSERTED <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p4> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotNONASSERTEDExtendsClosedNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip4-Io1,TIs1-Ip9-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotNONASSERTEDExtendsClosedNONASSERTED_pass-assertedOther";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  rdfs:comment "<S1> EXTENDS @<S2> CLOSED NONASSERTED { NONASSERTED <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p4> <o1> )>> . <s1> <p9> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotNONASSERTEDExtendsClosedNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip4-Io1.Is1_Ip9_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotClosedALLExtended_pass-baseIsNotClosed";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <s1> <p4> <c> . <s1> <p9> <o1> . <r1> rdf:reifies <<( <s1> <p8> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotClosedALLExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1;Ip4_Ic;Ip9_Io1.Ir1_reifies_TIs1-Ip8-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1dotClosedALLExtended_fail-S2-closed";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Closed";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> } as <S2>";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1dotClosedALLExtended>;
+  shex:shape <http://a.example/S2>;
+  shexMan:data <Is1_Ip1_Io1;Ip9_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1wildcardNONASSERTEDExtendsANDwildcard_pass-iri";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } AND { NONASSERTED . IRI * } <S2> { NONASSERTED . . * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1wildcardNONASSERTEDExtendsANDwildcard>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1wildcardNONASSERTEDExtendsANDwildcard_fail-literal";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "NonAsserted", "Wildcard", "AndValueExpression";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } AND { NONASSERTED . IRI * } <S2> { NONASSERTED . . * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1wildcardNONASSERTEDExtendsANDwildcard>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-La.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirectionExtends_pass-each";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Extends", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p1> [@--ltr] } <S2> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl . <s1> <p1> \"x\"@en--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirectionExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl,Lx-en--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirectionExtends_fail-same";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Extends", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p1> [@--ltr] } <S2> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl . <s1> <p1> \"y\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirectionExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl,Ly-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotCardStarReifier_pass-two";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "DotCardinality";
+  rdfs:comment "<S1> { ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotCardStarReifier_fail-oneBad";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "DotCardinality";
+  rdfs:comment "<S1> { ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotCardStarReifier_pass-none";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "DotCardinality";
+  rdfs:comment "<S1> { ^<p1> . * {| <p2> . |} } on { }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <empty.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotCardStarReifier_pass-outgoing";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "DotCardinality";
+  rdfs:comment "<S1> { ^<p1> . * {| <p2> . |} } on { <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierCard2_pass-two";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "NonDotCardinality";
+  rdfs:comment "<S1> { ^<p1> . {| <p2> . |} {2} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <a> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIa-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierCard2_fail-one";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "NonDotCardinality";
+  rdfs:comment "<S1> { ^<p1> . {| <p2> . |} {2} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierCard2_fail-oneOnEach";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "NonDotCardinality";
+  rdfs:comment "<S1> { ^<p1> . {| <p2> . |} {2} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierTEinverse_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint";
+  rdfs:comment "<S1> { ^<p1> . {| ^<p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <c> <p2> <r1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierTEinverse>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1.Ic_Ip2_Ir1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierTEinverse_fail-outgoing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint";
+  rdfs:comment "<S1> { ^<p1> . {| ^<p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierTEinverse>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDReifier_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDReifier_fail-otherProperty";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDReifier_fail-asserted";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDReifier_fail-outgoing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDCard0_pass-asserted";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "DotCardinality";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {0} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDCard0>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDCard0_fail-reified";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "DotCardinality";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {0} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDCard0>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDCard0_pass-outgoing";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "DotCardinality";
+  rdfs:comment "<S1> { NONASSERTED ^<p1> . {0} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDCard0>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotASSERTEDOptCardStarReifier_pass-mixed";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { ASSERTED? ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotASSERTEDOptCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotASSERTEDOptCardStarReifier_fail-assertedBad";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { ASSERTED? ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotASSERTEDOptCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotASSERTEDOptCardStarReifier_fail-reifiedBad";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "ReifierConstraint";
+  rdfs:comment "<S1> { ASSERTED? ^<p1> . * {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotASSERTEDOptCardStarReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseNONASSERTED_pass-each";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "EachOf";
+  rdfs:comment "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1,TIa-Ip1-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseNONASSERTED_fail-twoOutgoing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "EachOf";
+  rdfs:comment "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseNONASSERTED_fail-twoIncoming";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "EachOf";
+  rdfs:comment "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> rdf:reifies <<( <b> <p1> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1,TIb-Ip1-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseNONASSERTED_pass-loop";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "EachOf";
+  rdfs:comment "<S1> { NONASSERTED <p1> . ; NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIs1-Ip1-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotClosedALL_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Closed";
+  rdfs:comment "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotClosedALL>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotClosedALL_pass-otherIncoming";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Closed";
+  rdfs:comment "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> . <a> <p9> <s1> . <r1> rdf:reifies <<( <b> <p9> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotClosedALL>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1;Ip9_Is1.Ir1_reifies_TIb-Ip9-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotClosedALL_fail-outgoing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Closed";
+  rdfs:comment "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> . <s1> <p1> <o1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotClosedALL>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Is1_Ip1_Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotClosedALL_fail-outgoingReified";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Closed";
+  rdfs:comment "<S1> CLOSED ALL { ^<p1> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotClosedALL>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIs1-Ip1-Io1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierExtra1_pass-extraIncoming";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "Extra", "ReifierConstraint";
+  rdfs:comment "<S1> EXTRA <p1> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierExtra1_fail-twoMatch";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Extra", "ReifierConstraint";
+  rdfs:comment "<S1> EXTRA <p1> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <b> <p1> <s1> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ib_Ip1_Is1.Ir2_reifies_TIb-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierExtra1_fail-none";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Extra", "ReifierConstraint";
+  rdfs:comment "<S1> EXTRA <p1> { ^<p1> . {| <p2> . |} } on { <b> <p1> <s1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ib_Ip1_Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDExtraNONASSERTED1_pass-extraIncoming";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Extra", "ReifierConstraint";
+  rdfs:comment "<S1> EXTRA NONASSERTED <p1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDExtraNONASSERTED1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDExtraNONASSERTED1_fail-none";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Extra", "ReifierConstraint";
+  rdfs:comment "<S1> EXTRA NONASSERTED <p1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDExtraNONASSERTED1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotNONASSERTEDExtra1_fail-extraIncoming";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Extra", "ReifierConstraint";
+  rdfs:comment "<S1> EXTRA <p1> { NONASSERTED ^<p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <b> <p1> <s1> )>> . <r2> <p3> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotNONASSERTEDExtra1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Ir2_reifies_TIb-Ip1-Is1;Ip3_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseReifier_pass-loop";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "EachOf";
+  rdfs:comment "<S1> { <p1> . {| <p2> . |} ; ^<p1> . {| <p2> . |} } on { <s1> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p1> <s1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Is1.Ir1_reifies_TIs1-Ip1-Is1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseReifier_pass-twoTriples";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "EachOf";
+  rdfs:comment "<S1> { <p1> . {| <p2> . |} ; ^<p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <a> <p1> <s1> . <r2> rdf:reifies <<( <a> <p1> <s1> )>> . <r2> <p2> <d> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ia_Ip1_Is1.Ir2_reifies_TIa-Ip1-Is1;Ip2_Id.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2dotinverseReifier_fail-oneDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "ReifierConstraint", "EachOf";
+  rdfs:comment "<S1> { <p1> . {| <p2> . |} ; ^<p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2dotinverseReifier>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversetripleTerm_pass-none";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "TripleTerm";
+  rdfs:comment "<S1> { ^<p1> TRIPLE * } on { }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversetripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <empty.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversetripleTerm_fail-subjectIsNeverTripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "TripleTerm";
+  rdfs:comment "<S1> { ^<p1> TRIPLE * } on { <a> <p1> <s1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversetripleTerm>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectShapeinverse_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( { ^<p3> . } . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p3> <a> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectShapeinverse>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ic_Ip3_Ia.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermSubjectShapeinverse_fail-outgoing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "TripleTerm";
+  rdfs:comment "<S1> { <p1> <<( { ^<p3> . } . . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermSubjectShapeinverse>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseCard2_pass-two";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "Reifier", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r2> rdf:reifies <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.Ir2_reifies_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseCard2_fail-one";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Reifier", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseCard2_fail-bnode";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Reifier", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . _:r2 rdf:reifies <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.Br2_reifies_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseCard2_fail-otherTripleTerm";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Reifier", "TripleTerm", "NonDotCardinality";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { ^rdf:reifies IRI {2} } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r2> rdf:reifies <<( <a> <p2> <c> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseCard2>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.Ir2_reifies_TIa-Ip2-Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseNONASSERTED_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { NONASSERTED ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <c> <p2> <<( <a> <p2> <b> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIc-Ip2-TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseNONASSERTED_fail-asserted";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { NONASSERTED ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <c> <p2> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <c> <p2> <<( <a> <p2> <b> )>> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ic_Ip2_TIa-Ip2-Ib.Ir1_reifies_TIc-Ip2-TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermInverseNONASSERTED_fail-missing";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "TripleTerm";
+  rdfs:comment "<S1> { <p1> TRIPLE AND { NONASSERTED ^<p2> . } } on { <s1> <p1> <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermInverseNONASSERTED>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermASSERTEDInverseReifies_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Reifier", "TripleTerm";
+  rdfs:comment "<S1> { <p1> ASSERTED TRIPLE AND { ^rdf:reifies { <p3> . } } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermASSERTEDInverseReifies>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermASSERTEDInverseReifies_fail-notAsserted";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Reifier", "TripleTerm";
+  rdfs:comment "<S1> { <p1> ASSERTED TRIPLE AND { ^rdf:reifies { <p3> . } } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermASSERTEDInverseReifies>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermASSERTEDInverseReifies_fail-noReifier";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "NonAsserted", "Reifier", "TripleTerm";
+  rdfs:comment "<S1> { <p1> ASSERTED TRIPLE AND { ^rdf:reifies { <p3> . } } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermASSERTEDInverseReifies>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1reifiedTripleObjectSelf_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "ReifiedTriple";
+  rdfs:comment "<S1> { ^<p1> << [<s1>] <p2> . >> } on { <r1> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1reifiedTripleObjectSelf>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_Ip1_Is1;reifies_TIs1-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1reifiedTripleObjectSelf_fail-otherSubject";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "ReifiedTriple";
+  rdfs:comment "<S1> { ^<p1> << [<s1>] <p2> . >> } on { <r1> <p1> <s1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1reifiedTripleObjectSelf>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ir1_Ip1_Is1;reifies_TIa-Ip2-Ib.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierExtends1_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierExtends1_fail-otherProperty";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint";
+  rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { ^<p1> . {| <p2> . |} } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p3> <c> . <s1> <p4> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierExtends1>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip3_Ic.Is1_Ip4_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2inversedotNONASSERTEDExtends_pass-each";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "NonAsserted";
+  rdfs:comment "<S1> EXTENDS @<S2> { ^<p1> . } <S2> { NONASSERTED ^<p1> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <b> <p1> <s1> )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2inversedotNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIb-Ip1-Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "2inversedotNONASSERTEDExtends_fail-twoAsserted";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "NonAsserted";
+  rdfs:comment "<S1> EXTENDS @<S2> { ^<p1> . } <S2> { NONASSERTED ^<p1> . } on { <a> <p1> <s1> . <b> <p1> <s1> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/2inversedotNONASSERTEDExtends>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ib_Ip1_Is1.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierRefExtended_pass-extended";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint", "ValueReference";
+  rdfs:comment "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <a> <p2> <c> . <a> <p3> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierRefExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip3_Id.Ia_Ip2_Ic;Ip3_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierRefExtended_fail-otherSubject";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint", "ValueReference";
+  rdfs:comment "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p3> <d> . <a> <p2> <c> . <a> <p9> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierRefExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip3_Id.Ia_Ip2_Ic;Ip9_Ic.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1inversedotReifierRefExtended_fail-otherReifier";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "Inverse", "Extends", "ReifierConstraint", "ValueReference";
+  rdfs:comment "<S1> { ^<p1> @<S2> {| @<S2> |} } <S2> CLOSED { rdf:reifies . * ; <p1> . ? ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <a> <p1> <s1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> . <r1> <p2> <c> . <r1> <p9> <c> . <a> <p2> <c> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1inversedotReifierRefExtended>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Ia_Ip1_Is1.Ir1_reifies_TIa-Ip1-Is1;Ip2_Ic;Ip9_Ic.Ia_Ip2_Ic.ttl>;
+  shex:node <http://a.example/s1>
 ]).
