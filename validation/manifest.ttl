@@ -1965,6 +1965,57 @@
         <#1dot_fail-reified>
         <#1dot_pass-reifiedOther>
         <#1dotClosed_pass-reifiedOther>
+### base direction of language-tagged strings
+        <#1datatypedirLangString_pass-rtl>
+        <#1datatypedirLangString_pass-ltr>
+        <#1datatypedirLangString_fail-language>
+        <#1datatypedirLangString_fail-string>
+        <#1datatypelangString_fail-rtl>
+        <#1val1literalLANG_DIR_pass-match>
+        <#1val1literalLANG_DIR_fail-otherDirection>
+        <#1val1literalLANG_DIR_fail-noDirection>
+        <#1val1literalLANG_DIR_fail-otherLanguage>
+        <#1val1literalLANG_DIR_fail-otherLexical>
+        <#1val1literalLONG2LANG_DIR_pass-match>
+        <#1val1literalLANGTAGnodirection_pass-match>
+        <#1val1literalLANGTAGnodirection_fail-rtl>
+        <#1val1languageDirection_pass-match>
+        <#1val1languageDirection_fail-otherDirection>
+        <#1val1languageDirection_fail-noDirection>
+        <#1val1languageDirection_fail-region>
+        <#1val1languageDirection_fail-otherLanguage>
+        <#1val1languageNoDirection_pass-noDirection>
+        <#1val1languageNoDirection_pass-rtl>
+        <#1val1languageNoDirection_fail-otherLanguage>
+        <#1val1languageNoDirectionANDlangString_pass-noDirection>
+        <#1val1languageNoDirectionANDlangString_fail-rtl>
+        <#1val1languageStemDirection_pass-same>
+        <#1val1languageStemDirection_pass-region>
+        <#1val1languageStemDirection_fail-otherDirection>
+        <#1val1languageStemDirection_fail-noDirection>
+        <#1val1languageStemDirection_fail-notSubtag>
+        <#1val1emptylanguageStemDirection_pass-ar>
+        <#1val1emptylanguageStemDirection_pass-he>
+        <#1val1emptylanguageStemDirection_fail-ltr>
+        <#1val1emptylanguageStemDirection_fail-noDirection>
+        <#1val1emptylanguageStemDirection_fail-string>
+        <#1val1emptylanguageStemDirectionMinuslanguage_pass-match>
+        <#1val1emptylanguageStemDirectionMinuslanguage_fail-excluded>
+        <#1val1languageStemMinuslanguageDirection_pass-noDirection>
+        <#1val1languageStemMinuslanguageDirection_pass-rtl>
+        <#1val1languageStemMinuslanguageDirection_fail-excluded>
+        <#1val1languageStemMinuslanguageDirection_pass-region>
+        <#1val1languageStemMinuslanguageStemDirection_pass-rtl>
+        <#1val1languageStemMinuslanguageStemDirection_fail-excluded>
+        <#1val1languageStemMinusemptylanguageStemDirection_pass-rtl>
+        <#1val1languageStemMinusemptylanguageStemDirection_fail-excluded>
+        <#1val1dotMinuslanguageDirection_pass-rtl>
+        <#1val1dotMinuslanguageDirection_fail-excluded>
+        <#1tripleTermObjectlanguageDirection_pass-match>
+        <#1tripleTermObjectlanguageDirection_fail-otherDirection>
+        <#1literalPatternDirection_pass-rtl>
+        <#1literal_pass-rtl>
+        <#1val1emptylanguageStem_pass-rtl>
     ) .
 
 # definitions
@@ -25673,6 +25724,659 @@
     .
 
 ### } asserted and non-asserted triples
+### base direction of language-tagged strings {
+
+<#1datatypedirLangString_pass-rtl> a sht:ValidationTest ;
+    mf:name "1datatypedirLangString_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1datatypedirLangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1datatypedirLangString_pass-ltr> a sht:ValidationTest ;
+    mf:name "1datatypedirLangString_pass-ltr" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1datatypedirLangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1datatypedirLangString_fail-language> a sht:ValidationFailure ;
+    mf:name "1datatypedirLangString_fail-language" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1datatypedirLangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1datatypedirLangString_fail-string> a sht:ValidationFailure ;
+    mf:name "1datatypedirLangString_fail-string" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\" }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1datatypedirLangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1datatypelangString_fail-rtl> a sht:ValidationFailure ;
+    mf:name "1datatypelangString_fail-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1datatypelangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANG_DIR_pass-match> a sht:ValidationTest ;
+    mf:name "1val1literalLANG_DIR_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANG_DIR_fail-otherDirection> a sht:ValidationFailure ;
+    mf:name "1val1literalLANG_DIR_fail-otherDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANG_DIR_fail-noDirection> a sht:ValidationFailure ;
+    mf:name "1val1literalLANG_DIR_fail-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANG_DIR_fail-otherLanguage> a sht:ValidationFailure ;
+    mf:name "1val1literalLANG_DIR_fail-otherLanguage" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-he--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANG_DIR_fail-otherLexical> a sht:ValidationFailure ;
+    mf:name "1val1literalLANG_DIR_fail-otherLexical" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"y\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ly-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLONG2LANG_DIR_pass-match> a sht:ValidationTest ;
+    mf:name "1val1literalLONG2LANG_DIR_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"\"\"x\"\"\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLONG2LANG_DIR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANGTAGnodirection_pass-match> a sht:ValidationTest ;
+    mf:name "1val1literalLANGTAGnodirection_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANGTAGnodirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1literalLANGTAGnodirection_fail-rtl> a sht:ValidationFailure ;
+    mf:name "1val1literalLANGTAGnodirection_fail-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1literalLANGTAGnodirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageDirection_pass-match> a sht:ValidationTest ;
+    mf:name "1val1languageDirection_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageDirection_fail-otherDirection> a sht:ValidationFailure ;
+    mf:name "1val1languageDirection_fail-otherDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageDirection_fail-noDirection> a sht:ValidationFailure ;
+    mf:name "1val1languageDirection_fail-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageDirection_fail-region> a sht:ValidationFailure ;
+    mf:name "1val1languageDirection_fail-region" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar-eg--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageDirection_fail-otherLanguage> a sht:ValidationFailure ;
+    mf:name "1val1languageDirection_fail-otherLanguage" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-he--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageNoDirection_pass-noDirection> a sht:ValidationTest ;
+    mf:name "1val1languageNoDirection_pass-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageNoDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageNoDirection_pass-rtl> a sht:ValidationTest ;
+    mf:name "1val1languageNoDirection_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageNoDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageNoDirection_fail-otherLanguage> a sht:ValidationFailure ;
+    mf:name "1val1languageNoDirection_fail-otherLanguage" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@he--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageNoDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-he--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageNoDirectionANDlangString_pass-noDirection> a sht:ValidationTest ;
+    mf:name "1val1languageNoDirectionANDlangString_pass-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageNoDirectionANDlangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageNoDirectionANDlangString_fail-rtl> a sht:ValidationFailure ;
+    mf:name "1val1languageNoDirectionANDlangString_fail-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageNoDirectionANDlangString.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemDirection_pass-same> a sht:ValidationTest ;
+    mf:name "1val1languageStemDirection_pass-same" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemDirection_pass-region> a sht:ValidationTest ;
+    mf:name "1val1languageStemDirection_pass-region" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemDirection_fail-otherDirection> a sht:ValidationFailure ;
+    mf:name "1val1languageStemDirection_fail-otherDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemDirection_fail-noDirection> a sht:ValidationFailure ;
+    mf:name "1val1languageStemDirection_fail-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemDirection_fail-notSubtag> a sht:ValidationFailure ;
+    mf:name "1val1languageStemDirection_fail-notSubtag" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@arc--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-arc--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirection_pass-ar> a sht:ValidationTest ;
+    mf:name "1val1emptylanguageStemDirection_pass-ar" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirection_pass-he> a sht:ValidationTest ;
+    mf:name "1val1emptylanguageStemDirection_pass-he" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@he--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-he--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirection_fail-ltr> a sht:ValidationFailure ;
+    mf:name "1val1emptylanguageStemDirection_fail-ltr" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirection_fail-noDirection> a sht:ValidationFailure ;
+    mf:name "1val1emptylanguageStemDirection_fail-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirection_fail-string> a sht:ValidationFailure ;
+    mf:name "1val1emptylanguageStemDirection_fail-string" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\" }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirectionMinuslanguage_pass-match> a sht:ValidationTest ;
+    mf:name "1val1emptylanguageStemDirectionMinuslanguage_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirectionMinuslanguage.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStemDirectionMinuslanguage_fail-excluded> a sht:ValidationFailure ;
+    mf:name "1val1emptylanguageStemDirectionMinuslanguage_fail-excluded" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@he--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStemDirectionMinuslanguage.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-he--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinuslanguageDirection_pass-noDirection> a sht:ValidationTest ;
+    mf:name "1val1languageStemMinuslanguageDirection_pass-noDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinuslanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinuslanguageDirection_pass-rtl> a sht:ValidationTest ;
+    mf:name "1val1languageStemMinuslanguageDirection_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinuslanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinuslanguageDirection_fail-excluded> a sht:ValidationFailure ;
+    mf:name "1val1languageStemMinuslanguageDirection_fail-excluded" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinuslanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinuslanguageDirection_pass-region> a sht:ValidationTest ;
+    mf:name "1val1languageStemMinuslanguageDirection_pass-region" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinuslanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinuslanguageStemDirection_pass-rtl> a sht:ValidationTest ;
+    mf:name "1val1languageStemMinuslanguageStemDirection_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinuslanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinuslanguageStemDirection_fail-excluded> a sht:ValidationFailure ;
+    mf:name "1val1languageStemMinuslanguageStemDirection_fail-excluded" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinuslanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinusemptylanguageStemDirection_pass-rtl> a sht:ValidationTest ;
+    mf:name "1val1languageStemMinusemptylanguageStemDirection_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinusemptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1languageStemMinusemptylanguageStemDirection_fail-excluded> a sht:ValidationFailure ;
+    mf:name "1val1languageStemMinusemptylanguageStemDirection_fail-excluded" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1languageStemMinusemptylanguageStemDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar-eg--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1dotMinuslanguageDirection_pass-rtl> a sht:ValidationTest ;
+    mf:name "1val1dotMinuslanguageDirection_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1dotMinuslanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1dotMinuslanguageDirection_fail-excluded> a sht:ValidationFailure ;
+    mf:name "1val1dotMinuslanguageDirection_fail-excluded" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1dotMinuslanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1tripleTermObjectlanguageDirection_pass-match> a sht:ValidationTest ;
+    mf:name "1tripleTermObjectlanguageDirection_pass-match" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:TripleTerm , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--rtl )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1tripleTermObjectlanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1tripleTermObjectlanguageDirection_fail-otherDirection> a sht:ValidationFailure ;
+    mf:name "1tripleTermObjectlanguageDirection_fail-otherDirection" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:TripleTerm , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--ltr )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1tripleTermObjectlanguageDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Lx-ar--ltr.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1literalPatternDirection_pass-rtl> a sht:ValidationTest ;
+    mf:name "1literalPatternDirection_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:PaternFacet ;
+    rdfs:comment "<S1> { <p1> LITERAL /^x$/ } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1literalPatternDirection.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1literal_pass-rtl> a sht:ValidationTest ;
+    mf:name "1literal_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:NodeKind ;
+    rdfs:comment "<S1> { <p1> LITERAL } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1literal.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1val1emptylanguageStem_pass-rtl> a sht:ValidationTest ;
+    mf:name "1val1emptylanguageStem_pass-rtl" ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    rdfs:comment "<S1> { <p1> [@~] } on { <s1> <p1> \"x\"@ar--rtl }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1val1emptylanguageStem.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Lx-ar--rtl.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+### } base direction of language-tagged strings
 ## } RDF 1.2
 # deferred {
 ## error reporting {

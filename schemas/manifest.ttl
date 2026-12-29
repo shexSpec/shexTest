@@ -689,6 +689,24 @@
         <#1reifiedTripleNONASSERTED>
         <#1dotReifierNONASSERTEDTE>
 
+        # RDF 1.2: base direction of language-tagged strings
+        <#1datatypedirLangString>
+        <#1val1literalLANG_DIR>
+        <#1val1literalLONG2LANG_DIR>
+        <#1val1literalLANGTAGnodirection>
+        <#1val1languageDirection>
+        <#1val1languageNoDirection>
+        <#1val1languageNoDirectionANDlangString>
+        <#1val1languageStemDirection>
+        <#1val1emptylanguageStemDirection>
+        <#1val1emptylanguageStemDirectionMinuslanguage>
+        <#1val1languageStemMinuslanguageDirection>
+        <#1val1languageStemMinuslanguageStemDirection>
+        <#1val1languageStemMinusemptylanguageStemDirection>
+        <#1val1dotMinuslanguageDirection>
+        <#1tripleTermObjectlanguageDirection>
+        <#1literalPatternDirection>
+
         # meta
         <#ShExR>
     ) .
@@ -6258,6 +6276,154 @@
     .
 
 # } RDF 1.2: asserted and non-asserted triples
+
+# RDF 1.2: base direction of language-tagged strings {
+
+<#1datatypedirLangString> a sht:RepresentationTest ;
+    mf:name "1datatypedirLangString" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:Datatype ;
+    sx:shex <1datatypedirLangString.shex> ;
+    sx:json <1datatypedirLangString.json> ;
+    sx:ttl <1datatypedirLangString.ttl> ;
+    .
+
+<#1val1literalLANG_DIR> a sht:RepresentationTest ;
+    mf:name "1val1literalLANG_DIR" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    sx:shex <1val1literalLANG_DIR.shex> ;
+    sx:json <1val1literalLANG_DIR.json> ;
+    sx:ttl <1val1literalLANG_DIR.ttl> ;
+    .
+
+<#1val1literalLONG2LANG_DIR> a sht:RepresentationTest ;
+    mf:name "1val1literalLONG2LANG_DIR" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    sx:shex <1val1literalLONG2LANG_DIR.shex> ;
+    sx:json <1val1literalLONG2LANG_DIR.json> ;
+    sx:ttl <1val1literalLONG2LANG_DIR.ttl> ;
+    .
+
+<#1val1literalLANGTAGnodirection> a sht:RepresentationTest ;
+    mf:name "1val1literalLANGTAGnodirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    sx:shex <1val1literalLANGTAGnodirection.shex> ;
+    sx:json <1val1literalLANGTAGnodirection.json> ;
+    sx:ttl <1val1literalLANGTAGnodirection.ttl> ;
+    .
+
+<#1val1languageDirection> a sht:RepresentationTest ;
+    mf:name "1val1languageDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    sx:shex <1val1languageDirection.shex> ;
+    sx:json <1val1languageDirection.json> ;
+    sx:ttl <1val1languageDirection.ttl> ;
+    .
+
+<#1val1languageNoDirection> a sht:RepresentationTest ;
+    mf:name "1val1languageNoDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet ;
+    sx:shex <1val1languageNoDirection.shex> ;
+    sx:json <1val1languageNoDirection.json> ;
+    sx:ttl <1val1languageNoDirection.ttl> ;
+    .
+
+<#1val1languageNoDirectionANDlangString> a sht:RepresentationTest ;
+    mf:name "1val1languageNoDirectionANDlangString" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:AndValueExpression ;
+    sx:shex <1val1languageNoDirectionANDlangString.shex> ;
+    sx:json <1val1languageNoDirectionANDlangString.json> ;
+    sx:ttl <1val1languageNoDirectionANDlangString.ttl> ;
+    .
+
+<#1val1languageStemDirection> a sht:RepresentationTest ;
+    mf:name "1val1languageStemDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1languageStemDirection.shex> ;
+    sx:json <1val1languageStemDirection.json> ;
+    sx:ttl <1val1languageStemDirection.ttl> ;
+    .
+
+<#1val1emptylanguageStemDirection> a sht:RepresentationTest ;
+    mf:name "1val1emptylanguageStemDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1emptylanguageStemDirection.shex> ;
+    sx:json <1val1emptylanguageStemDirection.json> ;
+    sx:ttl <1val1emptylanguageStemDirection.ttl> ;
+    .
+
+<#1val1emptylanguageStemDirectionMinuslanguage> a sht:RepresentationTest ;
+    mf:name "1val1emptylanguageStemDirectionMinuslanguage" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1emptylanguageStemDirectionMinuslanguage.shex> ;
+    sx:json <1val1emptylanguageStemDirectionMinuslanguage.json> ;
+    sx:ttl <1val1emptylanguageStemDirectionMinuslanguage.ttl> ;
+    .
+
+<#1val1languageStemMinuslanguageDirection> a sht:RepresentationTest ;
+    mf:name "1val1languageStemMinuslanguageDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1languageStemMinuslanguageDirection.shex> ;
+    sx:json <1val1languageStemMinuslanguageDirection.json> ;
+    sx:ttl <1val1languageStemMinuslanguageDirection.ttl> ;
+    .
+
+<#1val1languageStemMinuslanguageStemDirection> a sht:RepresentationTest ;
+    mf:name "1val1languageStemMinuslanguageStemDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1languageStemMinuslanguageStemDirection.shex> ;
+    sx:json <1val1languageStemMinuslanguageStemDirection.json> ;
+    sx:ttl <1val1languageStemMinuslanguageStemDirection.ttl> ;
+    .
+
+<#1val1languageStemMinusemptylanguageStemDirection> a sht:RepresentationTest ;
+    mf:name "1val1languageStemMinusemptylanguageStemDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1languageStemMinusemptylanguageStemDirection.shex> ;
+    sx:json <1val1languageStemMinusemptylanguageStemDirection.json> ;
+    sx:ttl <1val1languageStemMinusemptylanguageStemDirection.ttl> ;
+    .
+
+<#1val1dotMinuslanguageDirection> a sht:RepresentationTest ;
+    mf:name "1val1dotMinuslanguageDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:ValueSet , sht:Stem ;
+    sx:shex <1val1dotMinuslanguageDirection.shex> ;
+    sx:json <1val1dotMinuslanguageDirection.json> ;
+    sx:ttl <1val1dotMinuslanguageDirection.ttl> ;
+    .
+
+<#1tripleTermObjectlanguageDirection> a sht:RepresentationTest ;
+    mf:name "1tripleTermObjectlanguageDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:TripleTerm , sht:ValueSet ;
+    sx:shex <1tripleTermObjectlanguageDirection.shex> ;
+    sx:json <1tripleTermObjectlanguageDirection.json> ;
+    sx:ttl <1tripleTermObjectlanguageDirection.ttl> ;
+    .
+
+<#1literalPatternDirection> a sht:RepresentationTest ;
+    mf:name "1literalPatternDirection" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:BaseDirection , sht:PaternFacet ;
+    sx:shex <1literalPatternDirection.shex> ;
+    sx:json <1literalPatternDirection.json> ;
+    sx:ttl <1literalPatternDirection.ttl> ;
+    .
+
+# } RDF 1.2: base direction of language-tagged strings
 
 # meta {
 

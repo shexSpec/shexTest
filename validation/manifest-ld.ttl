@@ -17866,4 +17866,504 @@
   shex:shape <http://a.example/S1>;
   shexMan:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl>;
   shex:node <http://a.example/s1>
+] [
+  shexMan:name "1datatypedirLangString_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "Datatype";
+  rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1datatypedirLangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1datatypedirLangString_pass-ltr";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "Datatype";
+  rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1datatypedirLangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1datatypedirLangString_fail-language";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "Datatype";
+  rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1datatypedirLangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1datatypedirLangString_fail-string";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "Datatype";
+  rdfs:comment "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\" }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1datatypedirLangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1datatypelangString_fail-rtl";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "Datatype";
+  rdfs:comment "<S1> { <p1> rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1datatypelangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANG_DIR_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANG_DIR_fail-otherDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANG_DIR_fail-noDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANG_DIR_fail-otherLanguage";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-he--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANG_DIR_fail-otherLexical";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"y\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Ly-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLONG2LANG_DIR_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"\"\"x\"\"\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLONG2LANG_DIR>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANGTAGnodirection_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANGTAGnodirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1literalLANGTAGnodirection_fail-rtl";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1literalLANGTAGnodirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirection_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirection_fail-otherDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirection_fail-noDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirection_fail-region";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar-eg--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageDirection_fail-otherLanguage";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-he--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageNoDirection_pass-noDirection";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageNoDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageNoDirection_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageNoDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageNoDirection_fail-otherLanguage";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet";
+  rdfs:comment "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@he--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageNoDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-he--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageNoDirectionANDlangString_pass-noDirection";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageNoDirectionANDlangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageNoDirectionANDlangString_fail-rtl";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "AndValueExpression";
+  rdfs:comment "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageNoDirectionANDlangString>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemDirection_pass-same";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemDirection_pass-region";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemDirection_fail-otherDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemDirection_fail-noDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemDirection_fail-notSubtag";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@arc--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-arc--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirection_pass-ar";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirection_pass-he";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@he--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-he--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirection_fail-ltr";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirection_fail-noDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirection_fail-string";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\" }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirectionMinuslanguage_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirectionMinuslanguage>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStemDirectionMinuslanguage_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@he--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStemDirectionMinuslanguage>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-he--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinuslanguageDirection_pass-noDirection";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinuslanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinuslanguageDirection_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinuslanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinuslanguageDirection_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinuslanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinuslanguageDirection_pass-region";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinuslanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinuslanguageStemDirection_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinuslanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinuslanguageStemDirection_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinuslanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinusemptylanguageStemDirection_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinusemptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1languageStemMinusemptylanguageStemDirection_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1languageStemMinusemptylanguageStemDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar-eg--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1dotMinuslanguageDirection_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1dotMinuslanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1dotMinuslanguageDirection_fail-excluded";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1dotMinuslanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectlanguageDirection_pass-match";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--rtl )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectlanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1tripleTermObjectlanguageDirection_fail-otherDirection";
+  shex:status "nonconformant";
+  shexTest:trait "RDF12", "BaseDirection", "TripleTerm", "ValueSet";
+  rdfs:comment "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--ltr )>> }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1tripleTermObjectlanguageDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_TIa-Ip2-Lx-ar--ltr.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1literalPatternDirection_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "PaternFacet";
+  rdfs:comment "<S1> { <p1> LITERAL /^x$/ } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1literalPatternDirection>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1literal_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "NodeKind";
+  rdfs:comment "<S1> { <p1> LITERAL } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1literal>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
+] [
+  shexMan:name "1val1emptylanguageStem_pass-rtl";
+  shex:status "conformant";
+  shexTest:trait "RDF12", "BaseDirection", "ValueSet", "Stem";
+  rdfs:comment "<S1> { <p1> [@~] } on { <s1> <p1> \"x\"@ar--rtl }";
+  shexTest:approval "Proposed";
+  shexMan:schema <../schemas/1val1emptylanguageStem>;
+  shex:shape <http://a.example/S1>;
+  shexMan:data <Is1_Ip1_Lx-ar--rtl.ttl>;
+  shex:node <http://a.example/s1>
 ]).

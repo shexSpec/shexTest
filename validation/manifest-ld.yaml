@@ -18441,6 +18441,509 @@ entries:
     node: http://a.example/s1
 
   ### } asserted and non-asserted triples
+  ### base direction of language-tagged strings
+  ### base direction of language-tagged strings {
+  - name: "1datatypedirLangString_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, Datatype]
+    comment: "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1datatypedirLangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1datatypedirLangString_pass-ltr"
+    status: conformant
+    trait: [RDF12, BaseDirection, Datatype]
+    comment: "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1datatypedirLangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1datatypedirLangString_fail-language"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, Datatype]
+    comment: "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1datatypedirLangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1datatypedirLangString_fail-string"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, Datatype]
+    comment: "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1datatypedirLangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx.ttl
+    node: http://a.example/s1
+
+  - name: "1datatypelangString_fail-rtl"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, Datatype]
+    comment: "<S1> { <p1> rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1datatypelangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANG_DIR_pass-match"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANG_DIR_fail-otherDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANG_DIR_fail-noDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANG_DIR_fail-otherLanguage"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-he--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANG_DIR_fail-otherLexical"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"y\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ly-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLONG2LANG_DIR_pass-match"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"\"\"x\"\"\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLONG2LANG_DIR
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANGTAGnodirection_pass-match"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANGTAGnodirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1literalLANGTAGnodirection_fail-rtl"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1literalLANGTAGnodirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageDirection_pass-match"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageDirection_fail-otherDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageDirection_fail-noDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageDirection_fail-region"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar-eg--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageDirection_fail-otherLanguage"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-he--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageNoDirection_pass-noDirection"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageNoDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageNoDirection_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageNoDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageNoDirection_fail-otherLanguage"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet]
+    comment: "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@he--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageNoDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-he--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageNoDirectionANDlangString_pass-noDirection"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, AndValueExpression]
+    comment: "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageNoDirectionANDlangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageNoDirectionANDlangString_fail-rtl"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, AndValueExpression]
+    comment: "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageNoDirectionANDlangString
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemDirection_pass-same"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemDirection_pass-region"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemDirection_fail-otherDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemDirection_fail-noDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemDirection_fail-notSubtag"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@arc--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-arc--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirection_pass-ar"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirection_pass-he"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@he--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-he--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirection_fail-ltr"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirection_fail-noDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirection_fail-string"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirectionMinuslanguage_pass-match"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirectionMinuslanguage
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStemDirectionMinuslanguage_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@he--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStemDirectionMinuslanguage
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-he--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinuslanguageDirection_pass-noDirection"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinuslanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinuslanguageDirection_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinuslanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinuslanguageDirection_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinuslanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinuslanguageDirection_pass-region"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinuslanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinuslanguageStemDirection_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinuslanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinuslanguageStemDirection_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinuslanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinusemptylanguageStemDirection_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinusemptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1languageStemMinusemptylanguageStemDirection_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1languageStemMinusemptylanguageStemDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar-eg--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1val1dotMinuslanguageDirection_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1dotMinuslanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1dotMinuslanguageDirection_fail-excluded"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1dotMinuslanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectlanguageDirection_pass-match"
+    status: conformant
+    trait: [RDF12, BaseDirection, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--rtl )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectlanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermObjectlanguageDirection_fail-otherDirection"
+    status: nonconformant
+    trait: [RDF12, BaseDirection, TripleTerm, ValueSet]
+    comment: "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--ltr )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermObjectlanguageDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Lx-ar--ltr.ttl
+    node: http://a.example/s1
+
+  - name: "1literalPatternDirection_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, PaternFacet]
+    comment: "<S1> { <p1> LITERAL /^x$/ } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1literalPatternDirection
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1literal_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, NodeKind]
+    comment: "<S1> { <p1> LITERAL } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1literal
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  - name: "1val1emptylanguageStem_pass-rtl"
+    status: conformant
+    trait: [RDF12, BaseDirection, ValueSet, Stem]
+    comment: "<S1> { <p1> [@~] } on { <s1> <p1> \"x\"@ar--rtl }"
+    approval: Proposed
+    schemaURL: ../schemas/1val1emptylanguageStem
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Lx-ar--rtl.ttl
+    node: http://a.example/s1
+
+  ### } base direction of language-tagged strings
   ## } RDF 1.2
 # futureWork {
 ## inherit {

@@ -217,6 +217,19 @@ const AHEAD = {
   '2dotNONASSERTEDExtra1': '2.1.7',
   '2dotNONASSERTEDExtraASSERTEDOpt1': '2.1.7',
   '2dotNONASSERTEDExtraNONASSERTED1': '2.1.7',
+
+  // RDF 1.2: base direction
+  '1tripleTermObjectlanguageDirection': '2.1.7',
+  '1val1dotMinuslanguageDirection': '2.1.7',
+  '1val1emptylanguageStemDirection': '2.1.7',
+  '1val1emptylanguageStemDirectionMinuslanguage': '2.1.7',
+  '1val1languageDirection': '2.1.7',
+  '1val1languageStemDirection': '2.1.7',
+  '1val1languageStemMinusemptylanguageStemDirection': '2.1.7',
+  '1val1languageStemMinuslanguageDirection': '2.1.7',
+  '1val1languageStemMinuslanguageStemDirection': '2.1.7',
+  '1val1literalLANG_DIR': '2.1.7',
+  '1val1literalLONG2LANG_DIR': '2.1.7',
 };
 
 // Documents the types must reject, each wrong in exactly one way. The first

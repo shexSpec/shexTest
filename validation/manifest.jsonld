@@ -31682,6 +31682,983 @@
           ],
           "comment": "<S1> CLOSED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
           "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1datatypedirLangString_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1datatypedirLangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1datatypedirLangString_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "Datatype",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1datatypedirLangString_pass-ltr",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1datatypedirLangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1datatypedirLangString_pass-ltr",
+          "trait": [
+            "BaseDirection",
+            "Datatype",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1datatypedirLangString_fail-language",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1datatypedirLangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1datatypedirLangString_fail-language",
+          "trait": [
+            "BaseDirection",
+            "Datatype",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1datatypedirLangString_fail-string",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1datatypedirLangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1datatypedirLangString_fail-string",
+          "trait": [
+            "BaseDirection",
+            "Datatype",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> rdf:dirLangString } on { <s1> <p1> \"x\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1datatypelangString_fail-rtl",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1datatypelangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1datatypelangString_fail-rtl",
+          "trait": [
+            "BaseDirection",
+            "Datatype",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANG_DIR_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1literalLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANG_DIR_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANG_DIR_fail-otherDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1literalLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANG_DIR_fail-otherDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANG_DIR_fail-noDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1literalLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANG_DIR_fail-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANG_DIR_fail-otherLanguage",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1literalLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-he--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANG_DIR_fail-otherLanguage",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANG_DIR_fail-otherLexical",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1literalLANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ly-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANG_DIR_fail-otherLexical",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar--rtl] } on { <s1> <p1> \"y\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLONG2LANG_DIR_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1literalLONG2LANG_DIR.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLONG2LANG_DIR_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"\"\"x\"\"\"@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANGTAGnodirection_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1literalLANGTAGnodirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANGTAGnodirection_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1literalLANGTAGnodirection_fail-rtl",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1literalLANGTAGnodirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1literalLANGTAGnodirection_fail-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [\"x\"@ar] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageDirection_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageDirection_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageDirection_fail-otherDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageDirection_fail-otherDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageDirection_fail-noDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageDirection_fail-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageDirection_fail-region",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageDirection_fail-region",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@ar-eg--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageDirection_fail-otherLanguage",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-he--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageDirection_fail-otherLanguage",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl] } on { <s1> <p1> \"x\"@he--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageNoDirection_pass-noDirection",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageNoDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageNoDirection_pass-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageNoDirection_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageNoDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageNoDirection_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageNoDirection_fail-otherLanguage",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageNoDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-he--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageNoDirection_fail-otherLanguage",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar] } on { <s1> <p1> \"x\"@he--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageNoDirectionANDlangString_pass-noDirection",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageNoDirectionANDlangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageNoDirectionANDlangString_pass-noDirection",
+          "trait": [
+            "AndValueExpression",
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageNoDirectionANDlangString_fail-rtl",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageNoDirectionANDlangString.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageNoDirectionANDlangString_fail-rtl",
+          "trait": [
+            "AndValueExpression",
+            "BaseDirection",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar] AND rdf:langString } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemDirection_pass-same",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemDirection_pass-same",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemDirection_pass-region",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemDirection_pass-region",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemDirection_fail-otherDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemDirection_fail-otherDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemDirection_fail-noDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemDirection_fail-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@ar-eg }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemDirection_fail-notSubtag",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-arc--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemDirection_fail-notSubtag",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar--rtl~] } on { <s1> <p1> \"x\"@arc--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirection_pass-ar",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirection_pass-ar",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirection_pass-he",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-he--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirection_pass-he",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@he--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirection_fail-ltr",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirection_fail-ltr",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirection_fail-noDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirection_fail-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirection_fail-string",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirection_fail-string",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl] } on { <s1> <p1> \"x\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirectionMinuslanguage_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirectionMinuslanguage.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirectionMinuslanguage_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStemDirectionMinuslanguage_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStemDirectionMinuslanguage.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-he--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStemDirectionMinuslanguage_fail-excluded",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@--rtl - @he] } on { <s1> <p1> \"x\"@he--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinuslanguageDirection_pass-noDirection",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinuslanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinuslanguageDirection_pass-noDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinuslanguageDirection_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinuslanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinuslanguageDirection_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinuslanguageDirection_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinuslanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinuslanguageDirection_fail-excluded",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinuslanguageDirection_pass-region",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinuslanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinuslanguageDirection_pass-region",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @ar--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinuslanguageStemDirection_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinuslanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinuslanguageStemDirection_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinuslanguageStemDirection_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinuslanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinuslanguageStemDirection_fail-excluded",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @ar--ltr~] } on { <s1> <p1> \"x\"@ar-eg--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinusemptylanguageStemDirection_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinusemptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinusemptylanguageStemDirection_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1languageStemMinusemptylanguageStemDirection_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1languageStemMinusemptylanguageStemDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar-eg--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1languageStemMinusemptylanguageStemDirection_fail-excluded",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@ar~ - @--ltr] } on { <s1> <p1> \"x\"@ar-eg--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1dotMinuslanguageDirection_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1dotMinuslanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1dotMinuslanguageDirection_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1dotMinuslanguageDirection_fail-excluded",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1val1dotMinuslanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1dotMinuslanguageDirection_fail-excluded",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [. - @ar--ltr] } on { <s1> <p1> \"x\"@ar--ltr }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectlanguageDirection_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectlanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectlanguageDirection_pass-match",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--rtl )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermObjectlanguageDirection_fail-otherDirection",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermObjectlanguageDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Lx-ar--ltr.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermObjectlanguageDirection_fail-otherDirection",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "TripleTerm",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> <<( . . [@ar--rtl] )>> } on { <s1> <p1> <<( <a> <p2> \"x\"@ar--ltr )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1literalPatternDirection_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1literalPatternDirection.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1literalPatternDirection_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "PaternFacet",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> LITERAL /^x$/ } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1literal_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1literal.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1literal_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "NodeKind",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> LITERAL } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1val1emptylanguageStem_pass-rtl",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1val1emptylanguageStem.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Lx-ar--rtl.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1val1emptylanguageStem_pass-rtl",
+          "trait": [
+            "BaseDirection",
+            "RDF12",
+            "Stem",
+            "ValueSet"
+          ],
+          "comment": "<S1> { <p1> [@~] } on { <s1> <p1> \"x\"@ar--rtl }",
+          "status": "mf:Proposed"
         }
       ]
     }
