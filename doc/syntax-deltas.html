@@ -202,6 +202,20 @@ permissive than the published grammar here. That is an implementation/grammar
 divergence rather than a syntax/syntax one, but it means the bare form
 round-trips in practice and so is likely to appear in the wild.</p>
 
+<h2>4. A ShExJ document read as JSON-LD loses base directions</h2>
+
+<p>For RDF 1.2, a value in ShExJ can have a base direction:
+<code>{"value": "x", "language": "ar", "direction": "rtl"}</code>. The context maps
+<code>direction</code> to <code>@direction</code>. The JSON-LD 1.1 conversion to RDF
+drops <code>@direction</code> unless the option <code>rdfDirection</code> is set, and
+that option does not write RDF 1.2 literals. So a converter from ShExJ to ShExR has to
+write <code>"x"@ar--rtl</code> itself.</p>
+
+<p>The ShExR files in <code>schemas/</code> have the literal with its direction, for
+example <a href="https://github.com/shexSpec/shexTest/blob/main/schemas/1val1literalLANG_DIR.ttl"><code>1val1literalLANG_DIR.ttl</code></a>.
+This does not affect <code>baseDirection</code> on a language in a value set, which is
+an ordinary property.</p>
+
 <h2>Reproducing</h2>
 
 <p>ShExC and ShExJ, from a <a href="https://github.com/shexSpec/shex.js">shex.js</a> checkout:</p>

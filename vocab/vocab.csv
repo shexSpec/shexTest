@@ -8,14 +8,18 @@ rdf,prefix,,http://www.w3.org/1999/02/22-rdf-syntax-ns#,,,,,,,,
 rdfs,prefix,,http://www.w3.org/2000/01/rdf-schema#,,,,,,,,
 shex,prefix,,http://www.w3.org/ns/shex#,,,,,,,,
 xsd,prefix,,http://www.w3.org/2001/XMLSchema#,,,,,,,,
-annotation,rdf:Property,annotation,,"EachOf,OneOf,TripleConstraint",Annotation,@null,,0:N,1:N,,Annotations on a TripleExpression.
+annotation,rdf:Property,annotation,,"EachOf,OneOf,TripleConstraint,TripleTermConstraint",Annotation,@null,,0:N,1:N,,Annotations on a TripleExpression.
+asserted,rdf:Property,asserted,,TripleTermConstraint,xsd:boolean,,,0:1,,,"Constrains the triple of a triple term to be in the graph (true), or not to be in the graph (false)."
+baseDirection,rdf:Property,base direction,,"Language,LanguageStem,LanguageStemRange",xsd:string,,,0:1,,,"The base direction of a directional language-tagged string, ltr or rtl."
 closed,rdf:Property,closed,,Shape,xsd:boolean,,,0:1,,,"Indicates that a Shape is closed, meaning that it may contain no property values other than those used within TripleConstraints."
+closedNonAsserted,rdf:Property,closed for non-asserted triples,,Shape,xsd:boolean,,,0:1,,,"Indicates that a node may be the subject of no non-asserted triples (triples that have a reifier but are not in the graph) other than those used within TripleConstraints."
 code,rdf:Property,code,,SemAct,xsd:string,,,1:1,,,Code executed by Semantic Action.
 datatype,rdf:Property,datatype,,NodeConstraint,rdfs:Datatype,,,0:1,0:N,,A datatype constraint.
 exclusion,rdf:Property,exclusion,,StemRange,"rdfs:Resource,Stem",@null,,0:N,0:N,,Values that are excluded from value matching.
 expression,rdf:Property,expression,,Shape,TripleExpression,,,0:N,0:N,,Expression associated with the TripleExpression.
 expressions,rdf:Property,expressions,,"EachOf,OneOf",TripleExpression,,@list,1:N,0:N,,List of 2 or more expressions associated with the TripleExpression.
 extra,rdf:Property,extra,,Shape,rdfs:Resource,,,0:N,0:N,,Properties which may have extra values beyond those matched through a constraint.
+extraNonAsserted,rdf:Property,extra for non-asserted triples,,Shape,rdfs:Resource,,,0:N,0:N,,Properties which may have extra non-asserted triples (triples that have a reifier but are not in the graph) beyond those matched through a constraint.
 flags,rdf:Property,flags,,NodeConstraint,xsd:string,,,0:1,,,Regular expression flags
 fractiondigits,rdf:Property,fraction digits,numericFacet,NodeConstraint,xsd:integer,,,0:1,,,"for ""fractiondigits"" constraints, v is less than or equals the number of digits to the right of the decimal place in the XML Schema canonical form[xmlschema-2] of the value of n, ignoring trailing zeros."
 inverse,rdf:Property,inverse,,TripleConstraint,xsd:boolean,,,0:1,,,"Constrains the subject of a triple, rather than the object."
@@ -30,19 +34,22 @@ minexclusive,rdf:Property,min exclusive,numericFacet,NodeConstraint,"xsd:integer
 mininclusive,rdf:Property,min inclusive,numericFacet,NodeConstraint,"xsd:integer,xsd:decimal,xsd:double",,,,,,An atomic property that contains a single number that is the minimum valid value (inclusive).
 minlength,rdf:Property,min length,stringFacet,NodeConstraint,xsd:integer,,,0:1,,,An atomic property that contains a single integer that is the minimum length of the value.
 name,rdf:Property,name,,SemAct,rdfs:Resource,,,1:1,0:N,,Identifier of SemAct extension.
+nonAsserted,rdf:Property,non-asserted,,TripleConstraint,xsd:boolean,,,0:1,,,"Constrains the triples that have a reifier but are not in the graph, rather than the triples of the graph."
 nodeKind,rdf:Property,node kind,,NodeConstraint,NodeKind,@vocab,,0:1,,,"Restiction on the kind of node matched; restricted to the defined instances of NodeKind. One of shex:iri, shex:bnode, shex:literal, or shex:nonliteral."
 numericFacet,rdf:Property,,xsFacet,,,@null,,,,,Abstract property of numeric facets on a NodeConstraint.
-object,rdf:Property,object,,Annotation,rdfs:Resource,,,1:1,0:N,,The object of an Annotation.
+object,rdf:Property,object,,"Annotation,TripleTermConstraint,TripleTermValue",rdfs:Resource,,,1:1,0:N,,The object of an Annotation or of a triple term.
 pattern,rdf:Property,pattern,stringFacet,NodeConstraint,xsd:string,,,0:1,,,A regular expression used for matching a value.
-predicate,rdf:Property,predicate,,"Annotation,TripleConstraint",rdfs:Resource,,,1:1,0:N,,The predicate of a TripleConstraint or Annotation.
-semActs,rdf:Property,semantic action,,"EachOf,OneOf,TripleConstraint",SemAct,,@list,0:N,1:N,,Semantic Actions on this TripleExpression.
+predicate,rdf:Property,predicate,,"Annotation,TripleConstraint,TripleTermConstraint,TripleTermValue",rdfs:Resource,,,1:1,0:N,,"The predicate of a TripleConstraint, an Annotation or a triple term."
+reifiers,rdf:Property,reifiers,,TripleConstraint,ReifierConstraint,,@list,0:1,0:N,,Constraints on the reifiers of each triple matched by this TripleConstraint.
+semActs,rdf:Property,semantic action,,"EachOf,OneOf,TripleConstraint,TripleTermConstraint",SemAct,,@list,0:N,1:N,,Semantic Actions on this TripleExpression.
 shapes,rdf:Property,shapes,,Schema,ShapeDecl,,@list,0:1,1:1,,Shape declarations in this Schema.
-shapeExpr,rdf:Property,shape expression,,"ShapeNot,ShapeDecl",ShapeExpression,,,1:1,0:N,,Shape Expression referenced by this shape or shape declaration.
+shapeExpr,rdf:Property,shape expression,,"ShapeNot,ShapeDecl,ReifierConstraint",ShapeExpression,,,1:1,0:N,,Shape Expression referenced by this shape or shape declaration.
 shapeExprs,rdf:Property,shape expressions,shapeExpr,"ShapeAnd,ShapeOr",ShapeExpression,,@list,1:N,0:N,,A list of 2 or more Shape Expressions referenced by this shape.
 start,rdf:Property,start,,Schema,ShapeExpression,,,0:1,0:1,,A ShapeExpression matched against the focus node prior to any other mapped expressions.
 startActs,rdf:Property,start actions,,Schema,SemAct,,@list,0:N,,,Semantic Actions run on the Schema.
 stem,rdf:Property,stem,,"Stem,StemRange","xsd:string,Wildcard",xsd:string,,1:1,0:N,,A stem value used for matching or excluding values.
 stringFacet,rdf:Property,,xsFacet,,,@null,,,,,An abstract property of string facets on a NodeConstraint.
+subject,rdf:Property,subject,,"TripleTermConstraint,TripleTermValue",rdfs:Resource,,,0:1,0:N,,The subject of a triple term.
 totaldigits,rdf:Property,total digits,numericFacet,NodeConstraint,xsd:integer,,,0:1,,,"for ""totaldigits"" constraints, v equals the number of digits in the XML Schema canonical form[xmlschema-2] of the value of n"
 values,rdf:Property,values,,NodeConstraint,"rdfs:Resource,Language,Stem,StemRange",,@list,0:N,0:N,,A value restriction on a NodeConstraint.
 valueExpr,rdf:Property,value expression,,TripleConstraint,ShapeExpression,,,1:1,0:N,,A ShapeExpression used for matching the object (or subject if inverted) of a TripleConstraint.
@@ -52,6 +59,7 @@ EachOf,rdfs:Class,Each Of,TripleExpression,,,,,,,,"A TripleExpression composed o
 NodeConstraint,rdfs:Class,Node Constraint,ShapeExpression,,,,,,,,A constraint on the type or value of an RDF Node.
 NodeKind,rdfs:Class,Node Kind,,,,@null,,,,,The set of kinds of RDF Nodes.
 OneOf,rdfs:Class,One Of,TripleExpression,,,,,,,,"A TripleExpression composed of one or more sub-expressions, one of which must match."
+ReifierConstraint,rdfs:Class,Reifier Constraint,,,,,,,,,A constraint on the shape and the number of the reifiers of a triple.
 Schema,rdfs:Class,Schema,,,,,,,,,"A Schema contains the set of shapes, used for matching a focus node."
 SemAct,rdfs:Class,Semantic Actions,,,,,,,,,"A list of Semantic Actions that serve as an extension point for Shape Expressions. They appear in lists in Schema's startActs and Shape, OneOf, EachOf and TripleConstraint's semActs."
 Shape,rdfs:Class,Shape Or,ShapeExpression,,,,,,,,A shapes schema is captured in a Schema object where shapes is a mapping from shape label to shape expression.
@@ -71,10 +79,13 @@ LiteralStemRange,rdfs:Class,Literal StemRange,StemRange,,,,,,,,"An Literal prefi
 LanguageStemRange,rdfs:Class,Language StemRange,StemRange,,,,,,,,"An Language prefix (or wildcard) along with a set of excluded values, used for node matching."
 TripleConstraint,rdfs:Class,Triple Constraint,TripleExpression,,,,,,,,A constraint on a triple having a specific predicate and optionally a shape expression used for matching values.
 TripleExpression,rdfs:Class,Triple Expression,,,,@null,,,,,The abstract class of Triple Expressions.
+TripleTermConstraint,rdfs:Class,Triple Term Constraint,ShapeExpression,,,,,,,,"A ShapeExpression that matches a triple term, with optional constraints on its subject, predicate and object."
+TripleTermValue,rdfs:Class,Triple Term Value,,,,,,,,,"A triple term in a value set, used for matching exactly that triple term."
 Wildcard,rdfs:Class,Wildcard,,,,,,,,,"Indicates that a stem is a Wildcard, rather than a URI prefix."
 annotations,term,,shex:annotation,,,@id,@list,,,,A synonym for the annotation property.
 exclusions,term,,shex:exclusion,,,@id,@list,,,,A synonym for the exclusion property.
 id,term,,@id,,,,,,,,A synonym for @id.
+direction,term,,@direction,,,,,,,,A synonym for @direction.
 language,term,,@language,,,,,,,,A synonym for @language.
 type,term,,@type,,,,,,,,A synonym for @type.
 value,term,,@value,,,,,,,,A synonym for @value.

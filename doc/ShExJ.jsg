@@ -26,7 +26,8 @@ ShapeDecl        {
 }
 
 // Shape Expressions
-shapeExpr        = ShapeOr | ShapeAnd | ShapeNot | NodeConstraint | Shape | ShapeExternal;
+shapeExpr        = ShapeOr | ShapeAnd | ShapeNot | NodeConstraint | Shape | ShapeExternal
+                 | TripleTermConstraint ;
 shapeExprOrRef   = shapeExpr | shapeDeclRef;
 ShapeOr          { shapeExprs:[shapeExprOrRef{2,}] }
 ShapeAnd         { shapeExprs:[shapeExprOrRef{2,}] }
@@ -43,6 +44,16 @@ NodeConstraint   {
 }
 ShapeExternal    { }
 
+# RDF 1.2 triple terms: <<( subject predicate object )>>
+TripleTermConstraint {
+  asserted:BOOL ?
+  subject:shapeExprOrRef ?
+  predicate:(IRIREF | NodeConstraint) ?
+  object:shapeExprOrRef ?
+  semActs:[SemAct+] ?
+  annotations:[Annotation+] ?
+}
+
 # XML Schema facets
 xsFacet          = stringFacet | numericFacet ;
 stringFacet      = (length|minlength|maxlength):INTEGER | pattern:STRING flags:STRING? ;
@@ -53,22 +64,26 @@ numericLiteral   = INTEGER | DECIMAL | DOUBLE ;
 
 # Value Sets
 valueSetValue    = objectValue | IriStem | IriStemRange | LiteralStem
-                 | LiteralStemRange | Language | LanguageStem | LanguageStemRange ;
+                 | LiteralStemRange | Language | LanguageStem | LanguageStemRange
+                 | TripleTermValue ;
 objectValue      = IRIREF | ObjectLiteral ;
-ObjectLiteral    { value:STRING language:STRING? type:STRING? }
+ObjectLiteral    { value:STRING language:STRING? direction:DIRECTION? type:STRING? }
 IriStem          { stem:IRIREF } # IriStemRange with exclusions
 IriStemRange     { stem:(IRIREF | Wildcard) exclusions:[IRIREF | IriStem+] }
 LiteralStem      { stem:STRING } # LiteralStemRange with exclusions
 LiteralStemRange { stem:(STRING | Wildcard) exclusions:[STRING | LiteralStem+] }
-Language         { languageTag: LANGTAG }
-LanguageStem     { stem:(LANGTAG | EMPTY) }
-LanguageStemRange{ stem:(LANGTAG | EMPTY | Wildcard) exclusions:[LANGTAG | LanguageStem+] }
+Language         { languageTag: LANGTAG baseDirection:DIRECTION? }
+LanguageStem     { stem:(LANGTAG | EMPTY) baseDirection:DIRECTION? }
+LanguageStemRange{ stem:(LANGTAG | EMPTY | Wildcard) baseDirection:DIRECTION? exclusions:[LANGTAG | Language | LanguageStem+] }
+TripleTermValue  { subject:IRIREF predicate:IRIREF object:(objectValue | TripleTermValue) }
 Wildcard         {  }
 
 Shape            {
   closed:BOOL ?
+  closedNonAsserted:BOOL ?
   extends:[shapeExprOrRef+] ?
   extra:[IRIREF+] ?
+  extraNonAsserted:[IRIREF+] ?
   expression:tripleExprOrRef ?
   semActs:[SemAct+] ?
   annotations:[Annotation+] ?
@@ -93,21 +108,25 @@ OneOf            {
   semActs:[SemAct+] ?
   annotations:[Annotation+] ?
 }
+# predicate is absent only in a wildcard, which requires nonAsserted true
 TripleConstraint {
   id:tripleExprLabel ?
   inverse:BOOL ?
-  predicate:IRIREF
+  nonAsserted:BOOL ?
+  predicate:IRIREF ?
   valueExpr:shapeExprOrRef ?
   min:INTEGER ?
   max:INTEGER ?
+  reifiers:[ReifierConstraint+] ?
   semActs:[SemAct+] ?
   annotations:[Annotation+] ?
 }
+ReifierConstraint{ shapeExpr:shapeExprOrRef? min:INTEGER? max:INTEGER? }
 tripleExprRef    = tripleExprLabel ;
 tripleExprLabel  = IRIREF | BNODE ;
 
 SemAct           { name:IRIREF code:STRING? }
-Annotation       { predicate:IRIREF object:objectValue }
+Annotation       { predicate:IRIREF object:(objectValue | TripleTermValue) }
 
 # Terminals used in productions:
                  # <http://www.w3.org/TR/turtle/#grammar-production-IRIREF> - "<>"s
@@ -116,6 +135,8 @@ IRIREF           : (IRIREF_NO_U | '_' IRIREF_NO_COLON) IRIREF_ALL*;
 BNODE            : '_:' (PN_CHARS_U | [0-9]) ((PN_CHARS | '.')* PN_CHARS)? ;
                  # JSON boolean tokens
 BOOL             : "true" | "false" ;
+                 # <https://www.w3.org/TR/rdf12-concepts/#dfn-base-direction>
+DIRECTION        : 'ltr' | 'rtl' ;
                  # <http://www.w3.org/TR/turtle/#grammar-production-INTEGER>
 INTEGER          : [+-]? [0-9]+ ;
                  # <http://www.w3.org/TR/turtle/#grammar-production-DECIMAL>
