@@ -34,6 +34,12 @@
     <#1tripleTermSubjecttripleTerm>
     <#1tripleTermMissingRef>
     <#Cycle1NegationTripleTerm>
+
+    # RDF 1.2: reifiers
+    <#1dotReifierMissingRef>
+    <#Cycle1NegationReifier>
+    <#Cycle2NegationReifier>
+    <#Cycle2ExtraReifier>
 ) .
 
 <#1MissingRef> a sht:NegativeStructure ;
@@ -275,4 +281,34 @@
   mf:status mf:Proposed ;
   sht:trait sht:RDF12 ;
   sx:shex <Cycle1NegationTripleTerm.shex> ;
+  .
+
+# RDF 1.2: reifiers
+
+<#1dotReifierMissingRef> a sht:NegativeStructure ;
+  mf:name "1dotReifierMissingRef" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <1dotReifierMissingRef.shex> ;
+  .
+
+<#Cycle1NegationReifier> a sht:NegativeStructure ;
+  mf:name "Cycle1NegationReifier" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle1NegationReifier.shex> ;
+  .
+
+<#Cycle2NegationReifier> a sht:NegativeStructure ;
+  mf:name "Cycle2NegationReifier" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle2NegationReifier.shex> ;
+  .
+
+<#Cycle2ExtraReifier> a sht:NegativeStructure ;
+  mf:name "Cycle2ExtraReifier" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle2ExtraReifier.shex> ;
   .

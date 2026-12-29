@@ -1650,6 +1650,176 @@
         <#1val2tripleTermiri_fail-neither>
         <#1val1tripleTermCardPlus_pass-both>
         <#1val1tripleTermCardPlus_fail-other>
+### reifiers
+        <#1reifies_pass-match>
+        <#1reifies_fail-noProperty>
+        <#1reifies_fail-notTripleTerm>
+        <#1reifies_fail-otherPredicate>
+        <#1reifiesCardPlus_pass-two>
+        <#1reifiesCardPlus_fail-oneOther>
+        <#1reifiedTriple_pass-reifier>
+        <#1reifiedTriple_pass-bnodeReifier>
+        <#1reifiedTriple_fail-tripleTerm>
+        <#1reifiedTriple_fail-otherPredicate>
+        <#1reifiedTriple_pass-alsoOther>
+        <#1reifiedTriple_fail-notReifier>
+        <#1reifiedTriple_pass-asserted>
+        <#1reifiedTripleReifierdot_pass-reifier>
+        <#1reifiedTripleReifierShape_pass-match>
+        <#1reifiedTripleReifierShape_fail-missing>
+        <#1reifiedTripleReifierShape_fail-otherReifier>
+        <#1reifiedTripleReifierRef_pass-match>
+        <#1reifiedTripleReifierRef_fail-missing>
+        <#1reifiedTripleReifierIRI_pass-iri>
+        <#1reifiedTripleReifierIRI_fail-bnode>
+        <#1reifiedTripleExpanded_pass-reifier>
+        <#1reifiedTripleRecursive_pass-self>
+        <#1reifiedTripleRecursive_fail-broken>
+        <#1reifiedTripleReifierClosed_fail-reifiesNotMentioned>
+        <#1reifiedTripleReifierClosedReifies_pass-match>
+        <#1reifiedTripleReifierClosedReifies_fail-other>
+        <#1reifiedTripleSubjectSpace_pass-match>
+        <#1tripleTermInverseReifies_pass-match>
+        <#1tripleTermInverseReifies_fail-missing>
+
+### constraints on the reifiers of an asserted triple
+        <#1dotReifier_pass-one>
+        <#1dotReifier_pass-withProperties>
+        <#1dotReifier_pass-bnodeReifier>
+        <#1dotReifier_fail-none>
+        <#1dotReifier_fail-two>
+        <#1dotReifier_fail-notAsserted>
+        <#1dotReifier_fail-otherTripleReified>
+        <#1dotReifierdot_pass-one>
+        <#1dotReifierdot_fail-none>
+        <#1dotReifierTE_pass-match>
+        <#1dotReifierTE_fail-otherProperty>
+        <#1dotReifierTE_fail-none>
+        <#1dotReifierTE_fail-two>
+        <#1dotReifierTE_fail-onSubject>
+        <#1dotReifierTE_fail-otherReifyingProperty>
+        <#1dotReifierShape_pass-match>
+        <#1dotReifierShape_fail-otherProperty>
+        <#1dotReifierRef_pass-match>
+        <#1dotReifierRef_fail-otherProperty>
+        <#1dotReifierTE2Each_pass-both>
+        <#1dotReifierTE2Each_fail-one>
+        <#1dotReifierTE2Each_fail-split>
+        <#1dotReifierTEopen1Orclose_pass-first>
+        <#1dotReifierTEopen1Orclose_pass-second>
+        <#1dotReifierTEopen1Orclose_fail-neither>
+        <#1dotReifierTEinverse_pass-match>
+        <#1dotReifierTEinverse_fail-missing>
+        <#1dotReifierTEA_pass-match>
+        <#1dotReifierTEA_fail-otherProperty>
+        <#1dotReifierIRI_pass-iri>
+        <#1dotReifierIRI_fail-bnode>
+        <#1dotReifiervs_pass-match>
+        <#1dotReifiervs_fail-other>
+        <#1dotReifierReifiedTripleTerm_pass-match>
+        <#1dotReifierReifiedTripleTerm_fail-alsoOther>
+        <#1dotReifierCardOpt_pass-none>
+        <#1dotReifierCardOpt_pass-one>
+        <#1dotReifierCardOpt_fail-two>
+        <#1dotReifierCardOpt_fail-oneBad>
+        <#1dotReifierCardPlus_pass-one>
+        <#1dotReifierCardPlus_pass-two>
+        <#1dotReifierCardPlus_fail-none>
+        <#1dotReifierCardPlus_fail-oneBad>
+        <#1dotReifierCardStar_pass-none>
+        <#1dotReifierCardStar_pass-two>
+        <#1dotReifierCardStar_fail-oneBad>
+        <#1dotReifierCard0_pass-none>
+        <#1dotReifierCard0_fail-one>
+        <#1dotReifierCard2_pass-two>
+        <#1dotReifierCard2_fail-one>
+        <#1dotReifierCard2_fail-three>
+        <#1dotReifierCard12_pass-one>
+        <#1dotReifierCard12_pass-two>
+        <#1dotReifierCard12_fail-none>
+        <#1dotReifierCard12_fail-three>
+        <#1dotReifierCard2Star_fail-one>
+        <#1dotReifierCard2Star_pass-three>
+        <#1cardStarReifier_pass-noTriples>
+        <#1cardStarReifier_pass-both>
+        <#1cardStarReifier_fail-oneMissing>
+        <#1card2ReifierCardPlus_pass-match>
+        <#1card2ReifierCardPlus_fail-oneTriple>
+        <#1dot2Reifier_pass-separate>
+        <#1dot2Reifier_fail-sameReifier>
+        <#1dot2Reifier_fail-one>
+        <#1dot2Reifier_fail-three>
+        <#1dot2ReifierOverlap_pass-needsAssignment>
+        <#1dot2ReifierOverlap_fail-noneForSecond>
+        <#1dot3ReifierOverlap_pass-needsAssignment>
+        <#1dot3ReifierOverlap_fail-noneForThird>
+        <#1dotReifierOthers_pass-only>
+        <#1dotReifierOthers_pass-other>
+        <#1dotReifierOthers_pass-twoMatch>
+        <#1dotReifierOthers_fail-noMatch>
+        <#1dotReifierNOT_pass-none>
+        <#1dotReifierNOT_pass-other>
+        <#1dotReifierNOT_fail-oneBad>
+        <#1dotReifierNOT_fail-twoBad>
+        <#1dotReifierAND_pass-both>
+        <#1dotReifierAND_fail-one>
+        <#1dotReifierOR_pass-eachItsOwn>
+        <#1dotReifierOR_fail-oneBad>
+        <#1dotReifierIRIANDShape_pass-iri>
+        <#1dotReifierIRIANDShape_fail-bnode>
+        <#1dotReifierIRIShape_pass-iri>
+        <#1dotReifierNested_pass-match>
+        <#1dotReifierNested_fail-flat>
+        <#1dotReifierNested_fail-missing>
+        <#1dotReifierOneOfCard_pass-first>
+        <#1dotReifierOneOfCard_pass-second>
+        <#1dotReifierOneOfCard_fail-tooFew>
+        <#1dotReifierOneOfCard_fail-mixed>
+        <#1dotReifierOneOfCard_pass-perTriple>
+        <#2dotReifierRepeated_pass-both>
+        <#2dotReifierRepeated_fail-same>
+        <#2dotReifierRepeated_fail-onOneTriple>
+        <#2dotReifierOther_pass-match>
+        <#2dotReifierOther_fail-missing>
+        <#1vsReifier_pass-match>
+        <#1vsReifier_fail-value>
+        <#1literalReifier_pass-match>
+        <#1literalReifier_fail-otherLexical>
+        <#1tripleTermReifier_pass-match>
+        <#1tripleTermReifier_fail-reifierOfObject>
+        <#1dotReifierShared_pass-oneReifierTwoTriples>
+        <#1inversedotReifier_pass-match>
+        <#1inversedotReifier_fail-none>
+        <#1dotReifierExtra1_pass-extraWithNoReifier>
+        <#1dotReifierExtra1_fail-twoMatch>
+        <#1dotReifierExtra1_fail-none>
+        <#1dotReifierClosed_pass-reifierIsNotArc>
+        <#1dotReifierClosed_fail-other>
+        <#1dotReifierClosedReifier_pass-match>
+        <#1dotReifierClosedReifier_fail-other>
+        <#1dotReifierRecursive_pass-self>
+        <#1dotReifierRecursive_fail-broken>
+        <#1dotReifierInclude_pass-match>
+        <#1dotReifierInclude_fail-none>
+        <#1dotReifierInclude_pass-S2-match>
+        <#1dotReifierInclude_fail-S2-none>
+        <#1dotReifierAnnot_pass-match>
+        <#1dotReifierAnnot_fail-none>
+        <#1dotReifierExtends1_pass-match>
+        <#1dotReifierExtends1_fail-noReifier>
+        <#1dotReifierExtends1_pass-S2-base>
+        <#1dotReifierExtendsReifier_pass-oneTripleEach>
+        <#1dotReifierExtendsReifier_fail-sameTriple>
+        <#1dotReifierExtendsReifier_fail-twoOfBase>
+        <#1dotReifierRefExtended_pass-base>
+        <#1dotReifierRefExtended_pass-extended>
+        <#1dotReifierRefExtended_fail-other>
+        <#1dotReifierRefExtended_fail-neither>
+        <#1dotReifierIMPORTRef_pass-match>
+        <#1dotReifierIMPORTRef_fail-otherProperty>
+        <#1dot_pass-reifier>
+        <#1dot_fail-reifierOnly>
+        <#1dotClosed_pass-reifier>
     ) .
 
 # definitions
@@ -21306,6 +21476,2183 @@
     .
 
 ### } triple terms in value sets
+### reifiers {
+
+<#1reifies_pass-match> a sht:ValidationTest ;
+    mf:name "1reifies_pass-match" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm ;
+    rdfs:comment "<S1> { rdf:reifies <<( . <p2> . )>> ; <p3> . } on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifies_fail-noProperty> a sht:ValidationFailure ;
+    mf:name "1reifies_fail-noProperty" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm ;
+    rdfs:comment "<S1> { rdf:reifies <<( . <p2> . )>> ; <p3> . } on { <s1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifies_fail-notTripleTerm> a sht:ValidationFailure ;
+    mf:name "1reifies_fail-notTripleTerm" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm ;
+    rdfs:comment "<S1> { rdf:reifies <<( . <p2> . )>> ; <p3> . } on { <s1> rdf:reifies <a> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_reifies_Ia;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifies_fail-otherPredicate> a sht:ValidationFailure ;
+    mf:name "1reifies_fail-otherPredicate" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm ;
+    rdfs:comment "<S1> { rdf:reifies <<( . <p2> . )>> ; <p3> . } on { <s1> rdf:reifies <<( <a> <p4> <b> )>> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_reifies_TIa-Ip4-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiesCardPlus_pass-two> a sht:ValidationTest ;
+    mf:name "1reifiesCardPlus_pass-two" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { rdf:reifies <<( . <p2> . )>> + } on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> rdf:reifies <<( <c> <p2> <d> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiesCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_reifies_TIa-Ip2-Ib,TIc-Ip2-Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiesCardPlus_fail-oneOther> a sht:ValidationFailure ;
+    mf:name "1reifiesCardPlus_fail-oneOther" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { rdf:reifies <<( . <p2> . )>> + } on { <s1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> rdf:reifies <<( <c> <p3> <d> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiesCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_reifies_TIa-Ip2-Ib,TIc-Ip3-Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_pass-reifier> a sht:ValidationTest ;
+    mf:name "1reifiedTriple_pass-reifier" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_pass-bnodeReifier> a sht:ValidationTest ;
+    mf:name "1reifiedTriple_pass-bnodeReifier" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> _:r1 . _:r1 rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Br1.Br1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_fail-tripleTerm> a sht:ValidationFailure ;
+    mf:name "1reifiedTriple_fail-tripleTerm" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_fail-otherPredicate> a sht:ValidationFailure ;
+    mf:name "1reifiedTriple_fail-otherPredicate" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p3> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip3-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_pass-alsoOther> a sht:ValidationTest ;
+    mf:name "1reifiedTriple_pass-alsoOther" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p3> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib,TIa-Ip3-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_fail-notReifier> a sht:ValidationFailure ;
+    mf:name "1reifiedTriple_fail-notReifier" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTriple_pass-asserted> a sht:ValidationTest ;
+    mf:name "1reifiedTriple_pass-asserted" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <a> <p2> <b> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTriple.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierdot_pass-reifier> a sht:ValidationTest ;
+    mf:name "1reifiedTripleReifierdot_pass-reifier" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierdot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierShape_pass-match> a sht:ValidationTest ;
+    mf:name "1reifiedTripleReifierShape_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ { <p3> . } >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierShape_fail-missing> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleReifierShape_fail-missing" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ { <p3> . } >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierShape_fail-otherReifier> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleReifierShape_fail-otherReifier" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ { <p3> . } >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r2> rdf:reifies <<( <a> <p2> <b> )>> . <r2> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Ir2_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierRef_pass-match> a sht:ValidationTest ;
+    mf:name "1reifiedTripleReifierRef_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ @<S2> >> } <S2> { <p3> . } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierRef.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierRef_fail-missing> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleReifierRef_fail-missing" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ @<S2> >> } <S2> { <p3> . } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierRef.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierIRI_pass-iri> a sht:ValidationTest ;
+    mf:name "1reifiedTripleReifierIRI_pass-iri" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:NodeKind ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ IRI >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierIRI.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierIRI_fail-bnode> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleReifierIRI_fail-bnode" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:NodeKind ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ IRI >> } on { <s1> <p1> _:r1 . _:r1 rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierIRI.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Br1.Br1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleExpanded_pass-reifier> a sht:ValidationTest ;
+    mf:name "1reifiedTripleExpanded_pass-reifier" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> { rdf:reifies <<( . <p2> . )>> ; rdf:reifies . * } } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleExpanded.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleRecursive_pass-self> a sht:ValidationTest ;
+    mf:name "1reifiedTripleRecursive_pass-self" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:ValueReference , sht:RecursiveData ;
+    rdfs:comment "<S1> { <p1> << @<S1> <p2> . >> ? ; <p3> . } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <s1> <p2> <b> )>> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleRecursive.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIs1-Ip2-Ib.Is1_Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleRecursive_fail-broken> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleRecursive_fail-broken" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:ValueReference , sht:RecursiveData ;
+    rdfs:comment "<S1> { <p1> << @<S1> <p2> . >> ? ; <p3> . } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleRecursive.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Is1_Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierClosed_fail-reifiesNotMentioned> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleReifierClosed_fail-reifiesNotMentioned" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:Closed ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ CLOSED { <p3> . } >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierClosed.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierClosedReifies_pass-match> a sht:ValidationTest ;
+    mf:name "1reifiedTripleReifierClosedReifies_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:Closed ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ CLOSED { rdf:reifies . ; <p3> . } >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierClosedReifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleReifierClosedReifies_fail-other> a sht:ValidationFailure ;
+    mf:name "1reifiedTripleReifierClosedReifies_fail-other" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple , sht:Closed ;
+    rdfs:comment "<S1> { <p1> << . <p2> . ~ CLOSED { rdf:reifies . ; <p3> . } >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> . <r1> <p9> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleReifierClosedReifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic;Ip9_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1reifiedTripleSubjectSpace_pass-match> a sht:ValidationTest ;
+    mf:name "1reifiedTripleSubjectSpace_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifiedTriple ;
+    rdfs:comment "<S1> { <p1> << (IRI OR BNODE) <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1reifiedTripleSubjectSpace.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1tripleTermInverseReifies_pass-match> a sht:ValidationTest ;
+    mf:name "1tripleTermInverseReifies_pass-match" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm , sht:Inverse ;
+    rdfs:comment "<S1> { <p1> TRIPLE AND { ^rdf:reifies { <p3> . } + } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1tripleTermInverseReifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1tripleTermInverseReifies_fail-missing> a sht:ValidationFailure ;
+    mf:name "1tripleTermInverseReifies_fail-missing" ;
+    sht:trait sht:RDF12 , sht:Reifier , sht:TripleTerm , sht:Inverse ;
+    rdfs:comment "<S1> { <p1> TRIPLE AND { ^rdf:reifies { <p3> . } + } } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1tripleTermInverseReifies.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+### } reifiers
+### constraints on the reifiers of an asserted triple {
+
+<#1dotReifier_pass-one> a sht:ValidationTest ;
+    mf:name "1dotReifier_pass-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifier_pass-withProperties> a sht:ValidationTest ;
+    mf:name "1dotReifier_pass-withProperties" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifier_pass-bnodeReifier> a sht:ValidationTest ;
+    mf:name "1dotReifier_pass-bnodeReifier" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <s1> <p1> <o1> . _:r1 rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Br1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifier_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifier_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifier_fail-two> a sht:ValidationFailure ;
+    mf:name "1dotReifier_fail-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifier_fail-notAsserted> a sht:ValidationFailure ;
+    mf:name "1dotReifier_fail-notAsserted" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifier_fail-otherTripleReified> a sht:ValidationFailure ;
+    mf:name "1dotReifier_fail-otherTripleReified" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierdot_pass-one> a sht:ValidationTest ;
+    mf:name "1dotReifierdot_pass-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierdot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierdot_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierdot_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| . |} } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierdot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierTE_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE_fail-otherProperty> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE_fail-otherProperty" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE_fail-two> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE_fail-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE_fail-onSubject> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE_fail-onSubject" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <s1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE_fail-otherReifyingProperty> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE_fail-otherReifyingProperty" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> <p9> <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_Ip9_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierShape_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierShape_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| { <p2> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierShape_fail-otherProperty> a sht:ValidationFailure ;
+    mf:name "1dotReifierShape_fail-otherProperty" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| { <p2> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRef_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierRef_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> . {| @<S2> |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRef.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRef_fail-otherProperty> a sht:ValidationFailure ;
+    mf:name "1dotReifierRef_fail-otherProperty" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> . {| @<S2> |} } <S2> { <p2> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRef.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE2Each_pass-both> a sht:ValidationTest ;
+    mf:name "1dotReifierTE2Each_pass-both" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . ; <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE2Each.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE2Each_fail-one> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE2Each_fail-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . ; <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE2Each.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTE2Each_fail-split> a sht:ValidationFailure ;
+    mf:name "1dotReifierTE2Each_fail-split" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . ; <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTE2Each.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEopen1Orclose_pass-first> a sht:ValidationTest ;
+    mf:name "1dotReifierTEopen1Orclose_pass-first" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf ;
+    rdfs:comment "<S1> { <p1> . {| (<p2> . | <p3> .) |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEopen1Orclose.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEopen1Orclose_pass-second> a sht:ValidationTest ;
+    mf:name "1dotReifierTEopen1Orclose_pass-second" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf ;
+    rdfs:comment "<S1> { <p1> . {| (<p2> . | <p3> .) |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEopen1Orclose.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEopen1Orclose_fail-neither> a sht:ValidationFailure ;
+    mf:name "1dotReifierTEopen1Orclose_fail-neither" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf ;
+    rdfs:comment "<S1> { <p1> . {| (<p2> . | <p3> .) |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEopen1Orclose.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEinverse_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierTEinverse_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Inverse ;
+    rdfs:comment "<S1> { <p1> . {| ^<p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <x> <p2> <r1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEinverse.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.Ix_Ip2_Ir1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEinverse_fail-missing> a sht:ValidationFailure ;
+    mf:name "1dotReifierTEinverse_fail-missing" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Inverse ;
+    rdfs:comment "<S1> { <p1> . {| ^<p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEinverse.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEA_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierTEA_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| a . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:type <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEA.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;type_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierTEA_fail-otherProperty> a sht:ValidationFailure ;
+    mf:name "1dotReifierTEA_fail-otherProperty" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| a . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierTEA.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIRI_pass-iri> a sht:ValidationTest ;
+    mf:name "1dotReifierIRI_pass-iri" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NodeKind ;
+    rdfs:comment "<S1> { <p1> . {| IRI |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIRI.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIRI_fail-bnode> a sht:ValidationFailure ;
+    mf:name "1dotReifierIRI_fail-bnode" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NodeKind ;
+    rdfs:comment "<S1> { <p1> . {| IRI |} } on { <s1> <p1> <o1> . _:r1 rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIRI.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Br1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifiervs_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifiervs_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> . {| [<r1>] |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifiervs.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifiervs_fail-other> a sht:ValidationFailure ;
+    mf:name "1dotReifiervs_fail-other" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> . {| [<r1>] |} } on { <s1> <p1> <o1> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifiervs.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir2_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierReifiedTripleTerm_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierReifiedTripleTerm_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:TripleTerm ;
+    rdfs:comment "<S1> { <p1> . {| rdf:reifies <<( . <p1> . )>> |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierReifiedTripleTerm.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierReifiedTripleTerm_fail-alsoOther> a sht:ValidationFailure ;
+    mf:name "1dotReifierReifiedTripleTerm_fail-alsoOther" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:TripleTerm ;
+    rdfs:comment "<S1> { <p1> . {| rdf:reifies <<( . <p1> . )>> |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierReifiedTripleTerm.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1,TIa-Ip2-Ib.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardOpt_pass-none> a sht:ValidationTest ;
+    mf:name "1dotReifierCardOpt_pass-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ? } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardOpt.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardOpt_pass-one> a sht:ValidationTest ;
+    mf:name "1dotReifierCardOpt_pass-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ? } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardOpt.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardOpt_fail-two> a sht:ValidationFailure ;
+    mf:name "1dotReifierCardOpt_fail-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ? } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardOpt.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardOpt_fail-oneBad> a sht:ValidationFailure ;
+    mf:name "1dotReifierCardOpt_fail-oneBad" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ? } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardOpt.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardPlus_pass-one> a sht:ValidationTest ;
+    mf:name "1dotReifierCardPlus_pass-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardPlus_pass-two> a sht:ValidationTest ;
+    mf:name "1dotReifierCardPlus_pass-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardPlus_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierCardPlus_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} + } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardPlus_fail-oneBad> a sht:ValidationFailure ;
+    mf:name "1dotReifierCardPlus_fail-oneBad" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardStar_pass-none> a sht:ValidationTest ;
+    mf:name "1dotReifierCardStar_pass-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} * } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardStar.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardStar_pass-two> a sht:ValidationTest ;
+    mf:name "1dotReifierCardStar_pass-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardStar.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCardStar_fail-oneBad> a sht:ValidationFailure ;
+    mf:name "1dotReifierCardStar_fail-oneBad" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCardStar.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard0_pass-none> a sht:ValidationTest ;
+    mf:name "1dotReifierCard0_pass-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| . |} {0} } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard0.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard0_fail-one> a sht:ValidationFailure ;
+    mf:name "1dotReifierCard0_fail-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| . |} {0} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard0.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard2_pass-two> a sht:ValidationTest ;
+    mf:name "1dotReifierCard2_pass-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {2} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard2.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard2_fail-one> a sht:ValidationFailure ;
+    mf:name "1dotReifierCard2_fail-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {2} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard2.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard2_fail-three> a sht:ValidationFailure ;
+    mf:name "1dotReifierCard2_fail-three" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {2} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p2> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard2.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.Ir3_reifies_TIs1-Ip1-Io1;Ip2_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard12_pass-one> a sht:ValidationTest ;
+    mf:name "1dotReifierCard12_pass-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {1,2} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard12.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard12_pass-two> a sht:ValidationTest ;
+    mf:name "1dotReifierCard12_pass-two" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {1,2} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard12.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard12_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierCard12_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {1,2} } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard12.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard12_fail-three> a sht:ValidationFailure ;
+    mf:name "1dotReifierCard12_fail-three" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {1,2} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p2> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard12.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.Ir3_reifies_TIs1-Ip1-Io1;Ip2_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard2Star_fail-one> a sht:ValidationFailure ;
+    mf:name "1dotReifierCard2Star_fail-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {2,*} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard2Star.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierCard2Star_pass-three> a sht:ValidationTest ;
+    mf:name "1dotReifierCard2Star_pass-three" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NonDotCardinality ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {2,*} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p2> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierCard2Star.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.Ir3_reifies_TIs1-Ip1-Io1;Ip2_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1cardStarReifier_pass-noTriples> a sht:ValidationTest ;
+    mf:name "1cardStarReifier_pass-noTriples" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:DotCardinality ;
+    rdfs:comment "<S1> { <p1> . * {| <p2> . |} } on { }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1cardStarReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <empty.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1cardStarReifier_pass-both> a sht:ValidationTest ;
+    mf:name "1cardStarReifier_pass-both" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:DotCardinality ;
+    rdfs:comment "<S1> { <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1cardStarReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1cardStarReifier_fail-oneMissing> a sht:ValidationFailure ;
+    mf:name "1cardStarReifier_fail-oneMissing" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:DotCardinality ;
+    rdfs:comment "<S1> { <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1cardStarReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1card2ReifierCardPlus_pass-match> a sht:ValidationTest ;
+    mf:name "1card2ReifierCardPlus_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:DotCardinality ;
+    rdfs:comment "<S1> { <p1> . {2} {| <p2> . |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p2> <e> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1card2ReifierCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir3_reifies_TIs1-Ip1-Io1;Ip2_Ie.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1card2ReifierCardPlus_fail-oneTriple> a sht:ValidationFailure ;
+    mf:name "1card2ReifierCardPlus_fail-oneTriple" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:DotCardinality ;
+    rdfs:comment "<S1> { <p1> . {2} {| <p2> . |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1card2ReifierCardPlus.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot2Reifier_pass-separate> a sht:ValidationTest ;
+    mf:name "1dot2Reifier_pass-separate" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot2Reifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot2Reifier_fail-sameReifier> a sht:ValidationFailure ;
+    mf:name "1dot2Reifier_fail-sameReifier" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot2Reifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot2Reifier_fail-one> a sht:ValidationFailure ;
+    mf:name "1dot2Reifier_fail-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot2Reifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot2Reifier_fail-three> a sht:ValidationFailure ;
+    mf:name "1dot2Reifier_fail-three" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p3> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot2Reifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.Ir3_reifies_TIs1-Ip1-Io1;Ip3_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot2ReifierOverlap_pass-needsAssignment> a sht:ValidationTest ;
+    mf:name "1dot2ReifierOverlap_pass-needsAssignment" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Exhaustive ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| <p2> [<c>] |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot2ReifierOverlap.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot2ReifierOverlap_fail-noneForSecond> a sht:ValidationFailure ;
+    mf:name "1dot2ReifierOverlap_fail-noneForSecond" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Exhaustive ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| <p2> [<c>] |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <d> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot2ReifierOverlap.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Id.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot3ReifierOverlap_pass-needsAssignment> a sht:ValidationTest ;
+    mf:name "1dot3ReifierOverlap_pass-needsAssignment" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Exhaustive ;
+    rdfs:comment "<S1> { <p1> . {| . |} {| <p2> . |} {| <p2> [<c>] |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p3> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot3ReifierOverlap.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.Ir3_reifies_TIs1-Ip1-Io1;Ip3_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot3ReifierOverlap_fail-noneForThird> a sht:ValidationFailure ;
+    mf:name "1dot3ReifierOverlap_fail-noneForThird" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Exhaustive ;
+    rdfs:comment "<S1> { <p1> . {| . |} {| <p2> . |} {| <p2> [<c>] |} } on { <s1> <p1> <o1> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <e> . <r3> rdf:reifies <<( <s1> <p1> <o1> )>> . <r3> <p3> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot3ReifierOverlap.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ie.Ir3_reifies_TIs1-Ip1-Io1;Ip3_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOthers_pass-only> a sht:ValidationTest ;
+    mf:name "1dotReifierOthers_pass-only" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| . |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOthers.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOthers_pass-other> a sht:ValidationTest ;
+    mf:name "1dotReifierOthers_pass-other" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| . |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOthers.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOthers_pass-twoMatch> a sht:ValidationTest ;
+    mf:name "1dotReifierOthers_pass-twoMatch" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| . |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOthers.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOthers_fail-noMatch> a sht:ValidationFailure ;
+    mf:name "1dotReifierOthers_fail-noMatch" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} {| . |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOthers.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNOT_pass-none> a sht:ValidationTest ;
+    mf:name "1dotReifierNOT_pass-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NotValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| NOT { <p2> . } |} * } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNOT.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNOT_pass-other> a sht:ValidationTest ;
+    mf:name "1dotReifierNOT_pass-other" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NotValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| NOT { <p2> . } |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNOT.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNOT_fail-oneBad> a sht:ValidationFailure ;
+    mf:name "1dotReifierNOT_fail-oneBad" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NotValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| NOT { <p2> . } |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNOT.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNOT_fail-twoBad> a sht:ValidationFailure ;
+    mf:name "1dotReifierNOT_fail-twoBad" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NotValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| NOT { <p2> . } |} * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNOT.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierAND_pass-both> a sht:ValidationTest ;
+    mf:name "1dotReifierAND_pass-both" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| { <p2> . } AND { <p3> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierAND.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierAND_fail-one> a sht:ValidationFailure ;
+    mf:name "1dotReifierAND_fail-one" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| { <p2> . } AND { <p3> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierAND.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOR_pass-eachItsOwn> a sht:ValidationTest ;
+    mf:name "1dotReifierOR_pass-eachItsOwn" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OrValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| { <p2> . } OR { <p3> . } |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOR_fail-oneBad> a sht:ValidationFailure ;
+    mf:name "1dotReifierOR_fail-oneBad" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OrValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| { <p2> . } OR { <p3> . } |} + } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOR.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIRIANDShape_pass-iri> a sht:ValidationTest ;
+    mf:name "1dotReifierIRIANDShape_pass-iri" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NodeKind , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| IRI AND { <p2> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIRIANDShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIRIANDShape_fail-bnode> a sht:ValidationFailure ;
+    mf:name "1dotReifierIRIANDShape_fail-bnode" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NodeKind , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| IRI AND { <p2> . } |} } on { <s1> <p1> <o1> . _:r1 rdf:reifies <<( <s1> <p1> <o1> )>> . _:r1 <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIRIANDShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Br1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIRIShape_pass-iri> a sht:ValidationTest ;
+    mf:name "1dotReifierIRIShape_pass-iri" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:NodeKind , sht:AndValueExpression ;
+    rdfs:comment "<S1> { <p1> . {| IRI { <p2> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIRIShape.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNested_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierNested_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . {| <p3> . |} |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <r1> <p2> <c> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNested.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIr1-Ip2-Ic;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNested_fail-flat> a sht:ValidationFailure ;
+    mf:name "1dotReifierNested_fail-flat" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . {| <p3> . |} |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNested.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierNested_fail-missing> a sht:ValidationFailure ;
+    mf:name "1dotReifierNested_fail-missing" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . {| <p3> . |} |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierNested.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOneOfCard_pass-first> a sht:ValidationTest ;
+    mf:name "1dotReifierOneOfCard_pass-first" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf , sht:RepeatedOneOf ;
+    rdfs:comment "<S1> { ( <p1> . {| <p2> . |} | <p1> . {| <p3> . |} {2,*} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOneOfCard.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOneOfCard_pass-second> a sht:ValidationTest ;
+    mf:name "1dotReifierOneOfCard_pass-second" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf , sht:RepeatedOneOf ;
+    rdfs:comment "<S1> { ( <p1> . {| <p2> . |} | <p1> . {| <p3> . |} {2,*} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOneOfCard.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOneOfCard_fail-tooFew> a sht:ValidationFailure ;
+    mf:name "1dotReifierOneOfCard_fail-tooFew" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf , sht:RepeatedOneOf ;
+    rdfs:comment "<S1> { ( <p1> . {| <p2> . |} | <p1> . {| <p3> . |} {2,*} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOneOfCard.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOneOfCard_fail-mixed> a sht:ValidationFailure ;
+    mf:name "1dotReifierOneOfCard_fail-mixed" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf , sht:RepeatedOneOf ;
+    rdfs:comment "<S1> { ( <p1> . {| <p2> . |} | <p1> . {| <p3> . |} {2,*} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOneOfCard.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierOneOfCard_pass-perTriple> a sht:ValidationTest ;
+    mf:name "1dotReifierOneOfCard_pass-perTriple" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:OneOf , sht:RepeatedOneOf ;
+    rdfs:comment "<S1> { ( <p1> . {| <p2> . |} | <p1> . {| <p3> . |} {2,*} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> . <r3> rdf:reifies <<( <s1> <p1> <o2> )>> . <r3> <p3> <e> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierOneOfCard.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.Ir3_reifies_TIs1-Ip1-Io2;Ip3_Ie.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#2dotReifierRepeated_pass-both> a sht:ValidationTest ;
+    mf:name "2dotReifierRepeated_pass-both" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf , sht:RepeatedPredicate ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ; <p1> . {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/2dotReifierRepeated.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#2dotReifierRepeated_fail-same> a sht:ValidationFailure ;
+    mf:name "2dotReifierRepeated_fail-same" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf , sht:RepeatedPredicate ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ; <p1> . {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/2dotReifierRepeated.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#2dotReifierRepeated_fail-onOneTriple> a sht:ValidationFailure ;
+    mf:name "2dotReifierRepeated_fail-onOneTriple" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf , sht:RepeatedPredicate ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ; <p1> . {| <p3> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/2dotReifierRepeated.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#2dotReifierOther_pass-match> a sht:ValidationTest ;
+    mf:name "2dotReifierOther_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ; <p4> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/2dotReifierOther.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#2dotReifierOther_fail-missing> a sht:ValidationFailure ;
+    mf:name "2dotReifierOther_fail-missing" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:EachOf ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} ; <p4> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/2dotReifierOther.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1vsReifier_pass-match> a sht:ValidationTest ;
+    mf:name "1vsReifier_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [<o1>] {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1vsReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1vsReifier_fail-value> a sht:ValidationFailure ;
+    mf:name "1vsReifier_fail-value" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueSet ;
+    rdfs:comment "<S1> { <p1> [<o1>] {| <p2> . |} } on { <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1vsReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io2.Ir1_reifies_TIs1-Ip1-Io2;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1literalReifier_pass-match> a sht:ValidationTest ;
+    mf:name "1literalReifier_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> xsd:integer {| <p2> . |} } on { <s1> <p1> 5 . <r1> rdf:reifies <<( <s1> <p1> 5 )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1literalReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_L5integer.Ir1_reifies_TIs1-Ip1-L5integer;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1literalReifier_fail-otherLexical> a sht:ValidationFailure ;
+    mf:name "1literalReifier_fail-otherLexical" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Datatype ;
+    rdfs:comment "<S1> { <p1> xsd:integer {| <p2> . |} } on { <s1> <p1> 5 . <r1> rdf:reifies <<( <s1> <p1> \"05\"^^xsd:integer )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1literalReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_L5integer.Ir1_reifies_TIs1-Ip1-L05integer;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1tripleTermReifier_pass-match> a sht:ValidationTest ;
+    mf:name "1tripleTermReifier_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:TripleTerm ;
+    rdfs:comment "<S1> { <p1> TRIPLE {| <p2> . |} } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <s1> <p1> <<( <a> <p2> <b> )>> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1tripleTermReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIs1-Ip1-TIa-Ip2-Ib;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1tripleTermReifier_fail-reifierOfObject> a sht:ValidationFailure ;
+    mf:name "1tripleTermReifier_fail-reifierOfObject" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:TripleTerm ;
+    rdfs:comment "<S1> { <p1> TRIPLE {| <p2> . |} } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1tripleTermReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierShared_pass-oneReifierTwoTriples> a sht:ValidationTest ;
+    mf:name "1dotReifierShared_pass-oneReifierTwoTriples" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:DotCardinality ;
+    rdfs:comment "<S1> { <p1> . {2} {| <p2> . |} } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierShared.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1inversedotReifier_pass-match> a sht:ValidationTest ;
+    mf:name "1inversedotReifier_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Inverse ;
+    rdfs:comment "<S1> { ^<p1> . {| <p2> . |} } on { <o1> <p1> <s1> . <r1> rdf:reifies <<( <o1> <p1> <s1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1inversedotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Io1_Ip1_Is1.Ir1_reifies_TIo1-Ip1-Is1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1inversedotReifier_fail-none> a sht:ValidationFailure ;
+    mf:name "1inversedotReifier_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Inverse ;
+    rdfs:comment "<S1> { ^<p1> . {| <p2> . |} } on { <o1> <p1> <s1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1inversedotReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Io1_Ip1_Is1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtra1_pass-extraWithNoReifier> a sht:ValidationTest ;
+    mf:name "1dotReifierExtra1_pass-extraWithNoReifier" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extra ;
+    rdfs:comment "<S1> EXTRA <p1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtra1.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtra1_fail-twoMatch> a sht:ValidationFailure ;
+    mf:name "1dotReifierExtra1_fail-twoMatch" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extra ;
+    rdfs:comment "<S1> EXTRA <p1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtra1.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtra1_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierExtra1_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extra ;
+    rdfs:comment "<S1> EXTRA <p1> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtra1.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierClosed_pass-reifierIsNotArc> a sht:ValidationTest ;
+    mf:name "1dotReifierClosed_pass-reifierIsNotArc" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Closed ;
+    rdfs:comment "<S1> CLOSED { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierClosed.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierClosed_fail-other> a sht:ValidationFailure ;
+    mf:name "1dotReifierClosed_fail-other" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Closed ;
+    rdfs:comment "<S1> CLOSED { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p9> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierClosed.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip9_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierClosedReifier_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierClosedReifier_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Closed ;
+    rdfs:comment "<S1> { <p1> . {| CLOSED { rdf:reifies . ; <p2> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierClosedReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierClosedReifier_fail-other> a sht:ValidationFailure ;
+    mf:name "1dotReifierClosedReifier_fail-other" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Closed ;
+    rdfs:comment "<S1> { <p1> . {| CLOSED { rdf:reifies . ; <p2> . } |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p9> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierClosedReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip9_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRecursive_pass-self> a sht:ValidationTest ;
+    mf:name "1dotReifierRecursive_pass-self" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueReference , sht:RecursiveData ;
+    rdfs:comment "<S1> { <p1> @<S1> ? {| <p2> @<S1> |} ? ; <p3> . } on { <s1> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p1> <s1> )>> . <r1> <p2> <s1> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRecursive.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Is1.Ir1_reifies_TIs1-Ip1-Is1;Ip2_Is1.Is1_Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRecursive_fail-broken> a sht:ValidationFailure ;
+    mf:name "1dotReifierRecursive_fail-broken" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:ValueReference , sht:RecursiveData ;
+    rdfs:comment "<S1> { <p1> @<S1> ? {| <p2> @<S1> |} ? ; <p3> . } on { <s1> <p1> <s1> . <r1> rdf:reifies <<( <s1> <p1> <s1> )>> . <r1> <p2> <a> . <s1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRecursive.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Is1.Ir1_reifies_TIs1-Ip1-Is1;Ip2_Ia.Is1_Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierInclude_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierInclude_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Include ;
+    rdfs:comment "<S1> { $<e1> <p1> . {| <p2> . |} } <S2> { &<e1> ; <p4> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierInclude.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierInclude_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierInclude_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Include ;
+    rdfs:comment "<S1> { $<e1> <p1> . {| <p2> . |} } <S2> { &<e1> ; <p4> . } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierInclude.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierInclude_pass-S2-match> a sht:ValidationTest ;
+    mf:name "1dotReifierInclude_pass-S2-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Include ;
+    rdfs:comment "<S1> { $<e1> <p1> . {| <p2> . |} } <S2> { &<e1> ; <p4> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> } as <S2>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierInclude.shex> ;
+      sht:shape <http://a.example/S2> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierInclude_fail-S2-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierInclude_fail-S2-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Include ;
+    rdfs:comment "<S1> { $<e1> <p1> . {| <p2> . |} } <S2> { &<e1> ; <p4> . } on { <s1> <p1> <o1> . <s1> <p4> <c> } as <S2>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierInclude.shex> ;
+      sht:shape <http://a.example/S2> ;
+      sht:data <Is1_Ip1_Io1;Ip4_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierAnnot_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierAnnot_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Annotation ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} // <annot> \"a\" } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierAnnot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierAnnot_fail-none> a sht:ValidationFailure ;
+    mf:name "1dotReifierAnnot_fail-none" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Annotation ;
+    rdfs:comment "<S1> { <p1> . {| <p2> . |} // <annot> \"a\" } on { <s1> <p1> <o1> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierAnnot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtends1_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierExtends1_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends ;
+    rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p4> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtends1.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip4_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtends1_fail-noReifier> a sht:ValidationFailure ;
+    mf:name "1dotReifierExtends1_fail-noReifier" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends ;
+    rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <s1> <p4> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtends1.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1;Ip4_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtends1_pass-S2-base> a sht:ValidationTest ;
+    mf:name "1dotReifierExtends1_pass-S2-base" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends ;
+    rdfs:comment "<S1> EXTENDS @<S2> { <p4> . } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> } as <S2>" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtends1.shex> ;
+      sht:shape <http://a.example/S2> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtendsReifier_pass-oneTripleEach> a sht:ValidationTest ;
+    mf:name "1dotReifierExtendsReifier_pass-oneTripleEach" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:RepeatedPredicate ;
+    rdfs:comment "<S1> EXTENDS @<S2> { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtendsReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtendsReifier_fail-sameTriple> a sht:ValidationFailure ;
+    mf:name "1dotReifierExtendsReifier_fail-sameTriple" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:RepeatedPredicate ;
+    rdfs:comment "<S1> EXTENDS @<S2> { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtendsReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierExtendsReifier_fail-twoOfBase> a sht:ValidationFailure ;
+    mf:name "1dotReifierExtendsReifier_fail-twoOfBase" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:RepeatedPredicate ;
+    rdfs:comment "<S1> EXTENDS @<S2> { <p1> . {| <p3> . |} } <S2> { <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <s1> <p1> <o2> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierExtendsReifier.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Is1_Ip1_Io2.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRefExtended_pass-base> a sht:ValidationTest ;
+    mf:name "1dotReifierRefExtended_pass-base" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> . {| @<S2> |} } <S2> CLOSED { rdf:reifies . ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRefExtended.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRefExtended_pass-extended> a sht:ValidationTest ;
+    mf:name "1dotReifierRefExtended_pass-extended" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> . {| @<S2> |} } <S2> CLOSED { rdf:reifies . ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p3> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRefExtended.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip3_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRefExtended_fail-other> a sht:ValidationFailure ;
+    mf:name "1dotReifierRefExtended_fail-other" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> . {| @<S2> |} } <S2> CLOSED { rdf:reifies . ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r1> <p9> <d> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRefExtended.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic;Ip9_Id.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierRefExtended_fail-neither> a sht:ValidationFailure ;
+    mf:name "1dotReifierRefExtended_fail-neither" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Extends , sht:ValueReference ;
+    rdfs:comment "<S1> { <p1> . {| @<S2> |} } <S2> CLOSED { rdf:reifies . ; <p2> . } <S3> EXTENDS @<S2> CLOSED { <p3> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierRefExtended.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIMPORTRef_pass-match> a sht:ValidationTest ;
+    mf:name "1dotReifierIMPORTRef_pass-match" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Import ;
+    rdfs:comment "IMPORT <1dotReifierImported> <S1> { <p1> . {| @<S2> |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIMPORTRef.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotReifierIMPORTRef_fail-otherProperty> a sht:ValidationFailure ;
+    mf:name "1dotReifierIMPORTRef_fail-otherProperty" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Import ;
+    rdfs:comment "IMPORT <1dotReifierImported> <S1> { <p1> . {| @<S2> |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotReifierIMPORTRef.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot_pass-reifier> a sht:ValidationTest ;
+    mf:name "1dot_pass-reifier" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:TriplePattern ;
+    rdfs:comment "<S1> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dot_fail-reifierOnly> a sht:ValidationFailure ;
+    mf:name "1dot_fail-reifierOnly" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:TriplePattern ;
+    rdfs:comment "<S1> { <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dot.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+<#1dotClosed_pass-reifier> a sht:ValidationTest ;
+    mf:name "1dotClosed_pass-reifier" ;
+    sht:trait sht:RDF12 , sht:ReifierConstraint , sht:Closed ;
+    rdfs:comment "<S1> CLOSED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }" ;
+    mf:status mf:Proposed ;
+    mf:action [
+      sht:schema <../schemas/1dotClosed.shex> ;
+      sht:shape <http://a.example/S1> ;
+      sht:data <Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl> ;
+      sht:focus <http://a.example/s1>
+    ]
+    .
+
+### } constraints on the reifiers of an asserted triple
 ## } RDF 1.2
 # deferred {
 ## error reporting {
