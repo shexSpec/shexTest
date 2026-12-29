@@ -21,6 +21,7 @@ start=@<#Schema>
 }
 
 <#shapeExpr> @<#ShapeOr> OR @<#ShapeAnd> OR @<#ShapeNot> OR @<#NodeConstraint> OR @<#Shape> OR @<#ShapeExternal>
+             OR @<#TripleTermConstraint>
 
 <#ShapeOr> CLOSED {
   a [sx:ShapeOr] ;
@@ -51,7 +52,9 @@ start=@<#Schema>
   a [sx:Shape] ;
   sx:extends @<#shapeDeclOrExprList1Plus>? ;
   sx:closed [true false] ? ;
+  sx:closedNonAsserted [true false] ? ;
   sx:extra IRI * ;
+  sx:extraNonAsserted IRI * ;
   sx:expression @<#tripleExpression> ? ;
   sx:semActs @<#SemActList1Plus> ? ;
   sx:annotation @<#AnnotationList1Plus> ?
@@ -59,6 +62,16 @@ start=@<#Schema>
 
 <#ShapeExternal> CLOSED {
   a [sx:ShapeExternal]
+}
+
+<#TripleTermConstraint> CLOSED {
+  a [sx:TripleTermConstraint] ;
+  sx:asserted [true false] ? ;
+  sx:subject @<#shapeDeclOrExpr> ? ;
+  sx:predicate (IRI OR @<#NodeConstraint>) ? ;
+  sx:object @<#shapeDeclOrExpr> ? ;
+  sx:semActs @<#SemActList1Plus> ? ;
+  sx:annotation @<#AnnotationList1Plus> ?
 }
 
 <#SemAct> CLOSED {
@@ -70,7 +83,7 @@ start=@<#Schema>
 <#Annotation> CLOSED {
   a [sx:Annotation] ;
   sx:predicate IRI ;
-  sx:object @<#objectValue>
+  sx:object @<#objectValue> OR @<#TripleTermValue>
 }
 
 <#facet_holder> { # hold labeled productions
@@ -95,6 +108,7 @@ start=@<#Schema>
 <#valueSetValue> @<#objectValue> OR @<#IriStem> OR @<#IriStemRange>
                                OR @<#LiteralStem> OR @<#LiteralStemRange>
                 OR @<#Language> OR @<#LanguageStem> OR @<#LanguageStemRange>
+                OR @<#TripleTermValue>
 <#objectValue> IRI OR LITERAL # rdf:langString breaks on Annotation.object
 
 <#IriStem> CLOSED { a [sx:IriStem] ; sx:stem xsd:string }
@@ -111,12 +125,28 @@ start=@<#Schema>
   sx:exclusion @<#LiteralStemExclusionList1Plus>
 }
 
-<#Language> CLOSED { a [sx:Language] ; sx:languageTag xsd:string }
-<#LanguageStem> CLOSED { a [sx:LanguageStem] ; sx:stem xsd:string }
+<#Language> CLOSED {
+  a [sx:Language] ;
+  sx:languageTag xsd:string ;
+  sx:baseDirection ["ltr" "rtl"] ?
+}
+<#LanguageStem> CLOSED {
+  a [sx:LanguageStem] ;
+  sx:stem xsd:string ;
+  sx:baseDirection ["ltr" "rtl"] ?
+}
 <#LanguageStemRange> CLOSED {
   a [sx:LanguageStemRange] ;
   sx:stem xsd:string OR @<#Wildcard> ;
+  sx:baseDirection ["ltr" "rtl"] ? ;
   sx:exclusion @<#LanguageStemExclusionList1Plus>
+}
+
+<#TripleTermValue> CLOSED {
+  a [sx:TripleTermValue] ;
+  sx:subject IRI ;
+  sx:predicate IRI ;
+  sx:object @<#objectValue> OR @<#TripleTermValue>
 }
 
 <#Wildcard> BNODE CLOSED {
@@ -152,12 +182,21 @@ start=@<#Schema>
 <#TripleConstraint> CLOSED {
   a [sx:TripleConstraint] ;
   sx:inverse [true false] ? ;
+  sx:nonAsserted [true false] ? ;
   sx:min xsd:integer ? ;
   sx:max xsd:integer ? ;
-  sx:predicate IRI ;
+  sx:predicate IRI ? ; # absent only in a NONASSERTED wildcard
   sx:valueExpr @<#shapeDeclOrExpr> ? ;
+  sx:reifiers @<#ReifierConstraintList1Plus> ? ;
   sx:semActs @<#SemActList1Plus> ? ;
   sx:annotation @<#AnnotationList1Plus> ?
+}
+
+<#ReifierConstraint> CLOSED {
+  a [sx:ReifierConstraint] ;
+  sx:min xsd:integer ? ;
+  sx:max xsd:integer ? ;
+  sx:shapeExpr @<#shapeDeclOrExpr> ?
 }
 
 # RDF Lists
@@ -200,6 +239,11 @@ start=@<#Schema>
   rdf:rest  [rdf:nil] OR @<#valueSetValueList1Plus>
 }
 
+<#ReifierConstraintList1Plus> CLOSED {
+  rdf:first @<#ReifierConstraint> ;
+  rdf:rest  [rdf:nil] OR @<#ReifierConstraintList1Plus>
+}
+
 <#AnnotationList1Plus> CLOSED {
   rdf:first @<#Annotation> ;
   rdf:rest  [rdf:nil] OR @<#AnnotationList1Plus>
@@ -216,6 +260,6 @@ start=@<#Schema>
 }
 
 <#LanguageStemExclusionList1Plus> CLOSED {
-  rdf:first xsd:string OR @<#LanguageStem> ;
+  rdf:first xsd:string OR @<#Language> OR @<#LanguageStem> ;
   rdf:rest  [rdf:nil] OR @<#LanguageStemExclusionList1Plus>
 }

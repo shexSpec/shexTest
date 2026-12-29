@@ -3,7 +3,7 @@ PREFIX sx: <http://www.w3.org/ns/shex#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [] a sx:Schema;
-  sx:shapes ( sx:Schema sx:shapeDeclOrExpr sx:ShapeDecl sx:shapeExpr sx:ShapeOr sx:ShapeAnd sx:ShapeNot sx:NodeConstraint sx:Shape sx:ShapeExternal sx:SemAct sx:Annotation sx:facet_holder sx:numericLiteral sx:valueSetValue sx:objectValue sx:IriStem sx:IriStemRange sx:LiteralStem sx:LiteralStemRange sx:Language sx:LanguageStem sx:LanguageStemRange sx:Wildcard sx:tripleExpression sx:NotYetResolvedInclusion sx:OneOf sx:EachOf sx:TripleConstraint sx:tripleExpressionList2Plus sx:tripleExpressionList1Plus sx:IriList1Plus sx:SemActList1Plus sx:ShapeDeclList1Plus sx:shapeDeclOrExprList2Plus sx:shapeDeclOrExprList1Plus sx:valueSetValueList1Plus sx:AnnotationList1Plus sx:IriStemExclusionList1Plus sx:LiteralStemExclusionList1Plus sx:LanguageStemExclusionList1Plus );
+  sx:shapes ( sx:Schema sx:shapeDeclOrExpr sx:ShapeDecl sx:shapeExpr sx:ShapeOr sx:ShapeAnd sx:ShapeNot sx:NodeConstraint sx:Shape sx:ShapeExternal sx:TripleTermConstraint sx:SemAct sx:Annotation sx:facet_holder sx:numericLiteral sx:valueSetValue sx:objectValue sx:IriStem sx:IriStemRange sx:LiteralStem sx:LiteralStemRange sx:Language sx:LanguageStem sx:LanguageStemRange sx:TripleTermValue sx:Wildcard sx:tripleExpression sx:NotYetResolvedInclusion sx:OneOf sx:EachOf sx:TripleConstraint sx:ReifierConstraint sx:tripleExpressionList2Plus sx:tripleExpressionList1Plus sx:IriList1Plus sx:SemActList1Plus sx:ShapeDeclList1Plus sx:shapeDeclOrExprList2Plus sx:shapeDeclOrExprList1Plus sx:valueSetValueList1Plus sx:ReifierConstraintList1Plus sx:AnnotationList1Plus sx:IriStemExclusionList1Plus sx:LiteralStemExclusionList1Plus sx:LanguageStemExclusionList1Plus );
   sx:start sx:Schema .
 
 sx:Annotation a sx:ShapeDecl;
@@ -18,7 +18,8 @@ sx:Annotation a sx:ShapeDecl;
         sx:valueExpr [ a sx:NodeConstraint;
           sx:nodeKind sx:iri ] ] [ a sx:TripleConstraint;
         sx:predicate sx:object;
-        sx:valueExpr sx:objectValue ] ) ] ] .
+        sx:valueExpr [ a sx:ShapeOr;
+          sx:shapeExprs ( sx:objectValue sx:TripleTermValue ) ] ] ) ] ] .
 
 sx:AnnotationList1Plus a sx:ShapeDecl;
   sx:shapeExpr [ a sx:Shape;
@@ -125,7 +126,12 @@ sx:Language a sx:ShapeDecl;
           sx:values ( sx:Language ) ] ] [ a sx:TripleConstraint;
         sx:predicate sx:languageTag;
         sx:valueExpr [ a sx:NodeConstraint;
-          sx:datatype xsd:string ] ] ) ] ] .
+          sx:datatype xsd:string ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:baseDirection;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( "ltr" "rtl" ) ] ] ) ] ] .
 
 sx:LanguageStem a sx:ShapeDecl;
   sx:shapeExpr [ a sx:Shape;
@@ -137,7 +143,12 @@ sx:LanguageStem a sx:ShapeDecl;
           sx:values ( sx:LanguageStem ) ] ] [ a sx:TripleConstraint;
         sx:predicate sx:stem;
         sx:valueExpr [ a sx:NodeConstraint;
-          sx:datatype xsd:string ] ] ) ] ] .
+          sx:datatype xsd:string ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:baseDirection;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( "ltr" "rtl" ) ] ] ) ] ] .
 
 sx:LanguageStemExclusionList1Plus a sx:ShapeDecl;
   sx:shapeExpr [ a sx:Shape;
@@ -147,7 +158,7 @@ sx:LanguageStemExclusionList1Plus a sx:ShapeDecl;
         sx:predicate rdf:first;
         sx:valueExpr [ a sx:ShapeOr;
           sx:shapeExprs ( [ a sx:NodeConstraint;
-            sx:datatype xsd:string ] sx:LanguageStem ) ] ] [ a sx:TripleConstraint;
+            sx:datatype xsd:string ] sx:Language sx:LanguageStem ) ] ] [ a sx:TripleConstraint;
         sx:predicate rdf:rest;
         sx:valueExpr [ a sx:ShapeOr;
           sx:shapeExprs ( [ a sx:NodeConstraint;
@@ -165,6 +176,11 @@ sx:LanguageStemRange a sx:ShapeDecl;
         sx:valueExpr [ a sx:ShapeOr;
           sx:shapeExprs ( [ a sx:NodeConstraint;
             sx:datatype xsd:string ] sx:Wildcard ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:baseDirection;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( "ltr" "rtl" ) ] ] [ a sx:TripleConstraint;
         sx:predicate sx:exclusion;
         sx:valueExpr sx:LanguageStemExclusionList1Plus ] ) ] ] .
 
@@ -273,6 +289,41 @@ sx:OneOf a sx:ShapeDecl;
         sx:predicate sx:annotation;
         sx:valueExpr sx:AnnotationList1Plus ] ) ] ] .
 
+sx:ReifierConstraint a sx:ShapeDecl;
+  sx:shapeExpr [ a sx:Shape;
+    sx:closed true;
+    sx:expression [ a sx:EachOf;
+      sx:expressions ( [ a sx:TripleConstraint;
+        sx:predicate rdf:type;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( sx:ReifierConstraint ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:min;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:datatype xsd:integer ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:max;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:datatype xsd:integer ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:shapeExpr;
+        sx:valueExpr sx:shapeDeclOrExpr ] ) ] ] .
+
+sx:ReifierConstraintList1Plus a sx:ShapeDecl;
+  sx:shapeExpr [ a sx:Shape;
+    sx:closed true;
+    sx:expression [ a sx:EachOf;
+      sx:expressions ( [ a sx:TripleConstraint;
+        sx:predicate rdf:first;
+        sx:valueExpr sx:ReifierConstraint ] [ a sx:TripleConstraint;
+        sx:predicate rdf:rest;
+        sx:valueExpr [ a sx:ShapeOr;
+          sx:shapeExprs ( [ a sx:NodeConstraint;
+            sx:values ( () ) ] sx:ReifierConstraintList1Plus ) ] ] ) ] ] .
+
 sx:Schema a sx:ShapeDecl;
   sx:shapeExpr [ a sx:Shape;
     sx:closed true;
@@ -344,9 +395,19 @@ sx:Shape a sx:ShapeDecl;
         sx:predicate sx:closed;
         sx:valueExpr [ a sx:NodeConstraint;
           sx:values ( true false ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:closedNonAsserted;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( true false ) ] ] [ a sx:TripleConstraint;
         sx:max -1;
         sx:min 0;
         sx:predicate sx:extra;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:nodeKind sx:iri ] ] [ a sx:TripleConstraint;
+        sx:max -1;
+        sx:min 0;
+        sx:predicate sx:extraNonAsserted;
         sx:valueExpr [ a sx:NodeConstraint;
           sx:nodeKind sx:iri ] ] [ a sx:TripleConstraint;
         sx:max 1;
@@ -446,6 +507,11 @@ sx:TripleConstraint a sx:ShapeDecl;
           sx:values ( true false ) ] ] [ a sx:TripleConstraint;
         sx:max 1;
         sx:min 0;
+        sx:predicate sx:nonAsserted;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( true false ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
         sx:predicate sx:min;
         sx:valueExpr [ a sx:NodeConstraint;
           sx:datatype xsd:integer ] ] [ a sx:TripleConstraint;
@@ -454,6 +520,8 @@ sx:TripleConstraint a sx:ShapeDecl;
         sx:predicate sx:max;
         sx:valueExpr [ a sx:NodeConstraint;
           sx:datatype xsd:integer ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
         sx:predicate sx:predicate;
         sx:valueExpr [ a sx:NodeConstraint;
           sx:nodeKind sx:iri ] ] [ a sx:TripleConstraint;
@@ -463,12 +531,70 @@ sx:TripleConstraint a sx:ShapeDecl;
         sx:valueExpr sx:shapeDeclOrExpr ] [ a sx:TripleConstraint;
         sx:max 1;
         sx:min 0;
+        sx:predicate sx:reifiers;
+        sx:valueExpr sx:ReifierConstraintList1Plus ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
         sx:predicate sx:semActs;
         sx:valueExpr sx:SemActList1Plus ] [ a sx:TripleConstraint;
         sx:max 1;
         sx:min 0;
         sx:predicate sx:annotation;
         sx:valueExpr sx:AnnotationList1Plus ] ) ] ] .
+
+sx:TripleTermConstraint a sx:ShapeDecl;
+  sx:shapeExpr [ a sx:Shape;
+    sx:closed true;
+    sx:expression [ a sx:EachOf;
+      sx:expressions ( [ a sx:TripleConstraint;
+        sx:predicate rdf:type;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( sx:TripleTermConstraint ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:asserted;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( true false ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:subject;
+        sx:valueExpr sx:shapeDeclOrExpr ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:predicate;
+        sx:valueExpr [ a sx:ShapeOr;
+          sx:shapeExprs ( [ a sx:NodeConstraint;
+            sx:nodeKind sx:iri ] sx:NodeConstraint ) ] ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:object;
+        sx:valueExpr sx:shapeDeclOrExpr ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:semActs;
+        sx:valueExpr sx:SemActList1Plus ] [ a sx:TripleConstraint;
+        sx:max 1;
+        sx:min 0;
+        sx:predicate sx:annotation;
+        sx:valueExpr sx:AnnotationList1Plus ] ) ] ] .
+
+sx:TripleTermValue a sx:ShapeDecl;
+  sx:shapeExpr [ a sx:Shape;
+    sx:closed true;
+    sx:expression [ a sx:EachOf;
+      sx:expressions ( [ a sx:TripleConstraint;
+        sx:predicate rdf:type;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:values ( sx:TripleTermValue ) ] ] [ a sx:TripleConstraint;
+        sx:predicate sx:subject;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:nodeKind sx:iri ] ] [ a sx:TripleConstraint;
+        sx:predicate sx:predicate;
+        sx:valueExpr [ a sx:NodeConstraint;
+          sx:nodeKind sx:iri ] ] [ a sx:TripleConstraint;
+        sx:predicate sx:object;
+        sx:valueExpr [ a sx:ShapeOr;
+          sx:shapeExprs ( sx:objectValue sx:TripleTermValue ) ] ] ) ] ] .
 
 sx:Wildcard a sx:ShapeDecl;
   sx:shapeExpr [ a sx:ShapeAnd;
@@ -543,7 +669,7 @@ sx:shapeDeclOrExprList2Plus a sx:ShapeDecl;
 
 sx:shapeExpr a sx:ShapeDecl;
   sx:shapeExpr [ a sx:ShapeOr;
-    sx:shapeExprs ( sx:ShapeOr sx:ShapeAnd sx:ShapeNot sx:NodeConstraint sx:Shape sx:ShapeExternal ) ] .
+    sx:shapeExprs ( sx:ShapeOr sx:ShapeAnd sx:ShapeNot sx:NodeConstraint sx:Shape sx:ShapeExternal sx:TripleTermConstraint ) ] .
 
 sx:stringFacet a sx:OneOf;
   sx:expressions ( [ a sx:TripleConstraint;
@@ -594,7 +720,7 @@ sx:tripleExpressionList2Plus a sx:ShapeDecl;
 
 sx:valueSetValue a sx:ShapeDecl;
   sx:shapeExpr [ a sx:ShapeOr;
-    sx:shapeExprs ( sx:objectValue sx:IriStem sx:IriStemRange sx:LiteralStem sx:LiteralStemRange sx:Language sx:LanguageStem sx:LanguageStemRange ) ] .
+    sx:shapeExprs ( sx:objectValue sx:IriStem sx:IriStemRange sx:LiteralStem sx:LiteralStemRange sx:Language sx:LanguageStem sx:LanguageStemRange sx:TripleTermValue ) ] .
 
 sx:valueSetValueList1Plus a sx:ShapeDecl;
   sx:shapeExpr [ a sx:Shape;

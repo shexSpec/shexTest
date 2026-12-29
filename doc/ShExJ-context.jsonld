@@ -9,6 +9,7 @@
       "@container": "@list",
       "@type": "@id"
     },
+    "direction": "@direction",
     "exclusions": {
       "@id": "shex:exclusion",
       "@container": "@list",
@@ -30,6 +31,7 @@
     "NodeConstraint": "shex:NodeConstraint",
     "OneOf": "shex:OneOf",
     "QueryMap": "shex:QueryMap",
+    "ReifierConstraint": "shex:ReifierConstraint",
     "Schema": "shex:Schema",
     "SemAct": "shex:SemAct",
     "Shape": "shex:Shape",
@@ -42,13 +44,27 @@
     "Stem": "shex:Stem",
     "StemRange": "shex:StemRange",
     "TripleConstraint": "shex:TripleConstraint",
+    "TripleTermConstraint": "shex:TripleTermConstraint",
+    "TripleTermValue": "shex:TripleTermValue",
     "Wildcard": "shex:Wildcard",
     "abstract": {
       "@id": "shex:abstract",
       "@type": "xsd:boolean"
     },
+    "asserted": {
+      "@id": "shex:asserted",
+      "@type": "xsd:boolean"
+    },
+    "baseDirection": {
+      "@id": "shex:baseDirection",
+      "@language": null
+    },
     "closed": {
       "@id": "shex:closed",
+      "@type": "xsd:boolean"
+    },
+    "closedNonAsserted": {
+      "@id": "shex:closedNonAsserted",
       "@type": "xsd:boolean"
     },
     "code": {
@@ -74,6 +90,10 @@
     },
     "extra": {
       "@id": "shex:extra",
+      "@type": "@id"
+    },
+    "extraNonAsserted": {
+      "@id": "shex:extraNonAsserted",
       "@type": "@id"
     },
     "flags": {
@@ -145,6 +165,10 @@
       "@id": "shex:nodeKind",
       "@type": "@vocab"
     },
+    "nonAsserted": {
+      "@id": "shex:nonAsserted",
+      "@type": "xsd:boolean"
+    },
     "object": {
       "@id": "shex:object",
       "@type": "@id"
@@ -156,6 +180,11 @@
     "predicate": {
       "@id": "shex:predicate",
       "@type": "@id"
+    },
+    "reifiers": {
+      "@id": "shex:reifiers",
+      "@type": "@id",
+      "@container": "@list"
     },
     "semActs": {
       "@id": "shex:semActs",
@@ -196,6 +225,10 @@
     "stem": {
       "@id": "shex:stem",
       "@type": "xsd:string"
+    },
+    "subject": {
+      "@id": "shex:subject",
+      "@type": "@id"
     },
     "totaldigits": {
       "@id": "shex:totaldigits",
