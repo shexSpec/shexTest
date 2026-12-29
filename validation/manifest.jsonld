@@ -28909,6 +28909,2779 @@
           ],
           "comment": "<S1> CLOSED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
           "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_pass-reified",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_pass-reified",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_pass-bnodeReifier",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Br1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_pass-bnodeReifier",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { _:r1 rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-assertedReified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-assertedReified",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-empty",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-empty",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-two",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-two",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_pass-twoReifiers",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_pass-twoReifiers",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-otherPredicate",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-otherReifyingProperty",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip9_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-otherReifyingProperty",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <s1> <p9> <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED_fail-nested",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIa-Ip2-TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED_fail-nested",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <a> <p2> <<( <s1> <p1> <o1> )>> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDvs_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDvs_pass-match",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> [<o1>] } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDvs_fail-other",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDvs.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDvs_fail-other",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ValueSet"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> [<o1>] } on { <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDRef_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.Io1_Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDRef_pass-match",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ValueReference"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> @<S2> } <S2> { <p3> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <o1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDRef_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDRef.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDRef_fail-missing",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ValueReference"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> @<S2> } <S2> { <p3> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDCardStar_pass-none",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDCardStar_pass-none",
+          "trait": [
+            "DotCardinality",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> IRI * } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDCardStar_pass-two",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDCardStar_pass-two",
+          "trait": [
+            "DotCardinality",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDCardStar_fail-oneBad",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDCardStar_fail-oneBad",
+          "trait": [
+            "DotCardinality",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDCardStar_pass-assertedIgnored",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDCardStar_pass-assertedIgnored",
+          "trait": [
+            "DotCardinality",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> IRI * } on { <s1> <p1> \"a\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDCard0_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDCard0.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDCard0_pass-asserted",
+          "trait": [
+            "DotCardinality",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . {0} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDCard0_fail-reified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDCard0.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDCard0_fail-reified",
+          "trait": [
+            "DotCardinality",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . {0} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifier_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifier_pass-match",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifier_fail-otherProperty",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifier_fail-otherProperty",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifier_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifier_fail-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifier_fail-two",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifier_fail-two",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifierCardStar_pass-two",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifierCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifierCardStar_pass-two",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . * {| <p2> . |} * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifierCardStar_fail-oneBad",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifierCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifierCardStar_fail-oneBad",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . * {| <p2> . |} * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifierCardStar_pass-none",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifierCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifierCardStar_pass-none",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> . * {| <p2> . |} * } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotNONASSERTED_pass-incoming",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1inversedotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIa-Ip1-Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotNONASSERTED_pass-incoming",
+          "trait": [
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotNONASSERTED_fail-outgoing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1inversedotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotNONASSERTED_fail-outgoing",
+          "trait": [
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotNONASSERTED_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1inversedotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ia_Ip1_Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotNONASSERTED_fail-asserted",
+          "trait": [
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { NONASSERTED ^<p1> . } on { <a> <p1> <s1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotNONASSERTEDClosed_pass-assertedIncoming",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1inversedotNONASSERTEDClosed.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ia_Ip1_Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotNONASSERTEDClosed_pass-assertedIncoming",
+          "trait": [
+            "Closed",
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED { NONASSERTED ^<p1> . * } on { <a> <p1> <s1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotNONASSERTEDClosed_fail-assertedOutgoing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1inversedotNONASSERTEDClosed.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotNONASSERTEDClosed_fail-assertedOutgoing",
+          "trait": [
+            "Closed",
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED { NONASSERTED ^<p1> . * } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTED_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTED_pass-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED <p1> . } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTED_fail-reified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTED_fail-reified",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOpt_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOpt.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOpt_pass-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOpt_pass-reified",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOpt.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOpt_pass-reified",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOpt_fail-both",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOpt.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOpt_fail-both",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOpt_fail-none",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOpt.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOpt_fail-none",
+          "trait": [
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOptCardStar_pass-mixed",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOptCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOptCardStar_pass-mixed",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOptCardStar_fail-assertedBad",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOptCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOptCardStar_fail-assertedBad",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOptCardStar_fail-reifiedBad",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOptCardStar.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOptCardStar_fail-reifiedBad",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { ASSERTED? <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotASSERTEDOptExpanded_pass-mixed",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotASSERTEDOptExpanded.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotASSERTEDOptExpanded_pass-mixed",
+          "trait": [
+            "NonAsserted",
+            "OneOf",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { ( <p1> . {| <p2> . |} | NONASSERTED <p1> . {| <p2> . |} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotASSERTEDOpt_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1inversedotASSERTEDOpt.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ia_Ip1_Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotASSERTEDOpt_pass-asserted",
+          "trait": [
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED? ^<p1> . } on { <a> <p1> <s1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1inversedotASSERTEDOpt_pass-reified",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1inversedotASSERTEDOpt.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIa-Ip1-Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1inversedotASSERTEDOpt_pass-reified",
+          "trait": [
+            "Inverse",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { ASSERTED? ^<p1> . } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTED_pass-each",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTED_pass-each",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> IRI * ; NONASSERTED <p1> LITERAL * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTED_fail-reifiedIRI",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTED_fail-reifiedIRI",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> IRI * ; NONASSERTED <p1> LITERAL * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTED_fail-assertedLiteral",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTED_fail-assertedLiteral",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> { <p1> IRI * ; NONASSERTED <p1> LITERAL * } on { <s1> <p1> \"a\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtra1_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtra1_pass-match",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtra1_fail-reifiedExtra",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtra1_fail-reifiedExtra",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtra1_pass-assertedIgnored",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip1_La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtra1_pass-assertedIgnored",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p1> \"a\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtraNONASSERTED1_pass-extra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtraNONASSERTED1_pass-extra",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtraNONASSERTED1_fail-twoMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtraNONASSERTED1_fail-twoMatch",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtraNONASSERTED1_fail-noMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtraNONASSERTED1_fail-noMatch",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtraASSERTED1_pass-extra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotExtraASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1,La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtraASSERTED1_pass-extra",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA ASSERTED <p1> { <p1> IRI } on { <s1> <p1> <o1> . <s1> <p1> \"a\" }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtraASSERTED1_fail-twoMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotExtraASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1,Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtraASSERTED1_fail-twoMatch",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA ASSERTED <p1> { <p1> IRI } on { <s1> <p1> <o1> . <s1> <p1> <o2> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtra1_pass-assertedExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtra1_pass-assertedExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtra1_fail-reifiedExtra",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtra1_fail-reifiedExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtra1_pass-noExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtra1_pass-noExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtraNONASSERTED1_fail-assertedExtra",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtraNONASSERTED1_fail-assertedExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtraNONASSERTED1_pass-reifiedExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtraNONASSERTED1_pass-reifiedExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtraNONASSERTED1_pass-noExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtraNONASSERTED1_pass-noExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtraASSERTEDOpt1_pass-assertedExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtraASSERTEDOpt1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtraASSERTEDOpt1_pass-assertedExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA ASSERTED? <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtraASSERTEDOpt1_pass-reifiedExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtraASSERTEDOpt1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtraASSERTEDOpt1_pass-reifiedExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA ASSERTED? <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#2dotNONASSERTEDExtraASSERTEDOpt1_pass-noExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/2dotNONASSERTEDExtraASSERTEDOpt1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "2dotNONASSERTEDExtraASSERTEDOpt1_pass-noExtra",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA ASSERTED? <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtraNONASSERTED2_pass-extraOnEach",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtraNONASSERTED2.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La,TIs1-Ip2-Io1,TIs1-Ip2-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtraNONASSERTED2_pass-extraOnEach",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> <p2> { NONASSERTED <p1> IRI ; NONASSERTED <p2> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p2> <o1> )>> . <r1> rdf:reifies <<( <s1> <p2> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtraNONASSERTED2_fail-missing",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtraNONASSERTED2.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La,TIs1-Ip2-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtraNONASSERTED2_fail-missing",
+          "trait": [
+            "EachOf",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> <p2> { NONASSERTED <p1> IRI ; NONASSERTED <p2> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p2> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtra1ExtraNONASSERTED1_pass-eachExtra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtra1ExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtra1ExtraNONASSERTED1_pass-eachExtra",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTRA <p1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDRefExtra1_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDRefExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDRefExtra1_pass-match",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12",
+            "Recursion"
+          ],
+          "comment": "<S1> EXTRA <p1> { NONASSERTED <p1> @<S1> * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDRefExtra1_pass-empty",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDRefExtra1.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDRefExtra1_pass-empty",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12",
+            "Recursion"
+          ],
+          "comment": "<S1> EXTRA <p1> { NONASSERTED <p1> @<S1> * } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifierExtraNONASSERTED1_pass-otherReifier",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifierExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifierExtraNONASSERTED1_pass-otherReifier",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDReifierExtraNONASSERTED1_fail-noMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDReifierExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDReifierExtraNONASSERTED1_fail-noMatch",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtends1_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtends1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip4_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtends1_pass-match",
+          "trait": [
+            "Extends",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p4> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDExtends1_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDExtends1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1;Ip4_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDExtends1_fail-asserted",
+          "trait": [
+            "Extends",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> { NONASSERTED <p1> . } on { <s1> <p1> <o1> . <s1> <p4> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#0ClosedNONASSERTED_pass-empty",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/0ClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "0ClosedNONASSERTED_pass-empty",
+          "trait": [
+            "Closed",
+            "Empty",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#0ClosedNONASSERTED_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/0ClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "0ClosedNONASSERTED_pass-asserted",
+          "trait": [
+            "Closed",
+            "Empty",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#0ClosedNONASSERTED_fail-reified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/0ClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "0ClosedNONASSERTED_fail-reified",
+          "trait": [
+            "Closed",
+            "Empty",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#0ClosedNONASSERTED_pass-incoming",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/0ClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIa-Ip1-Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "0ClosedNONASSERTED_pass-incoming",
+          "trait": [
+            "Closed",
+            "Empty",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTED_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTED_pass-match",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTED_pass-assertedOther",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1;Ip9_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTED_pass-assertedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTED_fail-reifiedOther",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTED_fail-reifiedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTED_fail-reifiedSamePredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTED_fail-reifiedSamePredicate",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTED_pass-annotated",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTED_pass-annotated",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTED_pass-incoming",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIa-Ip1-Is1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTED_pass-incoming",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedALL_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedALL.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedALL_pass-match",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedALL_fail-assertedOther",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedALL.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1;Ip9_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedALL_fail-assertedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedALL_fail-reifiedOther",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedALL.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedALL_fail-reifiedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedClosedNONASSERTED_fail-assertedOther",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1;Ip9_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedClosedNONASSERTED_fail-assertedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedClosedNONASSERTED_fail-reifiedOther",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedClosedNONASSERTED_fail-reifiedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDClosedNONASSERTED_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDClosedNONASSERTED_pass-match",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDClosedNONASSERTED_pass-none",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDClosedNONASSERTED_pass-none",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDClosedNONASSERTED_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip9-Io1;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDClosedNONASSERTED_fail-otherPredicate",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDClosedNONASSERTED_fail-badReifier",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDClosedNONASSERTED_fail-badReifier",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTEDClosedNONASSERTED_pass-assertedOther",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip9_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTEDClosedNONASSERTED_pass-assertedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <s1> <p9> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTEDExtraNONASSERTED1_pass-extra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTEDExtraNONASSERTED1_pass-extra",
+          "trait": [
+            "Closed",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTEDExtraNONASSERTED1_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTEDExtraNONASSERTED1_fail-otherPredicate",
+          "trait": [
+            "Closed",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTEDExtraNONASSERTED2_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTEDExtraNONASSERTED2.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTEDExtraNONASSERTED2_pass-match",
+          "trait": [
+            "Closed",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p9> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosedNONASSERTEDExtraNONASSERTED2_fail-extraIsNotMentioned",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotClosedNONASSERTEDExtraNONASSERTED2.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosedNONASSERTEDExtraNONASSERTED2_fail-extraIsNotMentioned",
+          "trait": [
+            "Closed",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p9> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtraNONASSERTED1Extends1_pass-extra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotExtraNONASSERTED1Extends1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.Is1_Ip4_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtraNONASSERTED1Extends1_pass-extra",
+          "trait": [
+            "Extends",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> EXTRA NONASSERTED <p1> { <p4> . } <S2> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtraNONASSERTED1Extends1_fail-noMatch",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotExtraNONASSERTED1Extends1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-La.Is1_Ip4_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtraNONASSERTED1Extends1_fail-noMatch",
+          "trait": [
+            "Extends",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> EXTRA NONASSERTED <p1> { <p4> . } <S2> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtendsExtraNONASSERTED1_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotExtendsExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip4_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtendsExtraNONASSERTED1_pass-match",
+          "trait": [
+            "Extends",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p4> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtendsExtraNONASSERTED1_fail-baseExtraIsNotInherited",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotExtendsExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.Is1_Ip4_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtendsExtraNONASSERTED1_fail-baseExtraIsNotInherited",
+          "trait": [
+            "Extends",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotExtendsExtraNONASSERTED1_pass-baseAlone",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotExtendsExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S2",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotExtendsExtraNONASSERTED1_pass-baseAlone",
+          "trait": [
+            "Extends",
+            "Extra",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> EXTENDS @<S2> { <p4> . } <S2> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> } as <S2>",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTED_pass-one",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTED_pass-one",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTED_fail-two",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTED_fail-two",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTED_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTED_fail-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . . } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTED_fail-empty",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "empty.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTED_fail-empty",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . . } on { }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDCard0_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDCard0.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDCard0_pass-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . . {0} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDCard0_fail-reified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDCard0.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDCard0_fail-reified",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . . {0} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDReifier_pass-two",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip9-Io1;Ip2_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDReifier_pass-two",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p9> <o1> )>> . <r2> <p2> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDReifier_fail-oneBad",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip9-Io1;Ip3_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDReifier_fail-oneBad",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p9> <o1> )>> . <r2> <p3> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDReifier_fail-literal",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip9-La;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDReifier_fail-literal",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDReifier_pass-assertedIgnored",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDReifier.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDReifier_pass-assertedIgnored",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED1wildcard_pass-each",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED1wildcard.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED1wildcard_pass-each",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> LITERAL * ; NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED1wildcard_fail-mentionedDoesNotFallThrough",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED1wildcard.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED1wildcard_fail-mentionedDoesNotFallThrough",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> LITERAL * ; NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotNONASSERTED1wildcard_fail-otherLiteral",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotNONASSERTED1wildcard.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip9-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotNONASSERTED1wildcard_fail-otherLiteral",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { NONASSERTED <p1> LITERAL * ; NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot1wildcardNONASSERTED_pass-assertedDoesNotMention",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dot1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot1wildcardNONASSERTED_pass-assertedDoesNotMention",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot1wildcardNONASSERTED_pass-assertedLiteral",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dot1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_La.Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot1wildcardNONASSERTED_pass-assertedLiteral",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <s1> <p1> \"a\" . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot1wildcardNONASSERTED_fail-assertedIRI",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dot1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot1wildcardNONASSERTED_fail-assertedIRI",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot1wildcardNONASSERTED_fail-assertedOnly",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dot1wildcardNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot1wildcardNONASSERTED_fail-assertedOnly",
+          "trait": [
+            "EachOf",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDClosedNONASSERTED_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDClosedNONASSERTED_pass-match",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDClosedNONASSERTED_fail-literal",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDClosedNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDClosedNONASSERTED_fail-literal",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> CLOSED NONASSERTED { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDExtraNONASSERTED1_pass-extra",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDExtraNONASSERTED1_pass-extra",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED . IRI } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1wildcardNONASSERTEDExtraNONASSERTED1_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1wildcardNONASSERTEDExtraNONASSERTED1.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-La.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1wildcardNONASSERTEDExtraNONASSERTED1_fail-otherPredicate",
+          "trait": [
+            "Extra",
+            "NonAsserted",
+            "RDF12",
+            "Wildcard"
+          ],
+          "comment": "<S1> EXTRA NONASSERTED <p1> { NONASSERTED . IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermASSERTED_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermASSERTED_pass-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermASSERTED_fail-notAsserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermASSERTED_fail-notAsserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermASSERTED_fail-otherAsserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermASSERTED_fail-otherAsserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermASSERTED_fail-otherPredicate",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip3-Ib.Ia_Ip3_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermASSERTED_fail-otherPredicate",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> . <a> <p3> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNONASSERTED_pass-notAsserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNONASSERTED_pass-notAsserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNONASSERTED_pass-notAssertedReified",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNONASSERTED_pass-notAssertedReified",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNONASSERTED_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNONASSERTED_fail-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNONASSERTED_fail-iri",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNONASSERTED_fail-iri",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <o1> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermKeywordASSERTED_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermKeywordASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermKeywordASSERTED_pass-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> ASSERTED TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermKeywordASSERTED_fail-notAsserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermKeywordASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermKeywordASSERTED_fail-notAsserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> ASSERTED TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNestedASSERTED_pass-innerAsserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1tripleTermNestedASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.Ic_Ip3_Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNestedASSERTED_pass-innerAsserted",
+          "trait": [
+            "NestedTripleTerm",
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . ASSERTED TRIPLE )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> . <c> <p3> <d> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1tripleTermNestedASSERTED_fail-outerAsserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1tripleTermNestedASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.Ia_Ip2_TIc-Ip3-Id.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1tripleTermNestedASSERTED_fail-outerAsserted",
+          "trait": [
+            "NestedTripleTerm",
+            "NonAsserted",
+            "RDF12",
+            "TripleTerm"
+          ],
+          "comment": "<S1> { <p1> <<( . . ASSERTED TRIPLE )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> . <a> <p2> <<( <c> <p3> <d> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1reifiedTripleASSERTED_pass-asserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1reifiedTripleASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1reifiedTripleASSERTED_pass-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifiedTriple"
+          ],
+          "comment": "<S1> { <p1> ASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1reifiedTripleASSERTED_fail-notAsserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1reifiedTripleASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1reifiedTripleASSERTED_fail-notAsserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifiedTriple"
+          ],
+          "comment": "<S1> { <p1> ASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1reifiedTripleNONASSERTED_pass-notAsserted",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1reifiedTripleNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1reifiedTripleNONASSERTED_pass-notAsserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifiedTriple"
+          ],
+          "comment": "<S1> { <p1> NONASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1reifiedTripleNONASSERTED_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1reifiedTripleNONASSERTED.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1reifiedTripleNONASSERTED_fail-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifiedTriple"
+          ],
+          "comment": "<S1> { <p1> NONASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <a> <p2> <b> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotReifierNONASSERTEDTE_pass-match",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotReifierNONASSERTEDTE.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIr1-Ip2-Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotReifierNONASSERTEDTE_pass-match",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { <p1> . {| NONASSERTED <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <r1> <p2> <c> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotReifierNONASSERTEDTE_fail-asserted",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dotReifierNONASSERTEDTE.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotReifierNONASSERTEDTE_fail-asserted",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "ReifierConstraint"
+          ],
+          "comment": "<S1> { <p1> . {| NONASSERTED <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot_fail-reified",
+          "@type": "sht:ValidationFailure",
+          "action": {
+            "schema": "../schemas/1dot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Ir1_reifies_TIs1-Ip1-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot_fail-reified",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TriplePattern"
+          ],
+          "comment": "<S1> { <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dot_pass-reifiedOther",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dot.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dot_pass-reifiedOther",
+          "trait": [
+            "NonAsserted",
+            "RDF12",
+            "TriplePattern"
+          ],
+          "comment": "<S1> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }",
+          "status": "mf:Proposed"
+        },
+        {
+          "@id": "#1dotClosed_pass-reifiedOther",
+          "@type": "sht:ValidationTest",
+          "action": {
+            "schema": "../schemas/1dotClosed.shex",
+            "shape": "http://a.example/S1",
+            "data": "Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl",
+            "focus": "http://a.example/s1"
+          },
+          "extensionResults": [],
+          "name": "1dotClosed_pass-reifiedOther",
+          "trait": [
+            "Closed",
+            "NonAsserted",
+            "RDF12"
+          ],
+          "comment": "<S1> CLOSED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }",
+          "status": "mf:Proposed"
         }
       ]
     }

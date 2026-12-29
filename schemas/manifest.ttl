@@ -637,6 +637,58 @@
         <#1dotReifierIMPORTRef>
         <#1dotReifierImported>
 
+        # RDF 1.2: asserted and non-asserted triples
+        <#1dotNONASSERTED>
+        <#1dotNONASSERTEDLowercase>
+        <#1dotNONASSERTEDvs>
+        <#1dotNONASSERTEDRef>
+        <#1dotNONASSERTEDCardStar>
+        <#1dotNONASSERTEDCard0>
+        <#1dotNONASSERTEDReifier>
+        <#1dotNONASSERTEDReifierCardStar>
+        <#1inversedotNONASSERTED>
+        <#1inversedotNONASSERTEDClosed>
+        <#1dotASSERTED>
+        <#1dotASSERTEDOpt>
+        <#1dotASSERTEDOptCardStar>
+        <#1dotASSERTEDOptExpanded>
+        <#1inversedotASSERTEDOpt>
+        <#2dotNONASSERTED>
+        <#1dotNONASSERTEDExtra1>
+        <#1dotNONASSERTEDExtraNONASSERTED1>
+        <#1dotExtraASSERTED1>
+        <#2dotNONASSERTEDExtra1>
+        <#2dotNONASSERTEDExtraNONASSERTED1>
+        <#2dotNONASSERTEDExtraASSERTEDOpt1>
+        <#1dotNONASSERTEDExtraNONASSERTED2>
+        <#1dotNONASSERTEDExtra1ExtraNONASSERTED1>
+        <#1dotNONASSERTEDRefExtra1>
+        <#1dotNONASSERTEDReifierExtraNONASSERTED1>
+        <#1dotNONASSERTEDExtends1>
+        <#0ClosedNONASSERTED>
+        <#1dotClosedNONASSERTED>
+        <#1dotClosedALL>
+        <#1dotClosedClosedNONASSERTED>
+        <#1dotNONASSERTEDClosedNONASSERTED>
+        <#1dotClosedNONASSERTEDExtraNONASSERTED1>
+        <#1dotClosedNONASSERTEDExtraNONASSERTED2>
+        <#1dotExtraNONASSERTED1Extends1>
+        <#1dotExtendsExtraNONASSERTED1>
+        <#1wildcardNONASSERTED>
+        <#1wildcardNONASSERTEDCard0>
+        <#1wildcardNONASSERTEDReifier>
+        <#1dotNONASSERTED1wildcard>
+        <#1dot1wildcardNONASSERTED>
+        <#1wildcardNONASSERTEDClosedNONASSERTED>
+        <#1wildcardNONASSERTEDExtraNONASSERTED1>
+        <#1tripleTermASSERTED>
+        <#1tripleTermNONASSERTED>
+        <#1tripleTermKeywordASSERTED>
+        <#1tripleTermNestedASSERTED>
+        <#1reifiedTripleASSERTED>
+        <#1reifiedTripleNONASSERTED>
+        <#1dotReifierNONASSERTEDTE>
+
         # meta
         <#ShExR>
     ) .
@@ -5752,6 +5804,460 @@
     .
 
 # } RDF 1.2: constraints on the reifiers of an asserted triple
+
+# RDF 1.2: asserted and non-asserted triples {
+
+<#1dotNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted ;
+    sx:shex <1dotNONASSERTED.shex> ;
+    sx:json <1dotNONASSERTED.json> ;
+    sx:ttl <1dotNONASSERTED.ttl> ;
+    .
+
+<#1dotNONASSERTEDLowercase> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDLowercase" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted ;
+    sx:shex <1dotNONASSERTEDLowercase.shex> ;
+    sx:json <1dotNONASSERTEDLowercase.json> ;
+    sx:ttl <1dotNONASSERTEDLowercase.ttl> ;
+    .
+
+<#1dotNONASSERTEDvs> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDvs" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ValueSet ;
+    sx:shex <1dotNONASSERTEDvs.shex> ;
+    sx:json <1dotNONASSERTEDvs.json> ;
+    sx:ttl <1dotNONASSERTEDvs.ttl> ;
+    .
+
+<#1dotNONASSERTEDRef> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDRef" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ValueReference ;
+    sx:shex <1dotNONASSERTEDRef.shex> ;
+    sx:json <1dotNONASSERTEDRef.json> ;
+    sx:ttl <1dotNONASSERTEDRef.ttl> ;
+    .
+
+<#1dotNONASSERTEDCardStar> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDCardStar" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:DotCardinality ;
+    sx:shex <1dotNONASSERTEDCardStar.shex> ;
+    sx:json <1dotNONASSERTEDCardStar.json> ;
+    sx:ttl <1dotNONASSERTEDCardStar.ttl> ;
+    .
+
+<#1dotNONASSERTEDCard0> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDCard0" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:DotCardinality ;
+    sx:shex <1dotNONASSERTEDCard0.shex> ;
+    sx:json <1dotNONASSERTEDCard0.json> ;
+    sx:ttl <1dotNONASSERTEDCard0.ttl> ;
+    .
+
+<#1dotNONASSERTEDReifier> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDReifier" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifierConstraint ;
+    sx:shex <1dotNONASSERTEDReifier.shex> ;
+    sx:json <1dotNONASSERTEDReifier.json> ;
+    sx:ttl <1dotNONASSERTEDReifier.ttl> ;
+    .
+
+<#1dotNONASSERTEDReifierCardStar> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDReifierCardStar" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifierConstraint ;
+    sx:shex <1dotNONASSERTEDReifierCardStar.shex> ;
+    sx:json <1dotNONASSERTEDReifierCardStar.json> ;
+    sx:ttl <1dotNONASSERTEDReifierCardStar.ttl> ;
+    .
+
+<#1inversedotNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1inversedotNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Inverse ;
+    sx:shex <1inversedotNONASSERTED.shex> ;
+    sx:json <1inversedotNONASSERTED.json> ;
+    sx:ttl <1inversedotNONASSERTED.ttl> ;
+    .
+
+<#1inversedotNONASSERTEDClosed> a sht:RepresentationTest ;
+    mf:name "1inversedotNONASSERTEDClosed" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Inverse , sht:Closed ;
+    sx:shex <1inversedotNONASSERTEDClosed.shex> ;
+    sx:json <1inversedotNONASSERTEDClosed.json> ;
+    sx:ttl <1inversedotNONASSERTEDClosed.ttl> ;
+    .
+
+<#1dotASSERTED> a sht:RepresentationTest ;
+    mf:name "1dotASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted ;
+    sx:shex <1dotASSERTED.shex> ;
+    sx:json <1dotASSERTED.json> ;
+    sx:ttl <1dotASSERTED.ttl> ;
+    .
+
+<#1dotASSERTEDOpt> a sht:RepresentationTest ;
+    mf:name "1dotASSERTEDOpt" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted ;
+    sx:shex <1dotASSERTEDOpt.shex> ;
+    sx:json <1dotASSERTEDOpt.json> ;
+    sx:ttl <1dotASSERTEDOpt.ttl> ;
+    .
+
+<#1dotASSERTEDOptCardStar> a sht:RepresentationTest ;
+    mf:name "1dotASSERTEDOptCardStar" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifierConstraint ;
+    sx:shex <1dotASSERTEDOptCardStar.shex> ;
+    sx:json <1dotASSERTEDOptCardStar.json> ;
+    sx:ttl <1dotASSERTEDOptCardStar.ttl> ;
+    .
+
+<#1dotASSERTEDOptExpanded> a sht:RepresentationTest ;
+    mf:name "1dotASSERTEDOptExpanded" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifierConstraint , sht:OneOf ;
+    sx:shex <1dotASSERTEDOptExpanded.shex> ;
+    sx:json <1dotASSERTEDOptExpanded.json> ;
+    sx:ttl <1dotASSERTEDOptExpanded.ttl> ;
+    .
+
+<#1inversedotASSERTEDOpt> a sht:RepresentationTest ;
+    mf:name "1inversedotASSERTEDOpt" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Inverse ;
+    sx:shex <1inversedotASSERTEDOpt.shex> ;
+    sx:json <1inversedotASSERTEDOpt.json> ;
+    sx:ttl <1inversedotASSERTEDOpt.ttl> ;
+    .
+
+<#2dotNONASSERTED> a sht:RepresentationTest ;
+    mf:name "2dotNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:EachOf ;
+    sx:shex <2dotNONASSERTED.shex> ;
+    sx:json <2dotNONASSERTED.json> ;
+    sx:ttl <2dotNONASSERTED.ttl> ;
+    .
+
+<#1dotNONASSERTEDExtra1> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDExtra1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra ;
+    sx:shex <1dotNONASSERTEDExtra1.shex> ;
+    sx:json <1dotNONASSERTEDExtra1.json> ;
+    sx:ttl <1dotNONASSERTEDExtra1.ttl> ;
+    .
+
+<#1dotNONASSERTEDExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra ;
+    sx:shex <1dotNONASSERTEDExtraNONASSERTED1.shex> ;
+    sx:json <1dotNONASSERTEDExtraNONASSERTED1.json> ;
+    sx:ttl <1dotNONASSERTEDExtraNONASSERTED1.ttl> ;
+    .
+
+<#1dotExtraASSERTED1> a sht:RepresentationTest ;
+    mf:name "1dotExtraASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra ;
+    sx:shex <1dotExtraASSERTED1.shex> ;
+    sx:json <1dotExtraASSERTED1.json> ;
+    sx:ttl <1dotExtraASSERTED1.ttl> ;
+    .
+
+<#2dotNONASSERTEDExtra1> a sht:RepresentationTest ;
+    mf:name "2dotNONASSERTEDExtra1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:EachOf ;
+    sx:shex <2dotNONASSERTEDExtra1.shex> ;
+    sx:json <2dotNONASSERTEDExtra1.json> ;
+    sx:ttl <2dotNONASSERTEDExtra1.ttl> ;
+    .
+
+<#2dotNONASSERTEDExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "2dotNONASSERTEDExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:EachOf ;
+    sx:shex <2dotNONASSERTEDExtraNONASSERTED1.shex> ;
+    sx:json <2dotNONASSERTEDExtraNONASSERTED1.json> ;
+    sx:ttl <2dotNONASSERTEDExtraNONASSERTED1.ttl> ;
+    .
+
+<#2dotNONASSERTEDExtraASSERTEDOpt1> a sht:RepresentationTest ;
+    mf:name "2dotNONASSERTEDExtraASSERTEDOpt1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:EachOf ;
+    sx:shex <2dotNONASSERTEDExtraASSERTEDOpt1.shex> ;
+    sx:json <2dotNONASSERTEDExtraASSERTEDOpt1.json> ;
+    sx:ttl <2dotNONASSERTEDExtraASSERTEDOpt1.ttl> ;
+    .
+
+<#1dotNONASSERTEDExtraNONASSERTED2> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDExtraNONASSERTED2" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:EachOf ;
+    sx:shex <1dotNONASSERTEDExtraNONASSERTED2.shex> ;
+    sx:json <1dotNONASSERTEDExtraNONASSERTED2.json> ;
+    sx:ttl <1dotNONASSERTEDExtraNONASSERTED2.ttl> ;
+    .
+
+<#1dotNONASSERTEDExtra1ExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDExtra1ExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra ;
+    sx:shex <1dotNONASSERTEDExtra1ExtraNONASSERTED1.shex> ;
+    sx:json <1dotNONASSERTEDExtra1ExtraNONASSERTED1.json> ;
+    sx:ttl <1dotNONASSERTEDExtra1ExtraNONASSERTED1.ttl> ;
+    .
+
+<#1dotNONASSERTEDRefExtra1> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDRefExtra1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:Recursion ;
+    sx:shex <1dotNONASSERTEDRefExtra1.shex> ;
+    sx:json <1dotNONASSERTEDRefExtra1.json> ;
+    sx:ttl <1dotNONASSERTEDRefExtra1.ttl> ;
+    .
+
+<#1dotNONASSERTEDReifierExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDReifierExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:ReifierConstraint ;
+    sx:shex <1dotNONASSERTEDReifierExtraNONASSERTED1.shex> ;
+    sx:json <1dotNONASSERTEDReifierExtraNONASSERTED1.json> ;
+    sx:ttl <1dotNONASSERTEDReifierExtraNONASSERTED1.ttl> ;
+    .
+
+<#1dotNONASSERTEDExtends1> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDExtends1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extends ;
+    sx:shex <1dotNONASSERTEDExtends1.shex> ;
+    sx:json <1dotNONASSERTEDExtends1.json> ;
+    sx:ttl <1dotNONASSERTEDExtends1.ttl> ;
+    .
+
+<#0ClosedNONASSERTED> a sht:RepresentationTest ;
+    mf:name "0ClosedNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed , sht:Empty ;
+    sx:shex <0ClosedNONASSERTED.shex> ;
+    sx:json <0ClosedNONASSERTED.json> ;
+    sx:ttl <0ClosedNONASSERTED.ttl> ;
+    .
+
+<#1dotClosedNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1dotClosedNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed ;
+    sx:shex <1dotClosedNONASSERTED.shex> ;
+    sx:json <1dotClosedNONASSERTED.json> ;
+    sx:ttl <1dotClosedNONASSERTED.ttl> ;
+    .
+
+<#1dotClosedALL> a sht:RepresentationTest ;
+    mf:name "1dotClosedALL" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed ;
+    sx:shex <1dotClosedALL.shex> ;
+    sx:json <1dotClosedALL.json> ;
+    sx:ttl <1dotClosedALL.ttl> ;
+    .
+
+<#1dotClosedClosedNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1dotClosedClosedNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed ;
+    sx:shex <1dotClosedClosedNONASSERTED.shex> ;
+    sx:json <1dotClosedClosedNONASSERTED.json> ;
+    sx:ttl <1dotClosedClosedNONASSERTED.ttl> ;
+    .
+
+<#1dotNONASSERTEDClosedNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTEDClosedNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed , sht:ReifierConstraint ;
+    sx:shex <1dotNONASSERTEDClosedNONASSERTED.shex> ;
+    sx:json <1dotNONASSERTEDClosedNONASSERTED.json> ;
+    sx:ttl <1dotNONASSERTEDClosedNONASSERTED.ttl> ;
+    .
+
+<#1dotClosedNONASSERTEDExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "1dotClosedNONASSERTEDExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed , sht:Extra ;
+    sx:shex <1dotClosedNONASSERTEDExtraNONASSERTED1.shex> ;
+    sx:json <1dotClosedNONASSERTEDExtraNONASSERTED1.json> ;
+    sx:ttl <1dotClosedNONASSERTEDExtraNONASSERTED1.ttl> ;
+    .
+
+<#1dotClosedNONASSERTEDExtraNONASSERTED2> a sht:RepresentationTest ;
+    mf:name "1dotClosedNONASSERTEDExtraNONASSERTED2" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Closed , sht:Extra ;
+    sx:shex <1dotClosedNONASSERTEDExtraNONASSERTED2.shex> ;
+    sx:json <1dotClosedNONASSERTEDExtraNONASSERTED2.json> ;
+    sx:ttl <1dotClosedNONASSERTEDExtraNONASSERTED2.ttl> ;
+    .
+
+<#1dotExtraNONASSERTED1Extends1> a sht:RepresentationTest ;
+    mf:name "1dotExtraNONASSERTED1Extends1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:Extends ;
+    sx:shex <1dotExtraNONASSERTED1Extends1.shex> ;
+    sx:json <1dotExtraNONASSERTED1Extends1.json> ;
+    sx:ttl <1dotExtraNONASSERTED1Extends1.ttl> ;
+    .
+
+<#1dotExtendsExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "1dotExtendsExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Extra , sht:Extends ;
+    sx:shex <1dotExtendsExtraNONASSERTED1.shex> ;
+    sx:json <1dotExtendsExtraNONASSERTED1.json> ;
+    sx:ttl <1dotExtendsExtraNONASSERTED1.ttl> ;
+    .
+
+<#1wildcardNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1wildcardNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard ;
+    sx:shex <1wildcardNONASSERTED.shex> ;
+    sx:json <1wildcardNONASSERTED.json> ;
+    sx:ttl <1wildcardNONASSERTED.ttl> ;
+    .
+
+<#1wildcardNONASSERTEDCard0> a sht:RepresentationTest ;
+    mf:name "1wildcardNONASSERTEDCard0" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard ;
+    sx:shex <1wildcardNONASSERTEDCard0.shex> ;
+    sx:json <1wildcardNONASSERTEDCard0.json> ;
+    sx:ttl <1wildcardNONASSERTEDCard0.ttl> ;
+    .
+
+<#1wildcardNONASSERTEDReifier> a sht:RepresentationTest ;
+    mf:name "1wildcardNONASSERTEDReifier" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard , sht:ReifierConstraint ;
+    sx:shex <1wildcardNONASSERTEDReifier.shex> ;
+    sx:json <1wildcardNONASSERTEDReifier.json> ;
+    sx:ttl <1wildcardNONASSERTEDReifier.ttl> ;
+    .
+
+<#1dotNONASSERTED1wildcard> a sht:RepresentationTest ;
+    mf:name "1dotNONASSERTED1wildcard" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard , sht:EachOf ;
+    sx:shex <1dotNONASSERTED1wildcard.shex> ;
+    sx:json <1dotNONASSERTED1wildcard.json> ;
+    sx:ttl <1dotNONASSERTED1wildcard.ttl> ;
+    .
+
+<#1dot1wildcardNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1dot1wildcardNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard , sht:EachOf ;
+    sx:shex <1dot1wildcardNONASSERTED.shex> ;
+    sx:json <1dot1wildcardNONASSERTED.json> ;
+    sx:ttl <1dot1wildcardNONASSERTED.ttl> ;
+    .
+
+<#1wildcardNONASSERTEDClosedNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1wildcardNONASSERTEDClosedNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard , sht:Closed ;
+    sx:shex <1wildcardNONASSERTEDClosedNONASSERTED.shex> ;
+    sx:json <1wildcardNONASSERTEDClosedNONASSERTED.json> ;
+    sx:ttl <1wildcardNONASSERTEDClosedNONASSERTED.ttl> ;
+    .
+
+<#1wildcardNONASSERTEDExtraNONASSERTED1> a sht:RepresentationTest ;
+    mf:name "1wildcardNONASSERTEDExtraNONASSERTED1" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:Wildcard , sht:Extra ;
+    sx:shex <1wildcardNONASSERTEDExtraNONASSERTED1.shex> ;
+    sx:json <1wildcardNONASSERTEDExtraNONASSERTED1.json> ;
+    sx:ttl <1wildcardNONASSERTEDExtraNONASSERTED1.ttl> ;
+    .
+
+<#1tripleTermASSERTED> a sht:RepresentationTest ;
+    mf:name "1tripleTermASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:TripleTerm ;
+    sx:shex <1tripleTermASSERTED.shex> ;
+    sx:json <1tripleTermASSERTED.json> ;
+    sx:ttl <1tripleTermASSERTED.ttl> ;
+    .
+
+<#1tripleTermNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1tripleTermNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:TripleTerm ;
+    sx:shex <1tripleTermNONASSERTED.shex> ;
+    sx:json <1tripleTermNONASSERTED.json> ;
+    sx:ttl <1tripleTermNONASSERTED.ttl> ;
+    .
+
+<#1tripleTermKeywordASSERTED> a sht:RepresentationTest ;
+    mf:name "1tripleTermKeywordASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:TripleTerm ;
+    sx:shex <1tripleTermKeywordASSERTED.shex> ;
+    sx:json <1tripleTermKeywordASSERTED.json> ;
+    sx:ttl <1tripleTermKeywordASSERTED.ttl> ;
+    .
+
+<#1tripleTermNestedASSERTED> a sht:RepresentationTest ;
+    mf:name "1tripleTermNestedASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:TripleTerm , sht:NestedTripleTerm ;
+    sx:shex <1tripleTermNestedASSERTED.shex> ;
+    sx:json <1tripleTermNestedASSERTED.json> ;
+    sx:ttl <1tripleTermNestedASSERTED.ttl> ;
+    .
+
+<#1reifiedTripleASSERTED> a sht:RepresentationTest ;
+    mf:name "1reifiedTripleASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifiedTriple ;
+    sx:shex <1reifiedTripleASSERTED.shex> ;
+    sx:json <1reifiedTripleASSERTED.json> ;
+    sx:ttl <1reifiedTripleASSERTED.ttl> ;
+    .
+
+<#1reifiedTripleNONASSERTED> a sht:RepresentationTest ;
+    mf:name "1reifiedTripleNONASSERTED" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifiedTriple ;
+    sx:shex <1reifiedTripleNONASSERTED.shex> ;
+    sx:json <1reifiedTripleNONASSERTED.json> ;
+    sx:ttl <1reifiedTripleNONASSERTED.ttl> ;
+    .
+
+<#1dotReifierNONASSERTEDTE> a sht:RepresentationTest ;
+    mf:name "1dotReifierNONASSERTEDTE" ;
+    mf:status mf:Proposed ;
+    sht:trait sht:RDF12 , sht:NonAsserted , sht:ReifierConstraint ;
+    sx:shex <1dotReifierNONASSERTEDTE.shex> ;
+    sx:json <1dotReifierNONASSERTEDTE.json> ;
+    sx:ttl <1dotReifierNONASSERTEDTE.ttl> ;
+    .
+
+# } RDF 1.2: asserted and non-asserted triples
 
 # meta {
 

@@ -40,6 +40,11 @@
     <#Cycle1NegationReifier>
     <#Cycle2NegationReifier>
     <#Cycle2ExtraReifier>
+
+    # RDF 1.2: non-asserted triples
+    <#Cycle1NegationNONASSERTED>
+    <#Cycle2ExtraNONASSERTED>
+    <#Cycle2ExtrawildcardNONASSERTED>
 ) .
 
 <#1MissingRef> a sht:NegativeStructure ;
@@ -311,4 +316,27 @@
   mf:status mf:Proposed ;
   sht:trait sht:RDF12 ;
   sx:shex <Cycle2ExtraReifier.shex> ;
+  .
+
+# RDF 1.2: non-asserted triples
+
+<#Cycle1NegationNONASSERTED> a sht:NegativeStructure ;
+  mf:name "Cycle1NegationNONASSERTED" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle1NegationNONASSERTED.shex> ;
+  .
+
+<#Cycle2ExtraNONASSERTED> a sht:NegativeStructure ;
+  mf:name "Cycle2ExtraNONASSERTED" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle2ExtraNONASSERTED.shex> ;
+  .
+
+<#Cycle2ExtrawildcardNONASSERTED> a sht:NegativeStructure ;
+  mf:name "Cycle2ExtrawildcardNONASSERTED" ;
+  mf:status mf:Proposed ;
+  sht:trait sht:RDF12 ;
+  sx:shex <Cycle2ExtrawildcardNONASSERTED.shex> ;
   .

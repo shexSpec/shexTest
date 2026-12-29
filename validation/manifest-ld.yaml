@@ -16998,6 +16998,1449 @@ entries:
     node: http://a.example/s1
 
   ### } constraints on the reifiers of an asserted triple
+  ### asserted and non-asserted triples
+  ### asserted and non-asserted triples {
+  - name: "1dotNONASSERTED_pass-reified"
+    status: conformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_pass-bnodeReifier"
+    status: conformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { _:r1 rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Br1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-assertedReified"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-empty"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-two"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_pass-twoReifiers"
+    status: conformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-otherReifyingProperty"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <s1> <p9> <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip9_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED_fail-nested"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <a> <p2> <<( <s1> <p1> <o1> )>> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIa-Ip2-TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDvs_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, ValueSet]
+    comment: "<S1> { NONASSERTED <p1> [<o1>] } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDvs
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDvs_fail-other"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ValueSet]
+    comment: "<S1> { NONASSERTED <p1> [<o1>] } on { <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDvs
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDRef_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, ValueReference]
+    comment: "<S1> { NONASSERTED <p1> @<S2> } <S2> { <p3> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <o1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDRef
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.Io1_Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDRef_fail-missing"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ValueReference]
+    comment: "<S1> { NONASSERTED <p1> @<S2> } <S2> { <p3> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDRef
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDCardStar_pass-none"
+    status: conformant
+    trait: [RDF12, NonAsserted, DotCardinality]
+    comment: "<S1> { NONASSERTED <p1> IRI * } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDCardStar
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDCardStar_pass-two"
+    status: conformant
+    trait: [RDF12, NonAsserted, DotCardinality]
+    comment: "<S1> { NONASSERTED <p1> IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDCardStar
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDCardStar_fail-oneBad"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, DotCardinality]
+    comment: "<S1> { NONASSERTED <p1> IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDCardStar
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDCardStar_pass-assertedIgnored"
+    status: conformant
+    trait: [RDF12, NonAsserted, DotCardinality]
+    comment: "<S1> { NONASSERTED <p1> IRI * } on { <s1> <p1> \"a\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDCardStar
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDCard0_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, DotCardinality]
+    comment: "<S1> { NONASSERTED <p1> . {0} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDCard0
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDCard0_fail-reified"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, DotCardinality]
+    comment: "<S1> { NONASSERTED <p1> . {0} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDCard0
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifier_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifier_fail-otherProperty"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifier_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifier_fail-two"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p2> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip2_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifierCardStar_pass-two"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . * {| <p2> . |} * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifierCardStar
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifierCardStar_fail-oneBad"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . * {| <p2> . |} * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> <p3> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifierCardStar
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io1;Ip3_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifierCardStar_pass-none"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { NONASSERTED <p1> . * {| <p2> . |} * } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifierCardStar
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotNONASSERTED_pass-incoming"
+    status: conformant
+    trait: [RDF12, NonAsserted, Inverse]
+    comment: "<S1> { NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIa-Ip1-Is1.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotNONASSERTED_fail-outgoing"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Inverse]
+    comment: "<S1> { NONASSERTED ^<p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotNONASSERTED_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Inverse]
+    comment: "<S1> { NONASSERTED ^<p1> . } on { <a> <p1> <s1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ia_Ip1_Is1.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotNONASSERTEDClosed_pass-assertedIncoming"
+    status: conformant
+    trait: [RDF12, NonAsserted, Inverse, Closed]
+    comment: "<S1> CLOSED { NONASSERTED ^<p1> . * } on { <a> <p1> <s1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotNONASSERTEDClosed
+    shape: http://a.example/S1
+    dataURL: Ia_Ip1_Is1.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotNONASSERTEDClosed_fail-assertedOutgoing"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Inverse, Closed]
+    comment: "<S1> CLOSED { NONASSERTED ^<p1> . * } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotNONASSERTEDClosed
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTED_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { ASSERTED <p1> . } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTED_fail-reified"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { ASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOpt_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { ASSERTED? <p1> . } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOpt
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOpt_pass-reified"
+    status: conformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { ASSERTED? <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOpt
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOpt_fail-both"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { ASSERTED? <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOpt
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOpt_fail-none"
+    status: nonconformant
+    trait: [RDF12, NonAsserted]
+    comment: "<S1> { ASSERTED? <p1> . } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOpt
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOptCardStar_pass-mixed"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { ASSERTED? <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOptCardStar
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOptCardStar_fail-assertedBad"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { ASSERTED? <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOptCardStar
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOptCardStar_fail-reifiedBad"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { ASSERTED? <p1> . * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOptCardStar
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotASSERTEDOptExpanded_pass-mixed"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifierConstraint, OneOf]
+    comment: "<S1> { ( <p1> . {| <p2> . |} | NONASSERTED <p1> . {| <p2> . |} ) * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p2> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotASSERTEDOptExpanded
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip2_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotASSERTEDOpt_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, Inverse]
+    comment: "<S1> { ASSERTED? ^<p1> . } on { <a> <p1> <s1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotASSERTEDOpt
+    shape: http://a.example/S1
+    dataURL: Ia_Ip1_Is1.ttl
+    node: http://a.example/s1
+
+  - name: "1inversedotASSERTEDOpt_pass-reified"
+    status: conformant
+    trait: [RDF12, NonAsserted, Inverse]
+    comment: "<S1> { ASSERTED? ^<p1> . } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1inversedotASSERTEDOpt
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIa-Ip1-Is1.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTED_pass-each"
+    status: conformant
+    trait: [RDF12, NonAsserted, EachOf]
+    comment: "<S1> { <p1> IRI * ; NONASSERTED <p1> LITERAL * } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTED_fail-reifiedIRI"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, EachOf]
+    comment: "<S1> { <p1> IRI * ; NONASSERTED <p1> LITERAL * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTED_fail-assertedLiteral"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, EachOf]
+    comment: "<S1> { <p1> IRI * ; NONASSERTED <p1> LITERAL * } on { <s1> <p1> \"a\" }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtra1_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtra1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtra1_fail-reifiedExtra"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtra1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtra1_pass-assertedIgnored"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p1> \"a\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtra1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip1_La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtraNONASSERTED1_pass-extra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtraNONASSERTED1_fail-twoMatch"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtraNONASSERTED1_fail-noMatch"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtraASSERTED1_pass-extra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA ASSERTED <p1> { <p1> IRI } on { <s1> <p1> <o1> . <s1> <p1> \"a\" }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtraASSERTED1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1,La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtraASSERTED1_fail-twoMatch"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA ASSERTED <p1> { <p1> IRI } on { <s1> <p1> <o1> . <s1> <p1> <o2> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtraASSERTED1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1,Io2.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtra1_pass-assertedExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtra1_fail-reifiedExtra"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtra1_pass-noExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtra1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtraNONASSERTED1_fail-assertedExtra"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtraNONASSERTED1_pass-reifiedExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtraNONASSERTED1_pass-noExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtraASSERTEDOpt1_pass-assertedExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA ASSERTED? <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtraASSERTEDOpt1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtraASSERTEDOpt1_pass-reifiedExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA ASSERTED? <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtraASSERTEDOpt1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "2dotNONASSERTEDExtraASSERTEDOpt1_pass-noExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA ASSERTED? <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/2dotNONASSERTEDExtraASSERTEDOpt1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtraNONASSERTED2_pass-extraOnEach"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA NONASSERTED <p1> <p2> { NONASSERTED <p1> IRI ; NONASSERTED <p2> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p2> <o1> )>> . <r1> rdf:reifies <<( <s1> <p2> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtraNONASSERTED2
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La,TIs1-Ip2-Io1,TIs1-Ip2-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtraNONASSERTED2_fail-missing"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra, EachOf]
+    comment: "<S1> EXTRA NONASSERTED <p1> <p2> { NONASSERTED <p1> IRI ; NONASSERTED <p2> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p2> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtraNONASSERTED2
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La,TIs1-Ip2-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtra1ExtraNONASSERTED1_pass-eachExtra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra]
+    comment: "<S1> EXTRA <p1> EXTRA NONASSERTED <p1> { <p1> [<o1>] ; NONASSERTED <p1> LITERAL } on { <s1> <p1> <o1> . <s1> <p1> <o2> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtra1ExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1,Io2.Ir1_reifies_TIs1-Ip1-La,TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDRefExtra1_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, Recursion]
+    comment: "<S1> EXTRA <p1> { NONASSERTED <p1> @<S1> * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDRefExtra1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDRefExtra1_pass-empty"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, Recursion]
+    comment: "<S1> EXTRA <p1> { NONASSERTED <p1> @<S1> * } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDRefExtra1
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifierExtraNONASSERTED1_pass-otherReifier"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, ReifierConstraint]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p1> <o2> )>> . <r2> <p3> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifierExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip1-Io2;Ip3_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDReifierExtraNONASSERTED1_fail-noMatch"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra, ReifierConstraint]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED <p1> . {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDReifierExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtends1_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extends]
+    comment: "<S1> EXTENDS @<S2> { <p4> . } <S2> { NONASSERTED <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p4> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtends1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip4_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDExtends1_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extends]
+    comment: "<S1> EXTENDS @<S2> { <p4> . } <S2> { NONASSERTED <p1> . } on { <s1> <p1> <o1> . <s1> <p4> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDExtends1
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1;Ip4_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "0ClosedNONASSERTED_pass-empty"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, Empty]
+    comment: "<S1> CLOSED NONASSERTED { } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/0ClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "0ClosedNONASSERTED_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, Empty]
+    comment: "<S1> CLOSED NONASSERTED { } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/0ClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "0ClosedNONASSERTED_fail-reified"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed, Empty]
+    comment: "<S1> CLOSED NONASSERTED { } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/0ClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "0ClosedNONASSERTED_pass-incoming"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, Empty]
+    comment: "<S1> CLOSED NONASSERTED { } on { <r1> rdf:reifies <<( <a> <p1> <s1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/0ClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIa-Ip1-Is1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTED_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTED_pass-assertedOther"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1;Ip9_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTED_fail-reifiedOther"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTED_fail-reifiedSamePredicate"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTED_pass-annotated"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTED_pass-incoming"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <a> <p1> <s1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIa-Ip1-Is1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedALL_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedALL
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedALL_fail-assertedOther"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedALL
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1;Ip9_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedALL_fail-reifiedOther"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED ALL { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedALL
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedClosedNONASSERTED_fail-assertedOther"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <s1> <p9> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1;Ip9_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedClosedNONASSERTED_fail-reifiedOther"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED CLOSED NONASSERTED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDClosedNONASSERTED_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, ReifierConstraint]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDClosedNONASSERTED_pass-none"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, ReifierConstraint]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDClosedNONASSERTED_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed, ReifierConstraint]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip9-Io1;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDClosedNONASSERTED_fail-badReifier"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed, ReifierConstraint]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTEDClosedNONASSERTED_pass-assertedOther"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, ReifierConstraint]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED <p1> . * {| <p2> . |} } on { <s1> <p9> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip9_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTEDExtraNONASSERTED1_pass-extra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, Extra]
+    comment: "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTEDExtraNONASSERTED1_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed, Extra]
+    comment: "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTEDExtraNONASSERTED2_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed, Extra]
+    comment: "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p9> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTEDExtraNONASSERTED2
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosedNONASSERTEDExtraNONASSERTED2_fail-extraIsNotMentioned"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Closed, Extra]
+    comment: "<S1> CLOSED NONASSERTED EXTRA NONASSERTED <p9> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosedNONASSERTEDExtraNONASSERTED2
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtraNONASSERTED1Extends1_pass-extra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, Extends]
+    comment: "<S1> EXTENDS @<S2> EXTRA NONASSERTED <p1> { <p4> . } <S2> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtraNONASSERTED1Extends1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.Is1_Ip4_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtraNONASSERTED1Extends1_fail-noMatch"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra, Extends]
+    comment: "<S1> EXTENDS @<S2> EXTRA NONASSERTED <p1> { <p4> . } <S2> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtraNONASSERTED1Extends1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-La.Is1_Ip4_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtendsExtraNONASSERTED1_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, Extends]
+    comment: "<S1> EXTENDS @<S2> { <p4> . } <S2> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <s1> <p4> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtendsExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.Is1_Ip4_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtendsExtraNONASSERTED1_fail-baseExtraIsNotInherited"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Extra, Extends]
+    comment: "<S1> EXTENDS @<S2> { <p4> . } <S2> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <s1> <p4> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtendsExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.Is1_Ip4_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotExtendsExtraNONASSERTED1_pass-baseAlone"
+    status: conformant
+    trait: [RDF12, NonAsserted, Extra, Extends]
+    comment: "<S1> EXTENDS @<S2> { <p4> . } <S2> EXTRA NONASSERTED <p1> { NONASSERTED <p1> IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> } as <S2>"
+    approval: Proposed
+    schemaURL: ../schemas/1dotExtendsExtraNONASSERTED1
+    shape: http://a.example/S2
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTED_pass-one"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard]
+    comment: "<S1> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTED_fail-two"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard]
+    comment: "<S1> { NONASSERTED . . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTED_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard]
+    comment: "<S1> { NONASSERTED . . } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTED_fail-empty"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard]
+    comment: "<S1> { NONASSERTED . . } on { }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: empty.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDCard0_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard]
+    comment: "<S1> { NONASSERTED . . {0} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDCard0
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDCard0_fail-reified"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard]
+    comment: "<S1> { NONASSERTED . . {0} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDCard0
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDReifier_pass-two"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, ReifierConstraint]
+    comment: "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p9> <o1> )>> . <r2> <p2> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip9-Io1;Ip2_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDReifier_fail-oneBad"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, ReifierConstraint]
+    comment: "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> . <r2> rdf:reifies <<( <s1> <p9> <o1> )>> . <r2> <p3> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.Ir2_reifies_TIs1-Ip9-Io1;Ip3_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDReifier_fail-literal"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, ReifierConstraint]
+    comment: "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip9-La;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDReifier_pass-assertedIgnored"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, ReifierConstraint]
+    comment: "<S1> { NONASSERTED . IRI * {| <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p3> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDReifier
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip3_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED1wildcard_pass-each"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { NONASSERTED <p1> LITERAL * ; NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED1wildcard
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED1wildcard_fail-mentionedDoesNotFallThrough"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { NONASSERTED <p1> LITERAL * ; NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED1wildcard
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dotNONASSERTED1wildcard_fail-otherLiteral"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { NONASSERTED <p1> LITERAL * ; NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotNONASSERTED1wildcard
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip9-La.ttl
+    node: http://a.example/s1
+
+  - name: "1dot1wildcardNONASSERTED_pass-assertedDoesNotMention"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dot1wildcardNONASSERTED_pass-assertedLiteral"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <s1> <p1> \"a\" . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_La.Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dot1wildcardNONASSERTED_fail-assertedIRI"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dot1wildcardNONASSERTED_fail-assertedOnly"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, EachOf]
+    comment: "<S1> { <p1> LITERAL * ; NONASSERTED . IRI } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot1wildcardNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDClosedNONASSERTED_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, Closed]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDClosedNONASSERTED_fail-literal"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, Closed]
+    comment: "<S1> CLOSED NONASSERTED { NONASSERTED . IRI * } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDClosedNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-La.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDExtraNONASSERTED1_pass-extra"
+    status: conformant
+    trait: [RDF12, NonAsserted, Wildcard, Extra]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED . IRI } on { <r1> rdf:reifies <<( <s1> <p1> \"a\" )>> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-La,TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1wildcardNONASSERTEDExtraNONASSERTED1_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, Wildcard, Extra]
+    comment: "<S1> EXTRA NONASSERTED <p1> { NONASSERTED . IRI } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> rdf:reifies <<( <s1> <p9> \"a\" )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1wildcardNONASSERTEDExtraNONASSERTED1
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1,TIs1-Ip9-La.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermASSERTED_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermASSERTED_fail-notAsserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermASSERTED_fail-otherAsserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermASSERTED_fail-otherPredicate"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> ASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p3> <b> )>> . <a> <p3> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip3-Ib.Ia_Ip3_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNONASSERTED_pass-notAsserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNONASSERTED_pass-notAssertedReified"
+    status: conformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ir1_reifies_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNONASSERTED_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNONASSERTED_fail-iri"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> NONASSERTED <<( . <p2> . )>> } on { <s1> <p1> <o1> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermKeywordASSERTED_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> ASSERTED TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermKeywordASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermKeywordASSERTED_fail-notAsserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm]
+    comment: "<S1> { <p1> ASSERTED TRIPLE } on { <s1> <p1> <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermKeywordASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNestedASSERTED_pass-innerAsserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . . ASSERTED TRIPLE )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> . <c> <p3> <d> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNestedASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.Ic_Ip3_Id.ttl
+    node: http://a.example/s1
+
+  - name: "1tripleTermNestedASSERTED_fail-outerAsserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TripleTerm, NestedTripleTerm]
+    comment: "<S1> { <p1> <<( . . ASSERTED TRIPLE )>> } on { <s1> <p1> <<( <a> <p2> <<( <c> <p3> <d> )>> )>> . <a> <p2> <<( <c> <p3> <d> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1tripleTermNestedASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_TIa-Ip2-TIc-Ip3-Id.Ia_Ip2_TIc-Ip3-Id.ttl
+    node: http://a.example/s1
+
+  - name: "1reifiedTripleASSERTED_pass-asserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifiedTriple]
+    comment: "<S1> { <p1> ASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1reifiedTripleASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1reifiedTripleASSERTED_fail-notAsserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifiedTriple]
+    comment: "<S1> { <p1> ASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1reifiedTripleASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1reifiedTripleNONASSERTED_pass-notAsserted"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifiedTriple]
+    comment: "<S1> { <p1> NONASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1reifiedTripleNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1reifiedTripleNONASSERTED_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifiedTriple]
+    comment: "<S1> { <p1> NONASSERTED << . <p2> . >> } on { <s1> <p1> <r1> . <r1> rdf:reifies <<( <a> <p2> <b> )>> . <a> <p2> <b> }"
+    approval: Proposed
+    schemaURL: ../schemas/1reifiedTripleNONASSERTED
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Ir1.Ir1_reifies_TIa-Ip2-Ib.Ia_Ip2_Ib.ttl
+    node: http://a.example/s1
+
+  - name: "1dotReifierNONASSERTEDTE_pass-match"
+    status: conformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { <p1> . {| NONASSERTED <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r2> rdf:reifies <<( <r1> <p2> <c> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotReifierNONASSERTEDTE
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1.Ir2_reifies_TIr1-Ip2-Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dotReifierNONASSERTEDTE_fail-asserted"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, ReifierConstraint]
+    comment: "<S1> { <p1> . {| NONASSERTED <p2> . |} } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o1> )>> . <r1> <p2> <c> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotReifierNONASSERTEDTE
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io1;Ip2_Ic.ttl
+    node: http://a.example/s1
+
+  - name: "1dot_fail-reified"
+    status: nonconformant
+    trait: [RDF12, NonAsserted, TriplePattern]
+    comment: "<S1> { <p1> . } on { <r1> rdf:reifies <<( <s1> <p1> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot
+    shape: http://a.example/S1
+    dataURL: Ir1_reifies_TIs1-Ip1-Io1.ttl
+    node: http://a.example/s1
+
+  - name: "1dot_pass-reifiedOther"
+    status: conformant
+    trait: [RDF12, NonAsserted, TriplePattern]
+    comment: "<S1> { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p1> <o2> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dot
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip1-Io2.ttl
+    node: http://a.example/s1
+
+  - name: "1dotClosed_pass-reifiedOther"
+    status: conformant
+    trait: [RDF12, NonAsserted, Closed]
+    comment: "<S1> CLOSED { <p1> . } on { <s1> <p1> <o1> . <r1> rdf:reifies <<( <s1> <p9> <o1> )>> }"
+    approval: Proposed
+    schemaURL: ../schemas/1dotClosed
+    shape: http://a.example/S1
+    dataURL: Is1_Ip1_Io1.Ir1_reifies_TIs1-Ip9-Io1.ttl
+    node: http://a.example/s1
+
+  ### } asserted and non-asserted triples
   ## } RDF 1.2
 # futureWork {
 ## inherit {
